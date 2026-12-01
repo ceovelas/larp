@@ -63,7 +63,22 @@ main{padding:28px 48px 120px 104px;width:100%}
 .plus:hover{background:var(--blue-h)}
 .plus:active{transform:scale(.92);transition-duration:.08s}
 
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin:28px 0 14px}
+.sec-t{margin:0;font-family:Manrope,sans-serif;font-size:20px;font-weight:800;letter-spacing:-.02em}
+.sec-s{font-size:13px;color:var(--mute)}
+.zone{border-radius:28px;transition:background .2s ease,box-shadow .2s ease}
+.zone.today{padding:12px;margin:-12px;background:rgba(58,91,240,.05);box-shadow:inset 0 0 0 1px rgba(58,91,240,.10)}
+.zone.today.armed{background:rgba(58,91,240,.08);box-shadow:inset 0 0 0 1.5px rgba(58,91,240,.35)}
+.dropzone{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:10px;height:120px;border-radius:20px;border:1.5px dashed rgba(58,91,240,.35);color:var(--blue);font-size:14px;font-weight:600}
+.dropzone.muted{border-color:#D5D9E0;color:var(--mute);font-weight:500}
+.card{user-select:none;-webkit-user-select:none;touch-action:none}
+.card.slot{background:rgba(17,19,24,.04);box-shadow:inset 0 0 0 1.5px rgba(17,19,24,.08);animation:none}
+.card.slot>*{opacity:0}
+.card.float{position:fixed;z-index:70;margin:0;pointer-events:none;box-shadow:0 0 0 .5px rgba(16,24,40,.06),0 28px 56px rgba(16,24,40,.18),0 4px 10px rgba(16,24,40,.06);transform:scale(1.03) rotate(-1.2deg);animation:lift .24s var(--spring)}
+@keyframes lift{from{transform:none;box-shadow:var(--sh1)}}
+.card.float .go{background:var(--blue);color:#fff}
+.card.float .meta:empty{display:none}
 @media (max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:700px){.grid{grid-template-columns:1fr}main{padding-left:72px;padding-right:20px}}
 
@@ -153,6 +168,124 @@ main{padding:28px 48px 120px 104px;width:100%}
 .toast button:hover{background:rgba(255,255,255,.24)}
 
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition-duration:1ms!important}}
+
+/* clients */
+.cgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+@media (max-width:1300px){.cgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ccard{display:flex;flex-direction:column;padding:8px;border:0;border-radius:26px;background:#fff;box-shadow:var(--sh1);text-align:left;cursor:pointer;color:var(--ink);transition:box-shadow .25s ease,transform .35s var(--spring);animation:cardIn .5s var(--spring) backwards}
+.ccard:hover{box-shadow:var(--sh2)}
+.ccard:active{transform:scale(.985);transition-duration:.1s}
+.ccard:hover .go{background:var(--blue);color:#fff;transform:rotate(45deg)}
+.ph{position:relative;display:block;aspect-ratio:4/3;border-radius:19px;overflow:hidden;background:#EEF0F4}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block;transition:transform .6s var(--spring)}
+.ccard:hover .ph img{transform:scale(1.035)}
+.mono{display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-family:Manrope,sans-serif;font-size:64px;font-weight:800;letter-spacing:-.04em;color:rgba(17,19,24,.24);background:#ECEFF5}
+.cbody{display:flex;flex-direction:column;gap:12px;padding:14px 12px 10px}
+.crow{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.cnames{display:flex;flex-direction:column;gap:3px;min-width:0}
+.cname{font-family:Manrope,sans-serif;font-size:19px;font-weight:800;letter-spacing:-.025em}
+.chandle{font-size:13px;color:var(--mute);text-decoration:none}
+a.chandle:hover{color:var(--blue)}
+.cnext{font-size:13px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cnext b{font-weight:600;color:var(--mute)}
+.overlay.soft{animation:fadeIn .2s ease both}
+@keyframes fadeIn{from{opacity:0}}
+.panel.small{width:520px}
+.panel.pop{animation:popIn .45s var(--spring) both}
+@keyframes popIn{from{opacity:0;transform:translateY(12px) scale(.96)}}
+.ptitle{flex:1;font-family:Manrope,sans-serif;font-size:22px;font-weight:800;letter-spacing:-.025em;padding-top:4px}
+.nc{display:flex;gap:18px;margin-top:20px;align-items:flex-start}
+.nc-ph{flex:none;display:flex;align-items:center;justify-content:center;width:96px;height:96px;padding:0;border:0;border-radius:999px;background:var(--soft2);color:var(--mute);cursor:pointer;overflow:hidden;box-shadow:inset 0 0 0 1.5px #E1E4E9;transition:box-shadow .15s ease}
+.nc-ph:hover{box-shadow:inset 0 0 0 1.5px var(--blue);color:var(--blue)}
+.nc-ph img{width:100%;height:100%;object-fit:cover}
+.nc-f{flex:1;display:flex;flex-direction:column;gap:12px}
+.fld{display:flex;flex-direction:column;gap:6px}
+.fld span{font-size:12px;font-weight:600;color:var(--mute)}
+.fld input{height:44px;padding:0 14px;border:0;border-radius:12px;background:var(--soft2);font-size:15px;outline:0;transition:box-shadow .15s ease,background .15s ease}
+.fld input:focus{background:#fff;box-shadow:0 0 0 2px rgba(58,91,240,.3)}
+.hint{font-size:12px;color:var(--faint)}
+
+.client{animation:fadeUp .35s var(--spring) both}
+.crumb{height:44px;display:flex;align-items:center}
+.back{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px 0 6px;margin-left:-6px;border:0;border-radius:999px;background:transparent;font-size:14px;font-weight:600;color:var(--ink2);cursor:pointer;transition:background .12s ease}
+.back:hover{background:#E9EBEF;color:var(--ink)}
+.chead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;margin-top:14px}
+.cid{display:flex;align-items:center;gap:18px}
+.cid-t{display:flex;flex-direction:column;gap:6px}
+.ava{position:relative;flex:none;display:flex;align-items:center;justify-content:center;width:72px;height:72px;padding:0;border:0;border-radius:999px;background:#ECEFF5;cursor:pointer;box-shadow:0 0 0 3px #fff,0 2px 8px rgba(16,24,40,.12);font-family:Manrope,sans-serif;font-size:26px;font-weight:800;color:rgba(17,19,24,.35)}
+.ava img{width:100%;height:100%;border-radius:999px;object-fit:cover;object-position:60% 22%;transform:scale(1.55);transform-origin:60% 24%}
+.ava{overflow:visible}
+.ava .clip{position:absolute;inset:0;border-radius:999px;overflow:hidden}
+.ava i{position:absolute;right:-2px;bottom:-2px;display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:999px;background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(16,24,40,.18);opacity:0;transform:scale(.8);transition:opacity .15s ease,transform .3s var(--spring)}
+.ava:hover i{opacity:1;transform:scale(1)}
+.links{display:flex;align-items:center;gap:8px}
+.lwrap{position:relative}
+.rb{position:relative;display:flex;align-items:center;justify-content:center;width:42px;height:42px;border:0;border-radius:999px;background:#fff;color:var(--ink);box-shadow:var(--sh1);cursor:pointer;text-decoration:none;transition:box-shadow .15s ease,transform .3s var(--spring)}
+.rb:hover{box-shadow:var(--sh2)}
+.rb:active{transform:scale(.92)}
+.rb.add{background:transparent;box-shadow:inset 0 0 0 1.5px #D5D9E0;color:var(--mute)}
+.rb.add:hover{box-shadow:inset 0 0 0 1.5px var(--blue);color:var(--blue)}
+.tip{position:absolute;top:calc(100% + 8px);left:50%;transform:translate(-50%,-4px);height:26px;padding:0 10px;display:flex;align-items:center;border-radius:999px;background:var(--ink);color:#fff;font-size:12px;font-weight:600;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .12s ease,transform .25s var(--spring);z-index:5}
+.rb:hover .tip{opacity:1;transform:translate(-50%,0)}
+.lx{position:absolute;top:-4px;right:-4px;display:flex;align-items:center;justify-content:center;width:18px;height:18px;padding:0;border:0;border-radius:999px;background:var(--ink);color:#fff;cursor:pointer;opacity:0;transform:scale(.7);transition:opacity .12s ease,transform .25s var(--spring)}
+.lwrap:hover .lx{opacity:1;transform:scale(1)}
+.lin input{width:300px;height:42px;padding:0 16px;border:0;border-radius:999px;background:#fff;box-shadow:0 0 0 2px rgba(58,91,240,.3),var(--sh1);font-size:14px;outline:0;animation:popIn .3s var(--spring) both}
+
+.cgrid2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr);gap:16px;margin-top:28px;align-items:start}
+@media (max-width:1000px){.cgrid2{grid-template-columns:1fr}}
+.ccol{display:flex;flex-direction:column;gap:16px}
+.goalc{display:flex;align-items:center;gap:24px;padding:26px 28px;border-radius:26px;background:#111318;color:#fff}
+.goal-k{font-size:13px;font-weight:600;color:#9BA0AA}
+.goal-in{display:block;width:100%;margin-top:8px;border:0;outline:0;background:transparent;color:#fff;font-family:Manrope,sans-serif;font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1.2;padding:0}
+.goal-in::placeholder{color:#5D626C}
+.goal-in:focus-visible{outline:0}
+.goal-s{display:block;margin-top:10px;font-size:13px;color:#8B909A}
+.gdone{flex:none;display:flex;align-items:center;gap:10px;height:48px;padding:0 20px 0 14px;border:0;border-radius:999px;background:rgba(255,255,255,.1);color:#fff;font-size:14px;font-weight:600;cursor:pointer;transition:background .15s ease,transform .3s var(--spring)}
+.gdone:hover{background:rgba(255,255,255,.16)}
+.gdone:active{transform:scale(.95)}
+.gdone .gc{display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:999px;border:1.6px solid rgba(255,255,255,.45);color:transparent;transition:background .15s ease,border-color .15s ease}
+.gdone.on{background:var(--blue)}
+.gdone.on .gc{background:#fff;border-color:#fff;color:var(--blue);animation:pop .42s var(--bounce,var(--out))}
+.tbox,.nbox{padding:22px 24px;border-radius:26px;background:#fff;box-shadow:var(--sh1)}
+.tbox-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}
+.tbox-t{margin:0;font-family:Manrope,sans-serif;font-size:20px;font-weight:800;letter-spacing:-.02em}
+.nbox .tbox-t{margin-bottom:14px}
+.tbox-n{font-size:13px;color:var(--mute)}
+.tadd{display:flex;align-items:center;gap:12px;height:50px;padding:0 16px;border-radius:16px;background:var(--soft2);color:var(--mute);transition:background .12s ease,box-shadow .12s ease}
+.tadd:focus-within{background:#fff;box-shadow:0 0 0 2px rgba(58,91,240,.25)}
+.tadd input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:16px;color:var(--ink)}
+.tadd input:focus-visible{outline:0}
+.tadd input::placeholder{color:var(--mute)}
+.tlist{display:flex;flex-direction:column;margin:10px -4px 0}
+.trow{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 8px 0 12px;border-radius:14px;transition:background .1s ease;animation:fadeUp .3s var(--spring) both}
+.trow:hover{background:var(--soft2)}
+.tchk{flex:none;display:flex;align-items:center;justify-content:center;width:24px;height:24px;padding:0;border-radius:999px;border:1.6px solid #C3C8D0;background:transparent;color:transparent;cursor:pointer;transition:background .15s ease,border-color .15s ease}
+.tchk:hover{border-color:var(--blue)}
+.trow.on .tchk{background:var(--blue);border-color:var(--blue);color:#fff;animation:pop .42s var(--bounce,var(--out))}
+.ttext{flex:1;min-width:0;font-size:16px;transition:color .2s ease}
+.trow.on .ttext{color:var(--faint);text-decoration:line-through;text-decoration-color:#C3C8D0}
+.tact{display:flex;gap:4px;opacity:0;transition:opacity .1s ease}
+.trow:hover .tact,.trow:focus-within .tact{opacity:1}
+.mini{display:flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 12px;border:0;border-radius:999px;background:#fff;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer;box-shadow:0 1px 2px rgba(16,24,40,.1);transition:background .1s ease,color .1s ease}
+.mini:hover{background:var(--blue);color:#fff}
+.mini.x{width:32px;padding:0;color:var(--mute)}
+.mini.x:hover{background:var(--ink);color:#fff}
+.soft-empty{margin:8px 12px;font-size:14px;color:var(--mute)}
+.ncomp{position:relative;border-radius:16px;background:#FFF8E6;box-shadow:inset 0 0 0 1px #F3E7C4;padding:4px}
+.ncomp textarea{display:block;width:100%;min-height:84px;resize:none;border:0;outline:0;background:transparent;padding:12px 14px;font-size:15px;line-height:1.5;color:var(--ink)}
+.ncomp textarea::placeholder{color:#A39876}
+.text-btn.sm{position:absolute;right:10px;bottom:10px;height:32px;padding:0 14px;font-size:13px}
+.nlist{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.note{padding:12px 14px;border-radius:14px;background:var(--soft2);animation:fadeUp .3s var(--spring) both;transition:background .12s ease}
+.note:hover{background:#EFF1F4}
+.note.pin{background:#FFF8E6;box-shadow:inset 0 0 0 1px #F3E7C4}
+.note-h{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:600;color:var(--mute)}
+.note-a{display:flex;gap:2px;opacity:0;transition:opacity .1s ease}
+.note:hover .note-a{opacity:1}
+.note-a button{display:flex;align-items:center;justify-content:center;width:26px;height:26px;padding:0;border:0;border-radius:999px;background:transparent;color:var(--mute);cursor:pointer}
+.note-a button:hover{background:#fff;color:var(--ink)}
+.note-t{margin-top:4px;font-size:15px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
 </style>
 </head>
 <body>
@@ -166,7 +299,13 @@ main{padding:28px 48px 120px 104px;width:100%}
 (function () {
   var h = preact.h, render = preact.render, Component = preact.Component, createRef = preact.createRef;
   var html = htm.bind(h);
-  var KEY = 'larp.tasks.v1';
+  var KEY = 'larp.tasks.v1', CKEY = 'larp.clients.v1';
+  var MON = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+  function monday(d) { var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); var k = (x.getDay() + 6) % 7; x.setDate(x.getDate() - k); return x; }
+  function weekKey(d) { var m = monday(d); return m.getFullYear() + '-' + (m.getMonth() + 1) + '-' + m.getDate(); }
+  function weekLabel(d) { var a = monday(d), b = new Date(a); b.setDate(a.getDate() + 6); return a.getMonth() === b.getMonth() ? 'с ' + a.getDate() + ' по ' + b.getDate() + ' ' + MON[b.getMonth()] : 'с ' + a.getDate() + ' ' + MON[a.getMonth()] + ' по ' + b.getDate() + ' ' + MON[b.getMonth()]; }
+  function relDate(ts) { var d = new Date(ts), n = new Date(), t0 = new Date(n.getFullYear(), n.getMonth(), n.getDate()).getTime(), hm = (d.getHours() < 10 ? '0' : '') + d.getHours() + ':' + (d.getMinutes() < 10 ? '0' : '') + d.getMinutes(); if (ts >= t0) return 'сегодня, ' + hm; if (ts >= t0 - 864e5) return 'вчера, ' + hm; return d.getDate() + ' ' + MON[d.getMonth()]; }
+  function loadClients() { try { var r = localStorage.getItem(CKEY); if (r) return JSON.parse(r); } catch (e) {} return []; }
   var SPRING = getComputedStyle(document.documentElement).getPropertyValue('--spring').trim() || 'cubic-bezier(.16,1,.3,1)';
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -186,7 +325,15 @@ main{padding:28px 48px 120px 104px;width:100%}
     x: '<path d="M6 6l12 12M18 6 6 18"/>',
     check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
     arrow: '<path d="M7 17 17 7M8 7h9v9"/>',
-    chev: '<path d="m9 6 6 6-6 6"/>'
+    chev: '<path d="m9 6 6 6-6 6"/>',
+    back: '<path d="m15 6-6 6 6 6"/>',
+    cam: '<path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2l1.5-2h6l1.5 2h2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="12.5" r="3.5"/>',
+    pin: '<path d="M9 4h6l-1 5 3 3v2H7v-2l3-3z"/><path d="M12 14v6"/>',
+    notion: '<rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M9 16V8l6 8V8"/>',
+    ig: '<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.5"/><circle cx="16.7" cy="7.3" r=".6" fill="currentColor"/>',
+    tg: '<path d="M20 5 3.8 11.3c-.8.3-.8 1.4 0 1.7l3.9 1.3 1.5 4.6c.2.6 1 .8 1.5.3l2.2-2.1 4 3c.6.4 1.4.1 1.6-.6L21 6.2c.2-.8-.4-1.5-1-1.2z"/><path d="m7.7 14.3 8.8-6.1"/>',
+    doc: '<path d="M7 3.75h6.5L18.25 8.5v10a1.75 1.75 0 0 1-1.75 1.75h-9.5A1.75 1.75 0 0 1 5.25 18.5v-13A1.75 1.75 0 0 1 7 3.75z"/><path d="M13.25 3.75V8.5h5"/><path d="M8.75 13h6.5M8.75 16.25h4"/>',
+    link: '<path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/>'
   };
   function Icon(p) {
     return html`<svg width=${p.s || 18} height=${p.s || 18} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=${p.w || 1.9} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" dangerouslySetInnerHTML=${{ __html: I[p.n] }}></svg>`;
@@ -198,7 +345,10 @@ main{padding:28px 48px 120px 104px;width:100%}
     constructor() {
       super();
       var d = load();
-      this.state = { nav: 'tasks', query: '', tasks: d.tasks || [], nextId: d.nextId || 1, openId: null, showDone: false, draft: '', toast: null, leaving: null };
+      var tasks = d.tasks || [];
+      var order = d.order || tasks.map(function (t) { return t.id; });
+      this.state = { nav: 'tasks', query: '', tasks: tasks, order: order, nextId: d.nextId || 1, openId: null, showDone: false, draft: '', toast: null, leaving: null, drag: null, clients: loadClients(), clientId: null, cq: '', newClient: null, ct: '', nq: '', lq: '', linkOpen: false };
+      this.onMove = this.onMove.bind(this); this.onUp = this.onUp.bind(this);
       this.panel = createRef(); this.panelIn = createRef(); this.overlay = createRef();
       this.search = createRef(); this.title = createRef(); this.step = createRef();
       this.cardEls = {};
@@ -213,21 +363,24 @@ main{padding:28px 48px 120px 104px;width:100%}
       return rects;
     }
     componentDidUpdate(pp, ps, rects) {
-      save({ tasks: this.state.tasks, nextId: this.state.nextId });
+      save({ tasks: this.state.tasks, order: this.state.order, nextId: this.state.nextId });
       if (reduce || !rects) return;
+      var dragId = this.state.drag ? String(this.state.drag.id) : null;
       for (var id in this.cardEls) {
+        if (id === dragId) continue;
         var el = this.cardEls[id], r = rects[id];
         if (!el || !el.isConnected || !r) continue;
         var n = el.getBoundingClientRect();
         var dx = r.left - n.left, dy = r.top - n.top;
         if (Math.abs(dx) > 1 || Math.abs(dy) > 1) {
-          el.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { transform: 'none' }], { duration: 480, easing: SPRING });
+          el.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { transform: 'none' }], { duration: this.state.drag ? 340 : 480, easing: SPRING });
         }
       }
     }
 
     onKey(e) {
       if (e.key === 'Escape') {
+        if (this.state.newClient) { this.setState({ newClient: null }); return; }
         if (this.state.openId != null) { e.preventDefault(); this.close(); }
         else if (document.activeElement === this.search.current) { this.setState({ query: '' }); this.search.current.blur(); }
       }
@@ -318,8 +471,290 @@ main{padding:28px 48px 120px 104px;width:100%}
 
     addTask(e) {
       var id = this.state.nextId, el = e && e.currentTarget;
-      this.setState(function (s2) { return { nextId: s2.nextId + 1, tasks: s2.tasks.concat([{ id: id, title: '', notes: '', done: false, subs: [] }]) }; });
+      this.setState(function (s2) { return { nextId: s2.nextId + 1, order: s2.order.concat([id]), tasks: s2.tasks.concat([{ id: id, title: '', notes: '', done: false, today: false, subs: [] }]) }; });
       this.open(id, el);
+    }
+
+
+    down(id, e) {
+      if (e.button !== 0) return;
+      var el = e.currentTarget, r = el.getBoundingClientRect();
+      this._down = { id: id, el: el, x: e.clientX, y: e.clientY, r: r };
+      window.addEventListener('pointermove', this.onMove);
+      window.addEventListener('pointerup', this.onUp);
+    }
+    onMove(e) {
+      var d = this._down; if (!d) return;
+      if (!this.state.drag) {
+        if (Math.hypot(e.clientX - d.x, e.clientY - d.y) < 6) return;
+        document.body.style.cursor = 'grabbing';
+        this.setState({ drag: { id: d.id, w: d.r.width, h: d.r.height, ox: d.x - d.r.left, oy: d.y - d.r.top, x: e.clientX, y: e.clientY } });
+        return;
+      }
+      var x = e.clientX, y = e.clientY;
+      this.setState(function (st) { return { drag: Object.assign({}, st.drag, { x: x, y: y }) }; });
+      this.reorder(x, y);
+    }
+    reorder(x, y) {
+      var st = this.state, id = st.drag.id, zone = null;
+      document.querySelectorAll('[data-zone]').forEach(function (z) { var r = z.getBoundingClientRect(); if (y >= r.top - 24 && y <= r.bottom + 24) zone = z.getAttribute('data-zone'); });
+      if (!zone) return;
+      var els = Array.prototype.slice.call(document.querySelectorAll('[data-zone="' + zone + '"] [data-card]')).filter(function (el) { return Number(el.getAttribute('data-card')) !== id; });
+      var before = 0;
+      els.forEach(function (el) { var r = el.getBoundingClientRect(); if (y > r.bottom || (y >= r.top && x > r.left + r.width / 2)) before++; });
+      var today = zone === 'today', byId = {};
+      st.tasks.forEach(function (t) { byId[t.id] = t; });
+      var zoneIds = st.order.filter(function (k) { return k !== id && byId[k] && !byId[k].done && !!byId[k].today === today; });
+      var order = st.order.filter(function (k) { return k !== id; }), at;
+      if (before < zoneIds.length) at = order.indexOf(zoneIds[before]);
+      else at = zoneIds.length ? order.indexOf(zoneIds[zoneIds.length - 1]) + 1 : (today ? 0 : order.length);
+      order.splice(at, 0, id);
+      if (order.join(',') === st.order.join(',') && !!byId[id].today === today) return;
+      this.setState(function (s2) { return { order: order, tasks: s2.tasks.map(function (t) { return t.id === id ? Object.assign({}, t, { today: today }) : t; }) }; });
+    }
+    onUp() {
+      window.removeEventListener('pointermove', this.onMove);
+      window.removeEventListener('pointerup', this.onUp);
+      document.body.style.cursor = '';
+      var d = this._down, self = this; this._down = null;
+      if (!d) return;
+      if (!this.state.drag) { this.open(d.id, d.el); return; }
+      var dr = this.state.drag, fx = dr.x - dr.ox, fy = dr.y - dr.oy;
+      this.setState({ drag: null }, function () {
+        var el = self.cardEls[d.id]; if (!el || reduce) return;
+        var r = el.getBoundingClientRect();
+        el.animate([{ transform: 'translate(' + (fx - r.left) + 'px,' + (fy - r.top) + 'px) scale(1.03) rotate(-1.2deg)', boxShadow: '0 28px 56px rgba(16,24,40,.18)' }, { transform: 'none', boxShadow: '0 0 0 .5px rgba(16,24,40,.04),0 1px 2px rgba(16,24,40,.04)' }], { duration: 460, easing: SPRING });
+      });
+    }
+
+    renderCard(t, i) {
+      var st = this.state, self = this;
+      var next = t.subs.find(function (x) { return !x.done; });
+      var meta = !t.subs.length ? 'Шагов пока нет' : (next ? 'Дальше: ' + next.text : 'Все шаги закрыты');
+      var isDrag = st.drag && st.drag.id === t.id;
+      return html`<button key=${t.id} data-card=${t.id} ref=${function (el) { if (el) self.cardEls[t.id] = el; else delete self.cardEls[t.id]; }} class=${'card' + (st.leaving === t.id ? ' leaving' : '') + (isDrag ? ' slot' : '')} style=${{ animationDelay: (i * 35) + 'ms' }}
+        onPointerDown=${function (e) { self.down(t.id, e); }}
+        onClick=${function (e) { if (e.detail === 0) self.open(t.id, e.currentTarget); }}>
+        ${this.cardInner(t, meta)}
+      </button>`;
+    }
+    cardInner(t, meta) {
+      return html`<span class="card-top"><span class=${'card-title' + (t.title ? '' : ' empty')}>${t.title || 'Без названия'}</span><span class="go" aria-hidden="true"><${Icon} n="arrow" s=${14} w=${2.4} /></span></span>
+        <span class="card-foot">
+          <span class="segs">${(t.subs.length ? t.subs : [{ done: false }]).map(function (s, j) { return html`<span key=${j} class=${'seg' + (s.done ? ' on' : '')}></span>`; })}</span>
+          <span class="meta">${meta}</span>
+        </span>`;
+    }
+
+
+    /* ---------- clients ---------- */
+    cl() { return this.state.clients; }
+    saveClients(clients) { try { localStorage.setItem(CKEY, JSON.stringify(clients)); } catch (e) {} }
+    setClients(fn) {
+      var self = this;
+      this.setState(function (st) { var c = fn(st.clients); self.saveClients(c); return { clients: c }; });
+    }
+    patchClient(id, fn) { this.setClients(function (cs) { return cs.map(function (c) { return c.id === id ? fn(c) : c; }); }); }
+
+    pickPhoto(cb) {
+      var inp = document.createElement('input');
+      inp.type = 'file'; inp.accept = 'image/*';
+      inp.onchange = function () {
+        var f = inp.files && inp.files[0]; if (!f) return;
+        var rd = new FileReader();
+        rd.onload = function () {
+          var img = new Image();
+          img.onload = function () {
+            var s = 480, cv = document.createElement('canvas'), k = Math.max(s / img.width, s / img.height);
+            cv.width = s; cv.height = s;
+            var w = img.width * k, h = img.height * k;
+            cv.getContext('2d').drawImage(img, (s - w) / 2, (s - h) / 2, w, h);
+            cb(cv.toDataURL('image/jpeg', 0.86));
+          };
+          img.src = rd.result;
+        };
+        rd.readAsDataURL(f);
+      };
+      inp.click();
+    }
+
+    renderClients() {
+      var self = this, st = this.state;
+      var q = st.cq.trim().toLowerCase();
+      var list = st.clients.filter(function (c) { return !q || (c.name + ' ' + (c.handle || '')).toLowerCase().indexOf(q) !== -1; });
+      return html`<div>
+        <header class="head">
+          <h1 class="h1">Клиенты</h1>
+          <div class="tools">
+            <label class="search">
+              <span style="color:#6B7280;display:flex"><${Icon} n="search" s=${17} w=${2} /></span>
+              <input type="text" placeholder="Поиск" aria-label="Поиск по клиентам" value=${st.cq} onInput=${function (e) { self.setState({ cq: e.target.value }); }} />
+            </label>
+            <button class="plus" aria-label="Новый клиент" onClick=${function () { self.setState({ newClient: { name: '', handle: '', photo: '' } }); }}><${Icon} n="plus" s=${18} w=${2.4} /></button>
+          </div>
+        </header>
+        ${st.clients.length ? html`<div class="cgrid">
+          ${list.map(function (c, i) {
+            var next = (c.tasks || []).find(function (t) { return !t.done; });
+            return html`<button key=${c.id} class="ccard" style=${{ animationDelay: (i * 40) + 'ms' }} onClick=${function () { self.setState({ clientId: c.id, nq: '' }); window.scrollTo(0, 0); }}>
+              <span class="ph">${c.photo ? html`<img src=${c.photo} alt=${c.name} />` : html`<span class="mono">${(c.name || '?').trim().charAt(0).toUpperCase()}</span>`}</span>
+              <span class="cbody">
+                <span class="crow"><span class="cnames"><span class="cname">${c.name}</span><span class="chandle">${c.handle ? '@' + c.handle.replace(/^@/, '') : 'Без ника'}</span></span><span class="go" aria-hidden="true"><${Icon} n="arrow" s=${14} w=${2.4} /></span></span>
+                <span class="cnext">${next ? html`<b>Дальше:</b> ${next.text}` : html`<b>Задач нет</b>`}</span>
+              </span>
+            </button>`;
+          })}
+        </div>` : html`<div class="empty">
+          <span class="empty-ic"><${Icon} n="plus" s=${22} w=${2} /></span>
+          <span class="empty-t">Клиентов пока нет</span>
+          <span class="empty-s">Нажми плюс справа сверху, чтобы добавить первого</span>
+        </div>`}
+        ${st.newClient ? this.renderNewClient() : null}
+      </div>`;
+    }
+
+    renderNewClient() {
+      var self = this, n = this.state.newClient;
+      var set = function (k, v) { self.setState(function (st) { var o = Object.assign({}, st.newClient); o[k] = v; return { newClient: o }; }); };
+      var create = function () {
+        if (!n.name.trim()) return;
+        var id = Date.now();
+        self.setClients(function (cs) { return cs.concat([{ id: id, name: n.name.trim(), handle: n.handle.trim().replace(/^@/, ''), photo: n.photo, links: [], goals: {}, tasks: [], notes: [] }]); });
+        self.setState({ newClient: null });
+        self.toast('Клиент добавлен', null);
+      };
+      return html`<div class="overlay soft" onClick=${function () { self.setState({ newClient: null }); }}>
+        <div class="panel small pop" role="dialog" aria-modal="true" aria-label="Новый клиент" onClick=${function (e) { e.stopPropagation(); }}>
+          <div class="prow"><span class="ptitle">Новый клиент</span><button class="icon-btn" aria-label="Закрыть" onClick=${function () { self.setState({ newClient: null }); }}><${Icon} n="x" s=${16} w=${2.4} /></button></div>
+          <div class="nc">
+            <button class="nc-ph" aria-label="Выбрать фото" onClick=${function () { self.pickPhoto(function (d) { set('photo', d); }); }}>
+              ${n.photo ? html`<img src=${n.photo} alt="" />` : html`<span><${Icon} n="cam" s=${22} w=${1.9} /></span>`}
+            </button>
+            <div class="nc-f">
+              <label class="fld"><span>Имя</span><input type="text" placeholder="Например, Никита Тищенко" value=${n.name} autofocus onInput=${function (e) { set('name', e.target.value); }} onKeyDown=${function (e) { if (e.key === 'Enter') create(); }} /></label>
+              <label class="fld"><span>Ник в Instagram</span><input type="text" placeholder="nikita_tishenko" value=${n.handle} onInput=${function (e) { set('handle', e.target.value); }} onKeyDown=${function (e) { if (e.key === 'Enter') create(); }} /></label>
+            </div>
+          </div>
+          <div class="pfoot"><span class="hint">Фото можно поменять потом, кликнув на аватар</span><button class="text-btn primary" onClick=${create}>Добавить</button></div>
+        </div>
+      </div>`;
+    }
+
+    linkType(url) {
+      var u = url.toLowerCase();
+      if (u.indexOf('notion') !== -1) return ['notion', 'Notion'];
+      if (u.indexOf('instagram') !== -1) return ['ig', 'Instagram'];
+      if (u.indexOf('t.me') !== -1 || u.indexOf('telegram') !== -1) return ['tg', 'Телеграм'];
+      if (u.indexOf('docs.google') !== -1 || u.indexOf('drive.google') !== -1) return ['doc', 'Документ'];
+      return ['link', 'Ссылка'];
+    }
+
+    renderClient(c) {
+      var self = this, st = this.state, wk = weekKey(new Date());
+      var goal = (c.goals || {})[wk] || { text: '', done: false };
+      var tasks = c.tasks || [], open = tasks.filter(function (t) { return !t.done; }), done = tasks.filter(function (t) { return t.done; });
+      var weekDone = done.filter(function (t) { return t.doneWeek === wk; }).length;
+      var setGoal = function (patch) { self.patchClient(c.id, function (x) { var g = Object.assign({}, x.goals || {}); g[wk] = Object.assign({}, goal, patch); return Object.assign({}, x, { goals: g }); }); };
+      var addTask = function () { var v = st.ct.trim(); if (!v) return; self.setState({ ct: '' }); self.patchClient(c.id, function (x) { return Object.assign({}, x, { tasks: [{ id: Date.now(), text: v, done: false }].concat(x.tasks || []) }); }); };
+      var addNote = function () { var v = st.nq.trim(); if (!v) return; self.setState({ nq: '' }); self.patchClient(c.id, function (x) { return Object.assign({}, x, { notes: [{ id: Date.now(), text: v, ts: Date.now(), pin: false }].concat(x.notes || []) }); }); };
+      var notes = (c.notes || []).slice().sort(function (a, b) { return (b.pin - a.pin) || (b.ts - a.ts); });
+      var addLink = function () {
+        var v = st.lq.trim(); if (!v) { self.setState({ linkOpen: false }); return; }
+        if (!/^https?:\/\//i.test(v)) v = 'https://' + v;
+        self._justAdded = true;
+        self.setState({ lq: '', linkOpen: false });
+        self.patchClient(c.id, function (x) { return Object.assign({}, x, { links: (x.links || []).concat([{ id: Date.now(), url: v }]) }); });
+      };
+      return html`<div class="client" key=${'c' + c.id}>
+        <div class="crumb"><button class="back" onClick=${function () { self.setState({ clientId: null }); }}><${Icon} n="back" s=${16} w=${2.4} />Клиенты</button></div>
+        <header class="chead">
+          <div class="cid">
+            <button class="ava" aria-label="Сменить фото" onClick=${function () { self.pickPhoto(function (d) { self.patchClient(c.id, function (x) { return Object.assign({}, x, { photo: d }); }); }); }}>
+              ${c.photo ? html`<span class="clip"><img src=${c.photo} alt=${c.name} /></span>` : html`<span>${c.name.charAt(0).toUpperCase()}</span>`}
+              <i><${Icon} n="cam" s=${14} w=${2} /></i>
+            </button>
+            <span class="cid-t"><h1 class="h1" style="font-size:32px">${c.name}</h1>${c.handle ? html`<a class="chandle" href=${'https://instagram.com/' + c.handle} target="_blank" rel="noopener">@${c.handle}</a>` : null}</span>
+          </div>
+          <div class="links">
+            ${(c.links || []).map(function (l) {
+              var t = self.linkType(l.url);
+              return html`<span key=${l.id} class="lwrap"><a class="rb" href=${l.url} target="_blank" rel="noopener" aria-label=${t[1]}><${Icon} n=${t[0]} s=${18} w=${1.9} /><span class="tip">${t[1]}</span></a>
+                <button class="lx" aria-label="Убрать ссылку" onClick=${function () { self.patchClient(c.id, function (x) { return Object.assign({}, x, { links: x.links.filter(function (y) { return y.id !== l.id; }) }); }); }}><${Icon} n="x" s=${10} w=${3} /></button></span>`;
+            })}
+            ${st.linkOpen ? html`<label class="lin"><input type="text" placeholder="Вставь ссылку и нажми Enter" value=${st.lq} autofocus onInput=${function (e) { self.setState({ lq: e.target.value }); }} onKeyDown=${function (e) { if (e.key === 'Enter') addLink(); if (e.key === 'Escape') self.setState({ linkOpen: false, lq: '' }); }} onBlur=${function () { if (self._justAdded) { self._justAdded = false; return; } self.setState({ linkOpen: false, lq: '' }); }} /></label>`
+              : html`<button class="rb add" aria-label="Добавить ссылку" onClick=${function () { self.setState({ linkOpen: true }); }}><${Icon} n="plus" s=${16} w=${2.2} /><span class="tip">Notion, Instagram, чат, любая ссылка</span></button>`}
+          </div>
+        </header>
+
+        <div class="cgrid2">
+          <div class="ccol">
+            <section class="goalc">
+              <div style="flex:1;min-width:0">
+                <span class="goal-k">Цель на неделю, ${weekLabel(new Date())}</span>
+                <input class="goal-in" type="text" placeholder="Какая главная цель на эту неделю" value=${goal.text} onInput=${function (e) { setGoal({ text: e.target.value }); }} />
+                <span class="goal-s">${weekDone ? 'На этой неделе закрыто задач: ' + weekDone : 'Закрывай задачи ниже, прогресс недели считается сам'}</span>
+              </div>
+              <button class=${'gdone' + (goal.done ? ' on' : '')} onClick=${function () { setGoal({ done: !goal.done }); }}><span class="gc"><${Icon} n="check" s=${12} w=${3.4} /></span>${goal.done ? 'Выполнена' : 'Отметить'}</button>
+            </section>
+
+            <section class="tbox">
+              <div class="tbox-h"><h2 class="tbox-t">Задачи</h2>${open.length ? html`<span class="tbox-n">${open.length} в работе</span>` : null}</div>
+              <label class="tadd"><${Icon} n="plus" s=${16} w=${2.2} /><input type="text" placeholder="Новая задача, Enter чтобы добавить" value=${st.ct} onInput=${function (e) { self.setState({ ct: e.target.value }); }} onKeyDown=${function (e) { if (e.key === 'Enter') { e.preventDefault(); addTask(); } }} /></label>
+              <div class="tlist">
+                ${open.concat(done).map(function (t) {
+                  return html`<div key=${t.id} class=${'trow' + (t.done ? ' on' : '')}>
+                    <button class="tchk" aria-label="Отметить" onClick=${function () { self.patchClient(c.id, function (x) { return Object.assign({}, x, { tasks: x.tasks.map(function (y) { return y.id === t.id ? Object.assign({}, y, { done: !y.done, doneWeek: !y.done ? wk : null }) : y; }) }); }); }}><${Icon} n="check" s=${12} w=${3.4} /></button>
+                    <span class="ttext">${t.text}</span>
+                    <span class="tact">
+                      ${t.done ? null : html`<button class="mini" onClick=${function () { self.sendToday(c, t); }}>На сегодня</button>`}
+                      <button class="mini x" aria-label="Удалить" onClick=${function () {
+                        var snap = t;
+                        self.patchClient(c.id, function (x) { return Object.assign({}, x, { tasks: x.tasks.filter(function (y) { return y.id !== t.id; }) }); });
+                        self.toast('Задача удалена', function () { self.patchClient(c.id, function (x) { return Object.assign({}, x, { tasks: [snap].concat(x.tasks) }); }); });
+                      }}><${Icon} n="x" s=${12} w=${2.6} /></button>
+                    </span>
+                  </div>`;
+                })}
+                ${tasks.length ? null : html`<p class="soft-empty">Пусто. Запиши первое, что нужно сделать по клиенту.</p>`}
+              </div>
+            </section>
+          </div>
+
+          <aside class="ncol">
+            <section class="nbox">
+              <h2 class="tbox-t">Заметки</h2>
+              <div class="ncomp">
+                <textarea rows="3" placeholder="Мысль, итог созвона, идея для рилс. Cmd+Enter сохранит" value=${st.nq} onInput=${function (e) { self.setState({ nq: e.target.value }); }} onKeyDown=${function (e) { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); addNote(); } }}></textarea>
+                ${st.nq.trim() ? html`<button class="text-btn primary sm" onClick=${addNote}>Сохранить</button>` : null}
+              </div>
+              <div class="nlist">
+                ${notes.map(function (n) {
+                  return html`<div key=${n.id} class=${'note' + (n.pin ? ' pin' : '')}>
+                    <div class="note-h"><span>${n.pin ? 'Закреплено, ' : ''}${relDate(n.ts)}</span>
+                      <span class="note-a">
+                        <button aria-label=${n.pin ? 'Открепить' : 'Закрепить'} onClick=${function () { self.patchClient(c.id, function (x) { return Object.assign({}, x, { notes: x.notes.map(function (y) { return y.id === n.id ? Object.assign({}, y, { pin: !y.pin }) : y; }) }); }); }}><${Icon} n="pin" s=${13} w=${2} /></button>
+                        <button aria-label="Удалить заметку" onClick=${function () {
+                          var snap = n;
+                          self.patchClient(c.id, function (x) { return Object.assign({}, x, { notes: x.notes.filter(function (y) { return y.id !== n.id; }) }); });
+                          self.toast('Заметка удалена', function () { self.patchClient(c.id, function (x) { return Object.assign({}, x, { notes: [snap].concat(x.notes) }); }); });
+                        }}><${Icon} n="x" s=${12} w=${2.6} /></button>
+                      </span>
+                    </div>
+                    <div class="note-t">${n.text}</div>
+                  </div>`;
+                })}
+                ${notes.length ? null : html`<p class="soft-empty">Здесь будут твои заметки по клиенту. Важное можно закрепить наверху.</p>`}
+              </div>
+            </section>
+          </aside>
+        </div>
+      </div>`;
+    }
+
+    sendToday(c, t) {
+      var id = this.state.nextId, first = c.name.split(' ')[0];
+      this.setState(function (s2) { return { nextId: s2.nextId + 1, order: [id].concat(s2.order), tasks: s2.tasks.concat([{ id: id, title: first + ': ' + t.text, notes: '', done: false, today: true, subs: [] }]) }; });
+      this.toast('Добавлено в Сегодня', null);
     }
 
     renderIsland() {
@@ -329,7 +764,7 @@ main{padding:28px 48px 120px 104px;width:100%}
         <div class="nav">
           <div class="nav-ind" style=${{ transform: 'translateY(' + idx * 40 + 'px)' }}></div>
           ${NAV.map(function (n) {
-            return html`<button class=${'nav-btn' + (st.nav === n[0] ? ' on' : '')} aria-label=${n[1]} aria-current=${st.nav === n[0] ? 'page' : null} onClick=${function () { self.setState({ nav: n[0] }); }}>
+            return html`<button class=${'nav-btn' + (st.nav === n[0] ? ' on' : '')} aria-label=${n[1]} aria-current=${st.nav === n[0] ? 'page' : null} onClick=${function () { self.setState({ nav: n[0], clientId: null }); window.scrollTo(0, 0); }}>
               <${Icon} n=${n[0]} /><span class="nav-label">${n[1]}</span></button>`;
           })}
         </div>
@@ -340,7 +775,11 @@ main{padding:28px 48px 120px 104px;width:100%}
       var st = this.state, self = this;
       var q = st.query.trim().toLowerCase();
       var match = function (t) { return !q || (t.title || '').toLowerCase().indexOf(q) !== -1; };
-      var active = st.tasks.filter(function (t) { return !t.done && match(t); });
+      var byId = {}; st.tasks.forEach(function (t) { byId[t.id] = t; });
+      var live = st.order.map(function (k) { return byId[k]; }).filter(function (t) { return t && !t.done && match(t); });
+      st.tasks.forEach(function (t) { if (st.order.indexOf(t.id) === -1 && !t.done && match(t)) live.push(t); });
+      var todayL = live.filter(function (t) { return t.today; }), restL = live.filter(function (t) { return !t.today; });
+      var dt = st.drag ? byId[st.drag.id] : null;
       var done = st.tasks.filter(function (t) { return t.done; });
       var doneShown = done.filter(match);
       return html`<div>
@@ -355,23 +794,24 @@ main{padding:28px 48px 120px 104px;width:100%}
             <button class="plus" aria-label="Новая задача" onClick=${function (e) { self.addTask(e); }}><${Icon} n="plus" s=${18} w=${2.4} /></button>
           </div>
         </header>
-        ${active.length ? html`<div class="grid">
-          ${active.map(function (t, i) {
-            var next = t.subs.find(function (x) { return !x.done; });
-            var meta = !t.subs.length ? 'Шагов пока нет' : (next ? 'Дальше: ' + next.text : 'Все шаги закрыты');
-            return html`<button key=${t.id} ref=${function (el) { if (el) self.cardEls[t.id] = el; else delete self.cardEls[t.id]; }} class=${'card' + (st.leaving === t.id ? ' leaving' : '')} style=${{ animationDelay: (i * 35) + 'ms' }} onClick=${function (e) { self.open(t.id, e.currentTarget); }}>
-              <span class="card-top"><span class=${'card-title' + (t.title ? '' : ' empty')}>${t.title || 'Без названия'}</span><span class="go" aria-hidden="true"><${Icon} n="arrow" s=${14} w=${2.4} /></span></span>
-              <span class="card-foot">
-                <span class="segs">${(t.subs.length ? t.subs : [{ done: false }]).map(function (s, j) { return html`<span key=${j} class=${'seg' + (s.done ? ' on' : '')}></span>`; })}</span>
-                <span class="meta">${meta}</span>
-              </span>
-            </button>`;
-          })}
+        ${st.tasks.some(function (t) { return !t.done; }) ? html`<div>
+          <div class="sec-head"><h2 class="sec-t">Сегодня</h2><span class="sec-s">Перетащи сюда то, за что садишься сегодня</span></div>
+          <div class=${'grid zone today' + (st.drag ? ' armed' : '')} data-zone="today">
+            ${todayL.map(function (t, i) { return self.renderCard(t, i); })}
+            ${todayL.length ? null : html`<div class="dropzone"><${Icon} n="plus" s=${18} w=${2} />Перетащи задачу сюда</div>`}
+          </div>
+          <div class="sec-head" style="margin-top:36px"><h2 class="sec-t">Все задачи</h2><span class="sec-s">Разгребаешь, когда закрыл сегодняшние</span></div>
+          <div class="grid zone" data-zone="rest">
+            ${restL.map(function (t, i) { return self.renderCard(t, i + todayL.length); })}
+            ${restL.length ? null : html`<div class="dropzone muted">Здесь пусто, добавь задачу плюсом</div>`}
+          </div>
+          ${q && !todayL.length && !restL.length ? html`<div class="empty" style="min-height:240px"><span class="empty-ic"><${Icon} n="search" s=${22} w=${2} /></span><span class="empty-t">Ничего не нашлось</span><span class="empty-s">Попробуй другое слово</span></div>` : null}
         </div>` : html`<div class="empty">
-          <span class="empty-ic"><${Icon} n=${q ? 'search' : 'plus'} s=${22} w=${2} /></span>
-          <span class="empty-t">${q ? 'Ничего не нашлось' : (done.length ? 'Все задачи закрыты' : 'Задач пока нет')}</span>
-          <span class="empty-s">${q ? 'Попробуй другое слово' : 'Нажми плюс справа сверху, чтобы добавить'}</span>
+          <span class="empty-ic"><${Icon} n="plus" s=${22} w=${2} /></span>
+          <span class="empty-t">${done.length ? 'Все задачи закрыты' : 'Задач пока нет'}</span>
+          <span class="empty-s">Нажми плюс справа сверху, чтобы добавить</span>
         </div>`}
+        ${dt ? html`<div class="card float" style=${{ left: (st.drag.x - st.drag.ox) + 'px', top: (st.drag.y - st.drag.oy) + 'px', width: st.drag.w + 'px', height: st.drag.h + 'px' }}>${this.cardInner(dt, '')}</div>` : null}
         ${done.length ? html`<div>
           <button class=${'done-toggle' + (st.showDone ? ' open' : '')} aria-expanded=${st.showDone} onClick=${function () { self.setState({ showDone: !st.showDone }); }}>
             Выполнено <span class="n">${done.length}</span><${Icon} n="chev" s=${14} w=${2.4} />
@@ -456,12 +896,12 @@ main{padding:28px 48px 120px 104px;width:100%}
         <img class="logo" src="data:image/png;base64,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" alt="LARP" />
         ${this.renderIsland()}
         <main>
-          ${st.nav === 'tasks' ? this.renderTasks() : html`<div class="soon" key=${st.nav}><h1 class="h1">${names[st.nav]}</h1><p>Этот раздел соберем следующим.</p></div>`}
+          ${st.nav === 'tasks' ? this.renderTasks() : st.nav === 'clients' ? (function () { var c = st.clientId != null ? st.clients.find(function (x) { return x.id === st.clientId; }) : null; return c ? self.renderClient(c) : self.renderClients(); })() : html`<div class="soon" key=${st.nav}><h1 class="h1">${names[st.nav]}</h1><p>Этот раздел соберем следующим.</p></div>`}
         </main>
         ${this.renderModal()}
         <div class=${'toast' + (st.toast ? ' on' : '')} role="status" aria-live="polite">
           <span class="tt">${st.toast || ''}</span>
-          <button onClick=${function () { self.undo(); }}>Вернуть</button>
+          ${this._undo ? html`<button onClick=${function () { self.undo(); }}>Вернуть</button>` : null}
         </div>
       </div>`;
     }
