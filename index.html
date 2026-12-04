@@ -444,6 +444,44 @@ a.th-row:hover,a.th-row:hover+a.th-row{box-shadow:none}
 .vbar{display:block;width:56px;height:6px;border-radius:99px;background:#EEF0F4;overflow:hidden}
 .vbar i{display:block;height:100%;border-radius:99px;background:var(--blue)}
 .th-headr .th-vw{justify-content:flex-end}
+
+/* threads v3: one line, today, posts */
+.th-hero{gap:32px}
+.th-who{gap:4px}
+.th-today{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:0 32px;border-left:1px solid rgba(255,255,255,.1);border-right:1px solid rgba(255,255,255,.1)}
+.th-tk{font-size:13px;color:#9BA0AA}
+.th-tv{font-family:Manrope,sans-serif;font-size:40px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.th-tv small{font-size:20px;color:#9BA0AA;letter-spacing:-.02em}
+.th-segs{display:flex;gap:4px}
+.th-segs i{display:block;width:26px;height:6px;border-radius:99px;background:rgba(255,255,255,.14);transition:background .3s ease}
+.th-segs i.on{background:#6F8BFF}
+.th-views{margin-top:16px;padding:26px 28px 22px}
+.th-vh{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:22px}
+.th-vk{display:block;font-size:14px;font-weight:600;color:var(--mute)}
+.th-vv{display:block;margin-top:4px;font-family:Manrope,sans-serif;font-size:44px;font-weight:800;letter-spacing:-.045em;line-height:1.05}
+.ln{position:relative;padding-bottom:28px}
+.ln-plot{position:relative}
+.ln-grid{position:absolute;left:0;right:0;height:0;padding-left:48px}
+.ln-grid::after{content:'';display:block;border-top:1px dashed #E3E6EB}
+.ln-grid span{position:absolute;left:0;top:-8px;width:38px;text-align:right;font-size:11px;font-weight:600;color:var(--faint)}
+.ln-area{position:absolute;top:0;bottom:0;left:48px;right:0;cursor:crosshair}
+.ln-area svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ln-fill{opacity:0;animation:fadein .8s ease .5s forwards}
+.ln-line{fill:none;stroke:var(--blue);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.ln-area svg{animation:reveal 1.2s cubic-bezier(.65,0,.35,1) both}
+@keyframes reveal{from{clip-path:inset(-20px 100% -20px 0)}to{clip-path:inset(-20px 0 -20px 0)}}
+.ln-line.part{stroke-dasharray:5 6;opacity:.55}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.ln-guide{position:absolute;top:0;bottom:0;width:0;border-left:1px solid #CBD2DC;pointer-events:none}
+.ln-dot{position:absolute;left:-6px;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#fff;box-shadow:0 0 0 2.5px var(--blue),0 2px 6px rgba(58,91,240,.35)}
+.ln-tip{position:absolute;left:0;min-width:120px;padding:9px 12px;border-radius:12px;background:#111318;color:#fff;box-shadow:0 14px 32px -12px rgba(16,24,40,.45);display:flex;flex-direction:column;gap:2px;white-space:nowrap}
+.ln-tt{font-size:12px;color:#9BA0AA}
+.ln-tv{font-family:Manrope,sans-serif;font-size:20px;font-weight:800;letter-spacing:-.02em}
+.ln-tn{font-size:11px;color:#8FA4FF}
+.ln-x{position:relative;height:16px;margin:12px 0 0 48px}
+.ln-x span{position:absolute;top:0;transform:translateX(-50%);font-size:11px;font-weight:600;color:var(--faint);white-space:nowrap}
+.ln-x span:first-child{transform:none}
+.ln-x span:last-child{transform:translateX(-100%)}
 </style>
 </head>
 <body>
@@ -540,88 +578,62 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   var MONS = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
   function niceMax(v) { if (v <= 0) return 4; var p = Math.pow(10, Math.floor(Math.log10(v))), m = [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10]; for (var i = 0; i < m.length; i++) if (m[i] * p >= v * 1.04) return m[i] * p; return 10 * p; }
 
-  /* ---------- views: hatched bars with a travelling lens ---------- */
-  class LensChart extends Component {
-    constructor(p) { super(p); var n = p.items.length; this.state = { shown: p.pin != null ? p.pin : n - 1, pinned: p.pin != null ? p.pin : n - 1 }; this.cols = createRef(); }
-    componentDidUpdate(pp) { if (pp.items.length !== this.props.items.length || pp.pin !== this.props.pin) { var i = this.props.pin != null ? this.props.pin : this.props.items.length - 1; this.setState({ shown: i, pinned: i }); } }
-    idx(x) { var b = this.cols.current.getBoundingClientRect(), n = this.props.items.length; return Math.max(0, Math.min(n - 1, Math.floor((x - b.left) / b.width * n))); }
+  /* ---------- views line, like Threads insights ---------- */
+  function monoPath(pts) {
+    var n = pts.length; if (n < 2) return '';
+    var dx = [], m = [], t = [];
+    for (var i = 0; i < n - 1; i++) { dx[i] = pts[i + 1][0] - pts[i][0]; m[i] = (pts[i + 1][1] - pts[i][1]) / dx[i]; }
+    t[0] = m[0]; t[n - 1] = m[n - 2];
+    for (i = 1; i < n - 1; i++) t[i] = m[i - 1] * m[i] <= 0 ? 0 : 3 * (dx[i - 1] + dx[i]) / ((2 * dx[i] + dx[i - 1]) / m[i - 1] + (dx[i] + 2 * dx[i - 1]) / m[i]);
+    var d = 'M' + pts[0][0].toFixed(2) + ' ' + pts[0][1].toFixed(2);
+    for (i = 0; i < n - 1; i++) {
+      var h = dx[i] / 3;
+      d += ' C' + (pts[i][0] + h).toFixed(2) + ' ' + (pts[i][1] + h * t[i]).toFixed(2) + ' ' + (pts[i + 1][0] - h).toFixed(2) + ' ' + (pts[i + 1][1] - h * t[i + 1]).toFixed(2) + ' ' + pts[i + 1][0].toFixed(2) + ' ' + pts[i + 1][1].toFixed(2);
+    }
+    return d;
+  }
+  class LineChart extends Component {
+    constructor(p) { super(p); this.state = { hi: null }; this.box = createRef(); }
+    pick(e) { var b = this.box.current.getBoundingClientRect(), n = this.props.items.length; var i = Math.round((e.clientX - b.left) / b.width * (n - 1)); this.setState({ hi: Math.max(0, Math.min(n - 1, i)) }); }
     render() {
-      var self = this, p = this.props, it = p.items, n = it.length, st = this.state, s = Math.min(st.shown, n - 1), H = p.h || 280;
+      var self = this, it = this.props.items, n = it.length, H = this.props.h || 260, W = 1000, hi = this.state.hi;
       var max = niceMax(Math.max.apply(null, it.map(function (x) { return x.value; }).concat([1])));
-      var cur = it[s] || { value: 0 }, top = H * (1 - cur.value / max);
-      var avg = p.avg;
-      var shift = n > 1 ? 8 + s / (n - 1) * 84 : 50;
-      return html`<div class="lc" style=${{ '--n': n }}>
-        <div class="lc-plot" style=${{ height: H + 'px' }}>
-          ${[0, 1, 2, 3, 4].map(function (i) { return html`<div class="lc-grid" key=${'g' + i} style=${{ top: (i / 4 * 100) + '%' }}><span>${fmtK(max * (1 - i / 4))}</span></div>`; })}
-          ${avg ? html`<div class="lc-avg" style=${{ top: (H * (1 - avg / max)) + 'px' }}><span>в среднем ${fmtK(avg)}</span></div>` : null}
-          <div class="lc-cols" ref=${this.cols}
-            onPointerMove=${function (e) { if (e.pointerType === 'mouse') { var i = self.idx(e.clientX); if (i !== self.state.shown) self.setState({ shown: i }); } }}
-            onPointerLeave=${function (e) { if (e.pointerType === 'mouse') self.setState({ shown: self.state.pinned }); }}
-            onClick=${function (e) { var i = self.idx(e.clientX); self.setState({ shown: i, pinned: i }); }}>
-            <div class="lc-lens" style=${{ transform: 'translateX(' + (s * 100) + '%)' }}><span class="lc-trk"><i class=${'lc-lf' + (cur.partial ? ' part' : '')} style=${{ transform: 'translateY(' + (100 - Math.min(100, cur.value / max * 100)) + '%)' }}><b></b></i></span></div>
-            ${it.map(function (x, i) {
-              var y = 100 - Math.min(100, x.value / max * 100);
-              return html`<div class="lc-col" key=${x.key}>
-                <span class="lc-trk"><i class=${'lc-f' + (x.partial ? ' part' : '')} style=${{ transform: 'translateY(' + y + '%)', animationDelay: (i * (n > 10 ? 18 : 45)) + 'ms' }}></i></span>
-                <span class=${'lc-x' + (i === s ? ' on' : '')}>${x.label}</span>
-              </div>`;
-            })}
-            <div class="lc-tipw" style=${{ transform: 'translate(' + (s * 100) + '%,' + Math.max(-14, top - 112) + 'px)' }}>
-              <div class="lc-tip" style=${{ transform: 'translateX(-' + shift + '%)' }}>
-                <div class="lc-tt">${cur.title}</div>
-                <div class="lc-tv"><${Count} value=${cur.value} dur=${500} /></div>
-                ${(cur.rows || []).map(function (r) { return html`<div class="lc-tr" key=${r[0]}><span>${r[0]}</span><b>${r[1]}</b></div>`; })}
-                ${cur.partial ? html`<div class="lc-tn">Meta еще досчитывает этот день</div>` : null}
+      var X = function (i) { return n > 1 ? i / (n - 1) * W : 0; }, Y = function (v) { return H - v / max * H; };
+      var pts = it.map(function (x, i) { return [X(i), Y(x.value)]; });
+      var line = monoPath(pts), area = line + ' L' + W + ' ' + H + ' L0 ' + H + ' Z';
+      var cut = it.findIndex(function (x) { return x.partial; }); if (cut < 0) cut = n; var cx = cut >= n ? W : X(Math.max(0, cut - 1));
+      var step = Math.max(1, Math.round(n / 6));
+      var cur = hi != null ? it[hi] : null;
+      var uid = 'lg' + n;
+      return html`<div class="ln">
+        <div class="ln-plot" style=${{ height: H + 'px' }}>
+          ${[0, 1, 2, 3].map(function (i) { return html`<div class="ln-grid" key=${'g' + i} style=${{ top: (i / 3 * 100) + '%' }}><span>${fmtK(max * (1 - i / 3))}</span></div>`; })}
+          <div class="ln-area" ref=${this.box} onPointerMove=${function (e) { self.pick(e); }} onPointerLeave=${function () { self.setState({ hi: null }); }}>
+            <svg viewBox=${'0 0 ' + W + ' ' + H} preserveAspectRatio="none" key=${'s' + n}>
+              <defs>
+                <linearGradient id=${uid} x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3A5BF0" stop-opacity=".18" /><stop offset="1" stop-color="#3A5BF0" stop-opacity="0" /></linearGradient>
+                <clipPath id=${uid + 'a'}><rect x="0" y="-10" width=${cx} height=${H + 20} /></clipPath>
+                <clipPath id=${uid + 'b'}><rect x=${cx} y="-10" width=${W - cx + 2} height=${H + 20} /></clipPath>
+              </defs>
+              <path class="ln-fill" d=${area} fill=${'url(#' + uid + ')'} />
+              <path class="ln-line" d=${line} clip-path=${'url(#' + uid + 'a)'} />
+              ${cut < n ? html`<path class="ln-line part" d=${line} clip-path=${'url(#' + uid + 'b)'} />` : null}
+            </svg>
+            ${cur ? html`<div class="ln-guide" style=${{ left: (hi / Math.max(1, n - 1) * 100) + '%' }}>
+              <i class="ln-dot" style=${{ top: Y(cur.value) + 'px' }}></i>
+              <div class="ln-tip" style=${{ top: Math.max(0, Y(cur.value) - 70) + 'px', transform: 'translateX(-' + (10 + hi / Math.max(1, n - 1) * 80) + '%)' }}>
+                <span class="ln-tt">${cur.title}</span>
+                <b class="ln-tv">${fmtN(cur.value)}</b>
+                ${cur.partial ? html`<span class="ln-tn">Meta еще досчитывает</span>` : null}
               </div>
-            </div>
+            </div>` : null}
           </div>
         </div>
-      </div>`;
-    }
-  }
-
-  /* ---------- posts: segments up to the daily target ---------- */
-  class SegChart extends Component {
-    constructor(p) { super(p); this.state = { shown: p.items.length - 1 }; }
-    componentDidUpdate(pp) { if (pp.items.length !== this.props.items.length) this.setState({ shown: this.props.items.length - 1 }); }
-    render() {
-      var self = this, p = this.props, it = p.items, n = it.length, T = p.target, s = Math.min(this.state.shown, n - 1);
-      var rows = Math.max(T || 0, Math.max.apply(null, it.map(function (x) { return x.value; }).concat([1])));
-      var cur = it[s] || { value: 0 };
-      return html`<div class="sc" style=${{ '--n': n, '--rows': rows }} onPointerLeave=${function () { self.setState({ shown: n - 1 }); }}>
-        <div class="sc-cols">
-          ${it.map(function (x, i) {
-            var segs = [];
-            for (var r = 0; r < rows; r++) {
-              var cls = 'sc-s' + (r < x.value ? (T && x.value >= T ? ' hit' : ' on') : '') + (T && r < T ? ' goal' : '');
-              segs.push(html`<i class=${cls} key=${r} style=${{ animationDelay: (i * (n > 10 ? 14 : 40) + r * 22) + 'ms' }}></i>`);
-            }
-            return html`<div class=${'sc-col' + (i === s ? ' sel' : '')} key=${x.key} onPointerEnter=${function () { self.setState({ shown: i }); }}>
-              <span class="sc-stack">${segs}</span>
-              <span class=${'lc-x' + (i === s ? ' on' : '')}>${x.label}</span>
-            </div>`;
-          })}
-        </div>
-        <div class="sc-cap"><b>${cur.title}</b><span>${cur.value} ${plural(cur.value, 'пост', 'поста', 'постов')}${T ? ' из ' + T : ''}</span></div>
+        <div class="ln-x">${it.map(function (x, i) { return (n - 1 - i) % step === 0 ? html`<span key=${x.key} style=${{ left: (i / Math.max(1, n - 1) * 100) + '%' }}>${x.short}</span>` : null; })}</div>
       </div>`;
     }
   }
   function plural(n, a, b, c) { var m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 12 || h > 14) ? b : c; }
-
-  /* ---------- mini spark for KPI ---------- */
-  function Spark(p) {
-    var v = p.values, n = v.length; if (n < 2) return null;
-    var mx = Math.max.apply(null, v.concat([1]));
-    var pts = v.map(function (x, i) { return [2 + i * (96 / (n - 1)), 34 - x / mx * 30]; });
-    var d = pts.map(function (q, i) { return (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1); }).join(' ');
-    var e = pts[n - 1];
-    return html`<svg class="spark" viewBox="0 0 100 38" preserveAspectRatio="none"><path class="spark-a" d=${d + ' L98 38 L2 38 Z'} /><path class="spark-l" d=${d} pathLength="1" /><circle cx=${e[0]} cy=${e[1]} r="3" /></svg>`;
-  }
-  function MiniBars(p) {
-    var v = p.values, mx = Math.max.apply(null, v.concat([1]));
-    return html`<span class="mbars">${v.map(function (x, i) { return html`<i key=${i} class=${i === v.length - 1 ? 'last' : ''}><b style=${{ transform: 'translateY(' + (100 - x / mx * 100) + '%)', animationDelay: (i * 30) + 'ms' }}></b></i>`; })}</span>`;
-  }
 
   class App extends Component {
     constructor() {
@@ -1177,73 +1189,51 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       var fmt = fmtN;
       var since = Date.now() - P * 864e5;
       var prof = th.profile.length ? th.profile[th.profile.length - 1] : null;
-      var head = function (extra) {
-        var upd = th.log ? new Date(th.log.ran_at) : null;
-        return html`<header class="head">
-          <h1 class="h1">Threads</h1>
-          <div class="tools">
-            ${upd ? html`<span class="th-upd">Обновлено ${relDate(upd.getTime())}</span>` : null}
-            ${extra ? html`<div class="seg2" style=${{ '--i': P === 7 ? 0 : 1 }}><span class="seg2-pill"></span>${[7, 30].map(function (p) { return html`<button class=${P === p ? 'on' : ''} onClick=${function () { self.setState({ thPeriod: p }); }}>${p} дней</button>`; })}</div>` : null}
-            <button class="rb" aria-label="Обновить" onClick=${function () { self.refreshThreads(); }}><span class=${st.thBusy ? 'spin' : ''} style="display:flex"><${Icon} n="refresh" s=${17} w=${2} /></span><span class="tip">Обновить сейчас</span></button>
-          </div>
-        </header>`;
-      };
-      if (!prof && !th.loading) {
-        var lg = th.log;
-        return html`<div class="thv">${head(false)}
-          <div class="empty" style="min-height:420px">
-            <span class="empty-ic"><${Icon} n="threads" s=${22} w=${2} /></span>
-            <span class="empty-t">Данных пока нет</span>
-            <span class="empty-s">${lg && !lg.ok ? 'Последняя попытка: ' + lg.message : 'Нажми кнопку обновления справа сверху'}</span>
-          </div>
-        </div>`;
-      }
-      if (!prof) return html`<div class="thv"><header class="head"><h1 class="h1">Threads</h1></header></div>`;
+      var upd = th.log ? new Date(th.log.ran_at) : null;
+      var tools = html`<div class="tools">
+        ${upd ? html`<span class="th-upd">Обновлено ${relDate(upd.getTime())}</span>` : null}
+        <button class="rb" aria-label="Обновить" onClick=${function () { self.refreshThreads(); }}><span class=${st.thBusy ? 'spin' : ''} style="display:flex"><${Icon} n="refresh" s=${17} w=${2} /></span><span class="tip">Обновить сейчас</span></button>
+      </div>`;
+      if (!prof) return html`<div class="thv"><header class="head"><h1 class="h1">Threads</h1>${tools}</header>
+        ${th.loading ? null : html`<div class="empty" style="min-height:420px"><span class="empty-ic"><${Icon} n="threads" s=${22} w=${2} /></span><span class="empty-t">Данных пока нет</span><span class="empty-s">${th.log && !th.log.ok ? 'Последняя попытка: ' + th.log.message : 'Нажми обновить справа сверху'}</span></div>`}
+      </div>`;
 
-      var inP = function (iso) { return Date.parse(iso) >= since; };
-      var posts = th.posts.filter(function (p) { return inP(p.posted_at); });
       var old = th.profile.filter(function (p) { return Date.parse(p.day) <= since + 864e5; });
       var base = old.length ? old[old.length - 1] : (th.profile.length > 1 ? th.profile[0] : null);
-      var delta = base && prof.followers != null && base.followers != null && base !== prof ? prof.followers - base.followers : null;
+      var delta = base && base !== prof && prof.followers != null && base.followers != null ? prof.followers - base.followers : null;
 
-      var days = [];
-      for (var i = P - 1; i >= 0; i--) days.push(new Date(Date.now() - i * 864e5));
       var vmap = {}; th.views.forEach(function (v) { vmap[v.day] = v.views; });
-      var pmap = {}; posts.forEach(function (p) { var k = dayKey(new Date(p.posted_at)); pmap[k] = (pmap[k] || 0) + 1; });
-      var mine = th.replies.filter(function (r) { return inP(r.posted_at); });
-      var rmap = {}; mine.forEach(function (r) { var k = dayKey(new Date(r.posted_at)); rmap[k] = (rmap[k] || 0) + 1; });
-      var cmap = {}; posts.forEach(function (p) { var k = dayKey(new Date(p.posted_at)); cmap[k] = (cmap[k] || 0) + (p.replies || 0); });
       var todayK = dayKey(new Date()), yestK = dayKey(new Date(Date.now() - 864e5));
-      var series = function (m) { return days.map(function (d) { return m[dayKey(d)] || 0; }); };
-      var vs = series(vmap), ps = series(pmap);
-      var views = vs.reduce(function (a, b) { return a + b; }, 0);
-      var full = days.filter(function (d) { var k = dayKey(d); return k !== todayK && k !== yestK; });
-      var avg = full.length ? Math.round(full.reduce(function (a, d) { return a + (vmap[dayKey(d)] || 0); }, 0) / full.length) : 0;
-      var replies = posts.reduce(function (s, p) { return s + (p.replies || 0); }, 0);
-      var underOwn = mine.filter(function (r) { return r.own_thread !== false; }).length, atOthers = mine.length - underOwn;
+      var items = [];
+      for (var i = P - 1; i >= 0; i--) {
+        var d = new Date(Date.now() - i * 864e5), k = dayKey(d);
+        items.push({ key: k, value: vmap[k] || 0, partial: k === todayK || k === yestK, short: d.getDate() + ' ' + MONS[d.getMonth()], title: k === todayK ? 'Сегодня' : k === yestK ? 'Вчера' : WD[d.getDay()] + ', ' + d.getDate() + ' ' + MONS[d.getMonth()] });
+      }
+      var views = items.reduce(function (s, x) { return s + x.value; }, 0);
+
       var target = (st.tasks.find(function (t) { return t.daily && t.threadsTarget; }) || {}).threadsTarget || 0;
-      var hitDays = target ? days.filter(function (d) { return (pmap[dayKey(d)] || 0) >= target; }).length : 0;
-      var lab = function (d) { return P > 7 ? String(d.getDate()) : WD[d.getDay()]; };
-      var ttl = function (d) { var k = dayKey(d); return k === todayK ? 'Сегодня' : k === yestK ? 'Вчера' : WD[d.getDay()] + ', ' + d.getDate() + ' ' + MONS[d.getMonth()]; };
+      var today = self.postsToday();
+      var last = th.posts.length ? th.posts.reduce(function (a, p) { return Date.parse(p.posted_at) > Date.parse(a.posted_at) ? p : a; }) : null;
+      var segs = []; for (var s = 0; s < Math.max(target, today); s++) segs.push(html`<i key=${s} class=${s < today ? 'on' : ''}></i>`);
 
-      var vItems = days.map(function (d) {
-        var k = dayKey(d);
-        return { key: k, label: lab(d), title: ttl(d), value: vmap[k] || 0, partial: k === todayK || k === yestK, rows: [['Постов', String(pmap[k] || 0)], ['Комментариев', fmt(cmap[k] || 0)]] };
-      });
-      var pItems = days.map(function (d) { var k = dayKey(d); return { key: k, label: lab(d), title: ttl(d), value: pmap[k] || 0 }; });
-
+      var posts = th.posts.filter(function (p) { return Date.parse(p.posted_at) >= since; });
       var sorted = posts.slice().sort(function (a, b) { return st.thSort === 'date' ? Date.parse(b.posted_at) - Date.parse(a.posted_at) : (b[st.thSort] || 0) - (a[st.thSort] || 0); });
-      var topV = Math.max.apply(null, posts.map(function (p) { return p.views || 0; }).concat([1]));
       var col = function (k, t) { return html`<button class=${'th-col' + (st.thSort === k ? ' on' : '')} onClick=${function () { self.setState({ thSort: k }); }}>${t}</button>`; };
 
       return html`<div class="thv">
-        ${head(true)}
+        <header class="head"><h1 class="h1">Threads</h1>${tools}</header>
+
         <section class="th-hero">
           ${prof.picture ? html`<img class="th-av" src=${prof.picture} alt="" />` : html`<span class="th-av"></span>`}
           <div class="th-who">
             <span class="th-name">${prof.name || prof.username}</span>
             <a class="th-user" href=${'https://www.threads.net/@' + prof.username} target="_blank" rel="noopener">@${prof.username}</a>
-            ${prof.bio ? html`<span class="th-bio">${prof.bio}</span>` : null}
+          </div>
+          <div class="th-today">
+            <span class="th-tk">Постов сегодня</span>
+            <span class="th-tv"><${Count} value=${today} dur=${600} />${target ? html`<small> из ${target}</small>` : null}</span>
+            ${target ? html`<span class="th-segs">${segs}</span>` : null}
+            ${last ? html`<span class="th-tk">Последний ${relDate(Date.parse(last.posted_at))}</span>` : null}
           </div>
           <div class="th-fol">
             <span class="th-big"><${Count} value=${prof.followers || 0} /></span>
@@ -1252,30 +1242,24 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
           </div>
         </section>
 
-        <div class="th-kpis">
-          <div class="kpi"><span class="kpi-k">Просмотры</span><div class="kpi-row"><span class="kpi-v"><${Count} value=${views} /></span><${Spark} values=${vs} /></div><span class="kpi-s">в среднем ${fmt(avg)} в день</span></div>
-          <div class="kpi"><span class="kpi-k">Постов</span><div class="kpi-row"><span class="kpi-v"><${Count} value=${posts.length} /></span><${MiniBars} values=${ps.slice(-7)} /></div><span class="kpi-s">Сегодня ${self.postsToday()}${target ? ' из ' + target : ''}</span></div>
-          <div class="kpi"><span class="kpi-k">Комментарии под постами</span><div class="kpi-row"><span class="kpi-v"><${Count} value=${replies} /></span><${MiniBars} values=${series(cmap).slice(-7)} /></div><span class="kpi-s">под постами за ${P} дней</span></div>
-          <div class="kpi"><span class="kpi-k">Мои ответы</span><div class="kpi-row"><span class="kpi-v"><${Count} value=${mine.length} /></span><${MiniBars} values=${series(rmap).slice(-7)} /></div><span class="kpi-s">${underOwn} под своими, ${atOthers} у других</span></div>
-        </div>
-
-        <section class="box th-vbox">
-          <div class="box-h"><h2 class="box-t">Просмотры по дням</h2><span class="box-s"><${Count} value=${views} /> за ${P} дней</span></div>
-          <${LensChart} items=${vItems} avg=${avg} h=${300} pin=${vItems.reduce(function (b, x, i) { return x.value > vItems[b].value ? i : b; }, 0)} />
-        </section>
-
-        <section class="box th-pbox">
-          <div class="box-h"><h2 class="box-t">Посты по дням</h2>${target ? html`<span class="box-s">Цель ${target} в день, выполнена ${hitDays} ${plural(hitDays, 'день', 'дня', 'дней')} из ${P}</span>` : null}</div>
-          <${SegChart} items=${pItems} target=${target} />
+        <section class="box th-views">
+          <div class="th-vh">
+            <div>
+              <span class="th-vk">Просмотры</span>
+              <span class="th-vv"><${Count} value=${views} /></span>
+            </div>
+            <div class="seg2" style=${{ '--i': P === 7 ? 0 : 1 }}><span class="seg2-pill"></span>${[7, 30].map(function (p) { return html`<button class=${P === p ? 'on' : ''} onClick=${function () { self.setState({ thPeriod: p }); }}>${p} дней</button>`; })}</div>
+          </div>
+          <${LineChart} items=${items} h=${240} />
         </section>
 
         <section class="box th-list">
-          <div class="th-row th-headr"><span class="th-d">${col('date', 'Дата')}</span><span class="th-t">Пост</span><span class="th-n th-vw">${col('views', 'Просмотры')}</span><span class="th-n">${col('likes', 'Лайки')}</span><span class="th-n">${col('replies', 'Комментарии')}</span><span class="th-n">${col('reposts', 'Репосты')}</span></div>
+          <div class="th-row th-headr"><span class="th-d">${col('date', 'Дата')}</span><span class="th-t">Пост</span><span class="th-n">${col('views', 'Просмотры')}</span><span class="th-n">${col('likes', 'Лайки')}</span><span class="th-n">${col('replies', 'Комментарии')}</span></div>
           ${sorted.length ? sorted.map(function (p) {
             return html`<a class="th-row" key=${p.id} href=${p.permalink} target="_blank" rel="noopener">
               <span class="th-d">${relDate(Date.parse(p.posted_at))}</span>
               <span class="th-t">${p.text || 'Пост без текста'}</span>
-              <span class="th-n th-vw b"><span class="vbar"><i style=${{ width: Math.max(2, (p.views || 0) / topV * 100) + '%' }}></i></span>${fmt(p.views)}</span><span class="th-n">${fmt(p.likes)}</span><span class="th-n">${fmt(p.replies)}</span><span class="th-n">${fmt(p.reposts)}</span>
+              <span class="th-n b">${fmt(p.views)}</span><span class="th-n">${fmt(p.likes)}</span><span class="th-n">${fmt(p.replies)}</span>
             </a>`;
           }) : html`<p class="soft-empty">За этот период постов нет</p>`}
         </section>
