@@ -379,6 +379,71 @@ a.th-row:hover,a.th-row:hover+a.th-row{box-shadow:none}
 .th-col:hover{color:var(--ink)}
 .th-col.on{color:var(--blue)}
 @media (max-width:1100px){.th-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.th-charts{grid-template-columns:1fr}}
+
+/* threads v2 charts */
+.cnt{font-variant-numeric:tabular-nums}
+.seg2{position:relative}
+.seg2-pill{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 5px);border-radius:10px;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.08),0 2px 6px rgba(16,24,40,.06);transform:translateX(calc(var(--i) * (100% + 2px)));transition:transform .45s var(--spring)}
+.seg2 button{position:relative;z-index:1;min-width:92px}
+.seg2 button.on{background:transparent;box-shadow:none}
+.kpi-row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.spark{width:96px;height:38px;flex:none;overflow:visible}
+.spark-a{fill:rgba(58,91,240,.10)}
+.spark-l{fill:none;stroke:var(--blue);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.3s cubic-bezier(.65,0,.35,1) .2s forwards}
+.spark circle{fill:#fff;stroke:var(--blue);stroke-width:2;vector-effect:non-scaling-stroke}
+@keyframes draw{to{stroke-dashoffset:0}}
+.mbars{display:flex;align-items:stretch;gap:4px;height:38px;flex:none}
+.mbars i{position:relative;width:9px;border-radius:4px;background:#EEF0F4;overflow:hidden}
+.mbars b{position:absolute;inset:0;border-radius:4px;background:#C3CEFA;animation:rise .9s var(--out) both}
+.mbars i.last b{background:var(--blue)}
+@keyframes rise{from{transform:translateY(100%)}}
+
+.th-vbox,.th-pbox{margin-top:16px;padding:24px 28px 20px}
+.lc{position:relative;padding:8px 0 30px}
+.lc-plot{position:relative}
+.lc-grid{position:absolute;left:0;right:0;height:0;padding-left:52px}
+.lc-grid::after{content:'';display:block;border-top:1px dashed #DDE1E7}
+.lc-grid span{position:absolute;left:0;top:-8px;width:40px;text-align:right;font-size:11px;font-weight:600;color:var(--faint);font-variant-numeric:tabular-nums}
+.lc-avg{position:absolute;left:52px;right:0;height:0;border-top:1.5px dashed #F08A5D;z-index:2;pointer-events:none;transition:top .6s var(--spring)}
+.lc-avg span{position:absolute;right:0;top:-24px;padding:2px 8px;border-radius:7px;background:#FDEDE5;color:#C2562A;font-size:11px;font-weight:700;white-space:nowrap}
+.lc-cols{position:absolute;inset:0 0 0 52px;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));cursor:pointer}
+.lc-col{position:relative;display:flex;justify-content:center;height:100%}
+.lc-trk{position:relative;display:block;height:100%;width:min(28px,64%);border-radius:999px;overflow:hidden}
+.lc-f{position:absolute;inset:0;border-radius:999px;background:repeating-linear-gradient(-45deg,rgba(58,91,240,.26) 0 2px,transparent 2px 7px),rgba(58,91,240,.06);animation:rise 1s var(--out) both;transition:transform .7s var(--spring)}
+.lc-f.part{background:repeating-linear-gradient(-45deg,rgba(58,91,240,.16) 0 2px,transparent 2px 7px);box-shadow:inset 0 0 0 1.5px rgba(58,91,240,.35)}
+.lc-x{position:absolute;bottom:-26px;font-size:11px;font-weight:600;color:var(--faint);white-space:nowrap;transition:color .2s ease}
+.lc-x.on{color:var(--ink)}
+.lc-lens{position:absolute;top:0;bottom:0;left:0;width:calc(100% / var(--n));display:flex;justify-content:center;z-index:1;pointer-events:none;transition:transform .5s var(--spring)}
+.lc-lf{position:absolute;inset:0;border-radius:999px;background:linear-gradient(180deg,#8FA4FF,#3A5BF0 45%,#2440C8);box-shadow:inset 0 1px 0 rgba(255,255,255,.35);transition:transform .55s var(--spring);animation:rise 1.1s var(--out) .35s both}
+.lc-lf.part{background:repeating-linear-gradient(-45deg,rgba(255,255,255,.3) 0 2px,transparent 2px 7px),linear-gradient(180deg,#8FA4FF,#3A5BF0)}
+.lc-lf b{position:absolute;left:50%;top:7px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.3)}
+.lc-tipw{position:absolute;left:0;top:0;width:calc(100% / var(--n));z-index:3;pointer-events:none;transition:transform .5s var(--spring)}
+.lc-tip{position:absolute;left:50%;top:0;min-width:176px;padding:11px 14px 12px;border-radius:14px;background:#111318;color:#fff;box-shadow:0 18px 40px -14px rgba(16,24,40,.45);transition:transform .5s var(--spring);animation:tipin .5s var(--spring) .9s both}
+@keyframes tipin{from{opacity:0;scale:.92}}
+.lc-tt{font-size:12px;font-weight:600;color:#9BA0AA}
+.lc-tv{margin:2px 0 6px;font-family:Manrope,sans-serif;font-size:24px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.lc-tr{display:flex;justify-content:space-between;gap:18px;font-size:12px;line-height:1.7;color:#C5C9D1}
+.lc-tr b{color:#fff;font-weight:700}
+.lc-tn{margin-top:6px;font-size:11px;color:#8FA4FF}
+
+.sc{position:relative}
+.sc-cols{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0;padding-bottom:30px}
+.sc-col{position:relative;display:flex;justify-content:center;padding-top:4px;cursor:default}
+.sc-col.sel::before{content:'';position:absolute;inset:-4px 2px -30px;border-radius:14px;background:var(--soft2)}
+.sc-stack{position:relative;display:flex;flex-direction:column-reverse;gap:4px;width:min(28px,64%)}
+.sc-s{display:block;height:12px;border-radius:5px;background:#EEF0F4;animation:pop .5s var(--spring) both}
+.sc-s.goal{background:#E3E8FD}
+.sc-s.on{background:#9DB0FA}
+.sc-s.hit{background:var(--blue)}
+@keyframes pop{from{opacity:0;transform:scaleY(.2)}}
+.sc-cap{margin-top:2px;display:flex;align-items:baseline;gap:10px;font-size:13px;color:var(--mute)}
+.sc-cap b{color:var(--ink);font-weight:700}
+.th-pbox .box-h{margin-bottom:22px}
+
+.th-vw{width:150px;display:flex;align-items:center;justify-content:flex-end;gap:10px}
+.vbar{display:block;width:56px;height:6px;border-radius:99px;background:#EEF0F4;overflow:hidden}
+.vbar i{display:block;height:100%;border-radius:99px;background:var(--blue)}
+.th-headr .th-vw{justify-content:flex-end}
 </style>
 </head>
 <body>
@@ -450,6 +515,114 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 
   var NAV = [['tasks', 'Задачи'], ['leads', 'Лиды'], ['clients', 'Клиенты'], ['threads', 'Threads']];
 
+  /* ---------- count up ---------- */
+  class Count extends Component {
+    constructor(p) { super(p); this.v = reduce ? p.value : 0; this.state = { v: this.v }; }
+    componentDidMount() { this.run(); }
+    componentDidUpdate(pp) { if (pp.value !== this.props.value) this.run(); }
+    componentWillUnmount() { cancelAnimationFrame(this.raf); }
+    run() {
+      var self = this, from = this.v, to = this.props.value || 0, t0 = performance.now(), dur = this.props.dur || 1100;
+      cancelAnimationFrame(this.raf);
+      if (reduce || from === to) { this.v = to; this.setState({ v: to }); return; }
+      var step = function (t) {
+        var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 4);
+        self.v = from + (to - from) * e; self.setState({ v: self.v });
+        if (k < 1) self.raf = requestAnimationFrame(step);
+      };
+      this.raf = requestAnimationFrame(step);
+    }
+    render() { return html`<span class="cnt">${(this.props.fmt || fmtN)(Math.round(this.state.v))}</span>`; }
+  }
+  function fmtN(n) { return (n || 0).toLocaleString('ru-RU'); }
+  function fmtK(n) { return n >= 1e6 ? (n / 1e6).toFixed(1).replace('.0', '') + 'М' : n >= 1e4 ? Math.round(n / 1e3) + 'К' : n >= 1e3 ? (n / 1e3).toFixed(1).replace('.0', '') + 'К' : String(Math.round(n)); }
+  var WD = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
+  var MONS = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+  function niceMax(v) { if (v <= 0) return 4; var p = Math.pow(10, Math.floor(Math.log10(v))), m = [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10]; for (var i = 0; i < m.length; i++) if (m[i] * p >= v * 1.04) return m[i] * p; return 10 * p; }
+
+  /* ---------- views: hatched bars with a travelling lens ---------- */
+  class LensChart extends Component {
+    constructor(p) { super(p); var n = p.items.length; this.state = { shown: p.pin != null ? p.pin : n - 1, pinned: p.pin != null ? p.pin : n - 1 }; this.cols = createRef(); }
+    componentDidUpdate(pp) { if (pp.items.length !== this.props.items.length || pp.pin !== this.props.pin) { var i = this.props.pin != null ? this.props.pin : this.props.items.length - 1; this.setState({ shown: i, pinned: i }); } }
+    idx(x) { var b = this.cols.current.getBoundingClientRect(), n = this.props.items.length; return Math.max(0, Math.min(n - 1, Math.floor((x - b.left) / b.width * n))); }
+    render() {
+      var self = this, p = this.props, it = p.items, n = it.length, st = this.state, s = Math.min(st.shown, n - 1), H = p.h || 280;
+      var max = niceMax(Math.max.apply(null, it.map(function (x) { return x.value; }).concat([1])));
+      var cur = it[s] || { value: 0 }, top = H * (1 - cur.value / max);
+      var avg = p.avg;
+      var shift = n > 1 ? 8 + s / (n - 1) * 84 : 50;
+      return html`<div class="lc" style=${{ '--n': n }}>
+        <div class="lc-plot" style=${{ height: H + 'px' }}>
+          ${[0, 1, 2, 3, 4].map(function (i) { return html`<div class="lc-grid" key=${'g' + i} style=${{ top: (i / 4 * 100) + '%' }}><span>${fmtK(max * (1 - i / 4))}</span></div>`; })}
+          ${avg ? html`<div class="lc-avg" style=${{ top: (H * (1 - avg / max)) + 'px' }}><span>в среднем ${fmtK(avg)}</span></div>` : null}
+          <div class="lc-cols" ref=${this.cols}
+            onPointerMove=${function (e) { if (e.pointerType === 'mouse') { var i = self.idx(e.clientX); if (i !== self.state.shown) self.setState({ shown: i }); } }}
+            onPointerLeave=${function (e) { if (e.pointerType === 'mouse') self.setState({ shown: self.state.pinned }); }}
+            onClick=${function (e) { var i = self.idx(e.clientX); self.setState({ shown: i, pinned: i }); }}>
+            <div class="lc-lens" style=${{ transform: 'translateX(' + (s * 100) + '%)' }}><span class="lc-trk"><i class=${'lc-lf' + (cur.partial ? ' part' : '')} style=${{ transform: 'translateY(' + (100 - Math.min(100, cur.value / max * 100)) + '%)' }}><b></b></i></span></div>
+            ${it.map(function (x, i) {
+              var y = 100 - Math.min(100, x.value / max * 100);
+              return html`<div class="lc-col" key=${x.key}>
+                <span class="lc-trk"><i class=${'lc-f' + (x.partial ? ' part' : '')} style=${{ transform: 'translateY(' + y + '%)', animationDelay: (i * (n > 10 ? 18 : 45)) + 'ms' }}></i></span>
+                <span class=${'lc-x' + (i === s ? ' on' : '')}>${x.label}</span>
+              </div>`;
+            })}
+            <div class="lc-tipw" style=${{ transform: 'translate(' + (s * 100) + '%,' + Math.max(-14, top - 112) + 'px)' }}>
+              <div class="lc-tip" style=${{ transform: 'translateX(-' + shift + '%)' }}>
+                <div class="lc-tt">${cur.title}</div>
+                <div class="lc-tv"><${Count} value=${cur.value} dur=${500} /></div>
+                ${(cur.rows || []).map(function (r) { return html`<div class="lc-tr" key=${r[0]}><span>${r[0]}</span><b>${r[1]}</b></div>`; })}
+                ${cur.partial ? html`<div class="lc-tn">Meta еще досчитывает этот день</div>` : null}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>`;
+    }
+  }
+
+  /* ---------- posts: segments up to the daily target ---------- */
+  class SegChart extends Component {
+    constructor(p) { super(p); this.state = { shown: p.items.length - 1 }; }
+    componentDidUpdate(pp) { if (pp.items.length !== this.props.items.length) this.setState({ shown: this.props.items.length - 1 }); }
+    render() {
+      var self = this, p = this.props, it = p.items, n = it.length, T = p.target, s = Math.min(this.state.shown, n - 1);
+      var rows = Math.max(T || 0, Math.max.apply(null, it.map(function (x) { return x.value; }).concat([1])));
+      var cur = it[s] || { value: 0 };
+      return html`<div class="sc" style=${{ '--n': n, '--rows': rows }} onPointerLeave=${function () { self.setState({ shown: n - 1 }); }}>
+        <div class="sc-cols">
+          ${it.map(function (x, i) {
+            var segs = [];
+            for (var r = 0; r < rows; r++) {
+              var cls = 'sc-s' + (r < x.value ? (T && x.value >= T ? ' hit' : ' on') : '') + (T && r < T ? ' goal' : '');
+              segs.push(html`<i class=${cls} key=${r} style=${{ animationDelay: (i * (n > 10 ? 14 : 40) + r * 22) + 'ms' }}></i>`);
+            }
+            return html`<div class=${'sc-col' + (i === s ? ' sel' : '')} key=${x.key} onPointerEnter=${function () { self.setState({ shown: i }); }}>
+              <span class="sc-stack">${segs}</span>
+              <span class=${'lc-x' + (i === s ? ' on' : '')}>${x.label}</span>
+            </div>`;
+          })}
+        </div>
+        <div class="sc-cap"><b>${cur.title}</b><span>${cur.value} ${plural(cur.value, 'пост', 'поста', 'постов')}${T ? ' из ' + T : ''}</span></div>
+      </div>`;
+    }
+  }
+  function plural(n, a, b, c) { var m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 12 || h > 14) ? b : c; }
+
+  /* ---------- mini spark for KPI ---------- */
+  function Spark(p) {
+    var v = p.values, n = v.length; if (n < 2) return null;
+    var mx = Math.max.apply(null, v.concat([1]));
+    var pts = v.map(function (x, i) { return [2 + i * (96 / (n - 1)), 34 - x / mx * 30]; });
+    var d = pts.map(function (q, i) { return (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1); }).join(' ');
+    var e = pts[n - 1];
+    return html`<svg class="spark" viewBox="0 0 100 38" preserveAspectRatio="none"><path class="spark-a" d=${d + ' L98 38 L2 38 Z'} /><path class="spark-l" d=${d} pathLength="1" /><circle cx=${e[0]} cy=${e[1]} r="3" /></svg>`;
+  }
+  function MiniBars(p) {
+    var v = p.values, mx = Math.max.apply(null, v.concat([1]));
+    return html`<span class="mbars">${v.map(function (x, i) { return html`<i key=${i} class=${i === v.length - 1 ? 'last' : ''}><b style=${{ transform: 'translateY(' + (100 - x / mx * 100) + '%)', animationDelay: (i * 30) + 'ms' }}></b></i>`; })}</span>`;
+  }
+
   class App extends Component {
     constructor() {
       super();
@@ -474,6 +647,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     componentDidUpdate(pp, ps, rects) {
       save({ tasks: this.state.tasks, order: this.state.order, nextId: this.state.nextId });
       if (ps.tasks !== this.state.tasks || ps.order !== this.state.order || ps.clients !== this.state.clients) this.scheduleSync();
+      if (ps.nav !== this.state.nav && this.state.nav === 'threads' && this.state.user && !this.state.thBusy) { var lg = this.state.th.log; if (!lg || Date.now() - Date.parse(lg.ran_at) > 10 * 60000) this.refreshThreads(true); }
       if (reduce || !rects) return;
       var dragId = this.state.drag ? String(this.state.drag.id) : null;
       for (var id in this.cardEls) {
@@ -979,13 +1153,13 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         sb.from('threads_profile').select('*').order('day'),
         sb.from('threads_posts').select('*').gte('posted_at', since).order('posted_at', { ascending: false }),
         sb.from('threads_views_daily').select('*').order('day'),
-        sb.from('threads_my_replies').select('id,posted_at').gte('posted_at', since),
+        sb.from('threads_my_replies').select('id,posted_at,own_thread').gte('posted_at', since),
         sb.from('threads_sync_log').select('*').order('id', { ascending: false }).limit(1)
       ]).then(function (rs) {
         self.setState({ th: { loading: false, profile: rs[0].data || [], posts: rs[1].data || [], views: rs[2].data || [], replies: rs[3].data || [], log: (rs[4].data || [])[0] || null } }, function () { self.checkThreadsGoals(); });
       });
     }
-    refreshThreads() {
+    refreshThreads(quiet) {
       var self = this;
       this.setState({ thBusy: true });
       sb.auth.getSession().then(function (r) {
@@ -993,56 +1167,77 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         return fetch(SB_URL + '/functions/v1/threads-sync', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tok, 'apikey': SB_KEY }, body: '{}' });
       }).then(function (res) { return res.json(); }).then(function (j) {
         self.setState({ thBusy: false });
-        if (!j.ok) self.toast('Threads: ' + (j.error || 'ошибка'), null);
+        if (!j.ok && !quiet) self.toast('Threads: ' + (j.error || 'ошибка'), null);
         self.loadThreads();
-      }).catch(function (e) { self.setState({ thBusy: false }); self.toast('Threads: ' + e.message, null); });
+      }).catch(function (e) { self.setState({ thBusy: false }); if (!quiet) self.toast('Threads: ' + e.message, null); });
     }
 
     renderThreads() {
       var self = this, st = this.state, th = st.th, P = st.thPeriod;
-      var fmt = function (n) { return (n || 0).toLocaleString('ru-RU'); };
+      var fmt = fmtN;
       var since = Date.now() - P * 864e5;
       var prof = th.profile.length ? th.profile[th.profile.length - 1] : null;
+      var head = function (extra) {
+        var upd = th.log ? new Date(th.log.ran_at) : null;
+        return html`<header class="head">
+          <h1 class="h1">Threads</h1>
+          <div class="tools">
+            ${upd ? html`<span class="th-upd">Обновлено ${relDate(upd.getTime())}</span>` : null}
+            ${extra ? html`<div class="seg2" style=${{ '--i': P === 7 ? 0 : 1 }}><span class="seg2-pill"></span>${[7, 30].map(function (p) { return html`<button class=${P === p ? 'on' : ''} onClick=${function () { self.setState({ thPeriod: p }); }}>${p} дней</button>`; })}</div>` : null}
+            <button class="rb" aria-label="Обновить" onClick=${function () { self.refreshThreads(); }}><span class=${st.thBusy ? 'spin' : ''} style="display:flex"><${Icon} n="refresh" s=${17} w=${2} /></span><span class="tip">Обновить сейчас</span></button>
+          </div>
+        </header>`;
+      };
       if (!prof && !th.loading) {
         var lg = th.log;
-        return html`<div class="thv">
-          <header class="head"><h1 class="h1">Threads</h1><div class="tools"><button class="text-btn primary" onClick=${function () { self.refreshThreads(); }}>${st.thBusy ? 'Загружаю' : 'Загрузить данные'}</button></div></header>
+        return html`<div class="thv">${head(false)}
           <div class="empty" style="min-height:420px">
             <span class="empty-ic"><${Icon} n="threads" s=${22} w=${2} /></span>
             <span class="empty-t">Данных пока нет</span>
-            <span class="empty-s">${lg && !lg.ok ? 'Последняя попытка: ' + lg.message : 'Нажми «Загрузить данные», дальше они обновляются сами каждый час'}</span>
+            <span class="empty-s">${lg && !lg.ok ? 'Последняя попытка: ' + lg.message : 'Нажми кнопку обновления справа сверху'}</span>
           </div>
         </div>`;
       }
       if (!prof) return html`<div class="thv"><header class="head"><h1 class="h1">Threads</h1></header></div>`;
+
       var inP = function (iso) { return Date.parse(iso) >= since; };
       var posts = th.posts.filter(function (p) { return inP(p.posted_at); });
       var old = th.profile.filter(function (p) { return Date.parse(p.day) <= since + 864e5; });
       var base = old.length ? old[old.length - 1] : (th.profile.length > 1 ? th.profile[0] : null);
-      var delta = base && prof.followers != null && base.followers != null ? prof.followers - base.followers : null;
+      var delta = base && prof.followers != null && base.followers != null && base !== prof ? prof.followers - base.followers : null;
+
       var days = [];
-      for (var i = P - 1; i >= 0; i--) { var d = new Date(Date.now() - i * 864e5); days.push(dayKey(d)); }
+      for (var i = P - 1; i >= 0; i--) days.push(new Date(Date.now() - i * 864e5));
       var vmap = {}; th.views.forEach(function (v) { vmap[v.day] = v.views; });
       var pmap = {}; posts.forEach(function (p) { var k = dayKey(new Date(p.posted_at)); pmap[k] = (pmap[k] || 0) + 1; });
-      var views = days.reduce(function (s, d) { return s + (vmap[d] || 0); }, 0);
+      var mine = th.replies.filter(function (r) { return inP(r.posted_at); });
+      var rmap = {}; mine.forEach(function (r) { var k = dayKey(new Date(r.posted_at)); rmap[k] = (rmap[k] || 0) + 1; });
+      var cmap = {}; posts.forEach(function (p) { var k = dayKey(new Date(p.posted_at)); cmap[k] = (cmap[k] || 0) + (p.replies || 0); });
+      var todayK = dayKey(new Date()), yestK = dayKey(new Date(Date.now() - 864e5));
+      var series = function (m) { return days.map(function (d) { return m[dayKey(d)] || 0; }); };
+      var vs = series(vmap), ps = series(pmap);
+      var views = vs.reduce(function (a, b) { return a + b; }, 0);
+      var full = days.filter(function (d) { var k = dayKey(d); return k !== todayK && k !== yestK; });
+      var avg = full.length ? Math.round(full.reduce(function (a, d) { return a + (vmap[dayKey(d)] || 0); }, 0) / full.length) : 0;
       var replies = posts.reduce(function (s, p) { return s + (p.replies || 0); }, 0);
-      var mine = th.replies.filter(function (r) { return inP(r.posted_at); }).length;
+      var underOwn = mine.filter(function (r) { return r.own_thread !== false; }).length, atOthers = mine.length - underOwn;
       var target = (st.tasks.find(function (t) { return t.daily && t.threadsTarget; }) || {}).threadsTarget || 0;
-      var vmax = Math.max.apply(null, days.map(function (d) { return vmap[d] || 0; }).concat([1]));
-      var pmax = Math.max.apply(null, days.map(function (d) { return pmap[d] || 0; }).concat([target, 1]));
-      var lab = function (d) { var x = new Date(d + 'T12:00:00'); return P > 7 ? String(x.getDate()) : ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'][x.getDay()]; };
+      var hitDays = target ? days.filter(function (d) { return (pmap[dayKey(d)] || 0) >= target; }).length : 0;
+      var lab = function (d) { return P > 7 ? String(d.getDate()) : WD[d.getDay()]; };
+      var ttl = function (d) { var k = dayKey(d); return k === todayK ? 'Сегодня' : k === yestK ? 'Вчера' : WD[d.getDay()] + ', ' + d.getDate() + ' ' + MONS[d.getMonth()]; };
+
+      var vItems = days.map(function (d) {
+        var k = dayKey(d);
+        return { key: k, label: lab(d), title: ttl(d), value: vmap[k] || 0, partial: k === todayK || k === yestK, rows: [['Постов', String(pmap[k] || 0)], ['Комментариев', fmt(cmap[k] || 0)]] };
+      });
+      var pItems = days.map(function (d) { var k = dayKey(d); return { key: k, label: lab(d), title: ttl(d), value: pmap[k] || 0 }; });
+
       var sorted = posts.slice().sort(function (a, b) { return st.thSort === 'date' ? Date.parse(b.posted_at) - Date.parse(a.posted_at) : (b[st.thSort] || 0) - (a[st.thSort] || 0); });
-      var upd = th.log ? new Date(th.log.ran_at) : null;
+      var topV = Math.max.apply(null, posts.map(function (p) { return p.views || 0; }).concat([1]));
       var col = function (k, t) { return html`<button class=${'th-col' + (st.thSort === k ? ' on' : '')} onClick=${function () { self.setState({ thSort: k }); }}>${t}</button>`; };
+
       return html`<div class="thv">
-        <header class="head">
-          <h1 class="h1">Threads</h1>
-          <div class="tools">
-            ${upd ? html`<span class="th-upd">Обновлено ${relDate(upd.getTime())}</span>` : null}
-            <div class="seg2">${[7, 30].map(function (p) { return html`<button class=${P === p ? 'on' : ''} onClick=${function () { self.setState({ thPeriod: p }); }}>${p} дней</button>`; })}</div>
-            <button class="rb" aria-label="Обновить" onClick=${function () { self.refreshThreads(); }}><span class=${st.thBusy ? 'spin' : ''} style="display:flex"><${Icon} n="refresh" s=${17} w=${2} /></span><span class="tip">Обновить сейчас</span></button>
-          </div>
-        </header>
+        ${head(true)}
         <section class="th-hero">
           ${prof.picture ? html`<img class="th-av" src=${prof.picture} alt="" />` : html`<span class="th-av"></span>`}
           <div class="th-who">
@@ -1051,35 +1246,36 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
             ${prof.bio ? html`<span class="th-bio">${prof.bio}</span>` : null}
           </div>
           <div class="th-fol">
-            <span class="th-big">${fmt(prof.followers)}</span>
+            <span class="th-big"><${Count} value=${prof.followers || 0} /></span>
             <span class="th-fl">подписчиков</span>
-            ${delta != null ? html`<span class=${'th-delta' + (delta < 0 ? ' neg' : '')}>${(delta >= 0 ? '+' : '') + fmt(delta)} за ${P} дней</span>` : html`<span class="th-fl">прирост появится завтра</span>`}
+            ${delta != null ? html`<span class=${'th-delta' + (delta < 0 ? ' neg' : '')}>${(delta >= 0 ? '+' : '') + fmt(delta)} за ${P} дней</span>` : null}
           </div>
         </section>
+
         <div class="th-kpis">
-          <div class="kpi"><span class="kpi-k">Просмотры</span><span class="kpi-v">${fmt(views)}</span></div>
-          <div class="kpi"><span class="kpi-k">Постов</span><span class="kpi-v">${posts.length}</span><span class="kpi-s">Сегодня ${self.postsToday()}${target ? ' из ' + target : ''}</span></div>
-          <div class="kpi"><span class="kpi-k">Ответы на мои посты</span><span class="kpi-v">${fmt(replies)}</span></div>
-          <div class="kpi"><span class="kpi-k">Мои ответы другим</span><span class="kpi-v">${fmt(mine)}</span></div>
+          <div class="kpi"><span class="kpi-k">Просмотры</span><div class="kpi-row"><span class="kpi-v"><${Count} value=${views} /></span><${Spark} values=${vs} /></div><span class="kpi-s">в среднем ${fmt(avg)} в день</span></div>
+          <div class="kpi"><span class="kpi-k">Постов</span><div class="kpi-row"><span class="kpi-v"><${Count} value=${posts.length} /></span><${MiniBars} values=${ps.slice(-7)} /></div><span class="kpi-s">Сегодня ${self.postsToday()}${target ? ' из ' + target : ''}</span></div>
+          <div class="kpi"><span class="kpi-k">Комментарии под постами</span><div class="kpi-row"><span class="kpi-v"><${Count} value=${replies} /></span><${MiniBars} values=${series(cmap).slice(-7)} /></div><span class="kpi-s">под постами за ${P} дней</span></div>
+          <div class="kpi"><span class="kpi-k">Мои ответы</span><div class="kpi-row"><span class="kpi-v"><${Count} value=${mine.length} /></span><${MiniBars} values=${series(rmap).slice(-7)} /></div><span class="kpi-s">${underOwn} под своими, ${atOthers} у других</span></div>
         </div>
-        <div class="th-charts">
-          <section class="box"><div class="box-h"><h2 class="box-t">Просмотры по дням</h2></div>
-            <div class="bars">${days.map(function (d) { var v = vmap[d] || 0; return html`<div class="bar" key=${d}><span class="bv">${v ? (v >= 1000 ? (v / 1000).toFixed(v >= 10000 ? 0 : 1) + 'K' : v) : ''}</span><i style=${{ height: Math.max(4, v / vmax * 130) + 'px' }}></i><span>${lab(d)}</span></div>`; })}</div>
-          </section>
-          <section class="box"><div class="box-h"><h2 class="box-t">Посты по дням</h2>${target ? html`<span class="box-s">Цель ${target} в день</span>` : null}</div>
-            <div class="bars">
-              ${target ? html`<div class="tline" style=${{ bottom: (24 + target / pmax * 130) + 'px' }}></div>` : null}
-              ${days.map(function (d) { var v = pmap[d] || 0; return html`<div class="bar" key=${d}><span class="bv">${v || ''}</span><i class=${target && v >= target ? 'hit' : ''} style=${{ height: Math.max(4, v / pmax * 130) + 'px' }}></i><span>${lab(d)}</span></div>`; })}
-            </div>
-          </section>
-        </div>
+
+        <section class="box th-vbox">
+          <div class="box-h"><h2 class="box-t">Просмотры по дням</h2><span class="box-s"><${Count} value=${views} /> за ${P} дней</span></div>
+          <${LensChart} items=${vItems} avg=${avg} h=${300} pin=${vItems.reduce(function (b, x, i) { return x.value > vItems[b].value ? i : b; }, 0)} />
+        </section>
+
+        <section class="box th-pbox">
+          <div class="box-h"><h2 class="box-t">Посты по дням</h2>${target ? html`<span class="box-s">Цель ${target} в день, выполнена ${hitDays} ${plural(hitDays, 'день', 'дня', 'дней')} из ${P}</span>` : null}</div>
+          <${SegChart} items=${pItems} target=${target} />
+        </section>
+
         <section class="box th-list">
-          <div class="th-row th-headr"><span class="th-d">${col('date', 'Дата')}</span><span class="th-t">Пост</span><span class="th-n">${col('views', 'Просмотры')}</span><span class="th-n">${col('likes', 'Лайки')}</span><span class="th-n">${col('replies', 'Ответы')}</span><span class="th-n">${col('reposts', 'Репосты')}</span></div>
+          <div class="th-row th-headr"><span class="th-d">${col('date', 'Дата')}</span><span class="th-t">Пост</span><span class="th-n th-vw">${col('views', 'Просмотры')}</span><span class="th-n">${col('likes', 'Лайки')}</span><span class="th-n">${col('replies', 'Комментарии')}</span><span class="th-n">${col('reposts', 'Репосты')}</span></div>
           ${sorted.length ? sorted.map(function (p) {
             return html`<a class="th-row" key=${p.id} href=${p.permalink} target="_blank" rel="noopener">
               <span class="th-d">${relDate(Date.parse(p.posted_at))}</span>
               <span class="th-t">${p.text || 'Пост без текста'}</span>
-              <span class="th-n b">${fmt(p.views)}</span><span class="th-n">${fmt(p.likes)}</span><span class="th-n">${fmt(p.replies)}</span><span class="th-n">${fmt(p.reposts)}</span>
+              <span class="th-n th-vw b"><span class="vbar"><i style=${{ width: Math.max(2, (p.views || 0) / topV * 100) + '%' }}></i></span>${fmt(p.views)}</span><span class="th-n">${fmt(p.likes)}</span><span class="th-n">${fmt(p.replies)}</span><span class="th-n">${fmt(p.reposts)}</span>
             </a>`;
           }) : html`<p class="soft-empty">За этот период постов нет</p>`}
         </section>
