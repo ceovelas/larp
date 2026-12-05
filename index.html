@@ -482,6 +482,9 @@ a.th-row:hover,a.th-row:hover+a.th-row{box-shadow:none}
 .ln-x span{position:absolute;top:0;transform:translateX(-50%);font-size:11px;font-weight:600;color:var(--faint);white-space:nowrap}
 .ln-x span:first-child{transform:none}
 .ln-x span:last-child{transform:translateX(-100%)}
+
+.th-gains{display:flex;flex-direction:column;align-items:flex-end;gap:6px;margin-top:2px}
+.th-gy{font-size:13px;font-weight:600;color:#C5C9D1;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -1166,9 +1169,10 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         sb.from('threads_posts').select('*').gte('posted_at', since).order('posted_at', { ascending: false }),
         sb.from('threads_views_daily').select('*').order('day'),
         sb.from('threads_my_replies').select('id,posted_at,own_thread').gte('posted_at', since),
-        sb.from('threads_sync_log').select('*').order('id', { ascending: false }).limit(1)
+        sb.from('threads_sync_log').select('*').order('id', { ascending: false }).limit(1),
+        sb.from('threads_followers').select('ts,followers').gte('ts', since).order('ts')
       ]).then(function (rs) {
-        self.setState({ th: { loading: false, profile: rs[0].data || [], posts: rs[1].data || [], views: rs[2].data || [], replies: rs[3].data || [], log: (rs[4].data || [])[0] || null } }, function () { self.checkThreadsGoals(); });
+        self.setState({ th: { loading: false, profile: rs[0].data || [], posts: rs[1].data || [], views: rs[2].data || [], replies: rs[3].data || [], log: (rs[4].data || [])[0] || null, fol: rs[5].data || [] } }, function () { self.checkThreadsGoals(); });
       });
     }
     refreshThreads(quiet) {
@@ -1198,9 +1202,16 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         ${th.loading ? null : html`<div class="empty" style="min-height:420px"><span class="empty-ic"><${Icon} n="threads" s=${22} w=${2} /></span><span class="empty-t">Данных пока нет</span><span class="empty-s">${th.log && !th.log.ok ? 'Последняя попытка: ' + th.log.message : 'Нажми обновить справа сверху'}</span></div>`}
       </div>`;
 
-      var old = th.profile.filter(function (p) { return Date.parse(p.day) <= since + 864e5; });
-      var base = old.length ? old[old.length - 1] : (th.profile.length > 1 ? th.profile[0] : null);
-      var delta = base && base !== prof && prof.followers != null && base.followers != null ? prof.followers - base.followers : null;
+      var fol = th.fol || [], nowF = fol.length ? fol[fol.length - 1].followers : prof.followers;
+      var d0 = new Date(); d0.setHours(0, 0, 0, 0); var t0 = d0.getTime(), t1 = t0 - 864e5;
+      var lastBefore = function (t) { var r = null; fol.forEach(function (x) { if (Date.parse(x.ts) < t) r = x; }); return r; };
+      var firstFrom = function (t) { return fol.find(function (x) { return Date.parse(x.ts) >= t; }) || null; };
+      var endY = lastBefore(t0), startY = lastBefore(t1) || firstFrom(t1);
+      var gToday = endY && nowF != null ? nowF - endY.followers : null;
+      var gYest = endY && startY && endY !== startY ? endY.followers - startY.followers : null;
+      var yPartial = startY && Date.parse(startY.ts) >= t1 + 3600e3 ? hm(Date.parse(startY.ts)) : null;
+      var w0 = lastBefore(Date.now() - 7 * 864e5), gWeek = w0 && nowF != null ? nowF - w0.followers : null;
+      var sg = function (n) { return (n > 0 ? '+' : '') + fmt(n); };
 
       var vmap = {}; th.views.forEach(function (v) { vmap[v.day] = v.views; });
       var todayK = dayKey(new Date()), yestK = dayKey(new Date(Date.now() - 864e5));
@@ -1236,9 +1247,13 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
             ${last ? html`<span class="th-tk">Последний ${relDate(Date.parse(last.posted_at))}</span>` : null}
           </div>
           <div class="th-fol">
-            <span class="th-big"><${Count} value=${prof.followers || 0} /></span>
+            <span class="th-big"><${Count} value=${nowF || 0} /></span>
             <span class="th-fl">подписчиков</span>
-            ${delta != null ? html`<span class=${'th-delta' + (delta < 0 ? ' neg' : '')}>${(delta >= 0 ? '+' : '') + fmt(delta)} за ${P} дней</span>` : null}
+            <div class="th-gains">
+              ${gToday != null ? html`<span class=${'th-delta' + (gToday < 0 ? ' neg' : '')}>${sg(gToday)} сегодня</span>` : null}
+              ${gYest != null ? html`<span class="th-gy">${sg(gYest)} вчера${yPartial ? ' с ' + yPartial : ''}</span>` : null}
+              ${gWeek != null ? html`<span class="th-gy">${sg(gWeek)} за 7 дней</span>` : null}
+            </div>
           </div>
         </section>
 
