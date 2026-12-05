@@ -485,6 +485,73 @@ a.th-row:hover,a.th-row:hover+a.th-row{box-shadow:none}
 
 .th-gains{display:flex;flex-direction:column;align-items:flex-end;gap:6px;margin-top:2px}
 .th-gy{font-size:13px;font-weight:600;color:#C5C9D1;font-variant-numeric:tabular-nums}
+
+/* leads */
+.ld-today,.ld-all,.ld-posts{margin-top:24px;padding:22px 24px}
+.ld-today{margin-top:28px}
+.ld-g+.ld-g{margin-top:18px}
+.ld-gh{display:flex;align-items:center;gap:8px;padding:0 12px 8px;font-size:13px;font-weight:700;color:var(--mute)}
+.ld-gh b{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 7px;border-radius:99px;background:var(--soft);color:var(--ink);font-size:12px}
+.ld-row{display:flex;align-items:center;gap:12px;padding:6px 6px 6px 0;border-radius:16px;animation:fadeUp .35s var(--spring) both;transition:background .12s ease}
+.ld-row:hover{background:var(--soft2)}
+.ld-main{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:6px 12px;border:0;background:transparent;text-align:left;cursor:pointer}
+.ld-av{flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:999px;background:#E8ECFB;color:var(--blue);font-family:Manrope,sans-serif;font-weight:800;font-size:16px;object-fit:cover}
+.ld-av.big{width:56px;height:56px;font-size:22px}
+.ld-who{min-width:0;display:flex;flex-direction:column;gap:2px}
+.ld-who b{font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ld-who span{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ld-acts{flex:none;display:flex;align-items:center;gap:6px;opacity:.9}
+.ld-row:hover .ld-acts{opacity:1}
+.ld-copy,.ld-done{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px;border:0;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;transition:background .12s ease,transform .25s var(--spring)}
+.ld-copy{background:var(--soft);color:var(--ink)}
+.ld-copy:hover{background:#E7E9ED}
+.ld-done{background:#E8ECFB;color:var(--blue)}
+.ld-done:hover{background:var(--blue);color:#fff}
+.ld-copy:active,.ld-done:active,.ld-x:active{transform:scale(.94)}
+.ld-x{position:relative;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border:0;border-radius:999px;background:transparent;color:var(--faint);cursor:pointer;transition:background .12s ease,color .12s ease}
+.ld-x:hover{background:#FDECEC;color:#D93025}
+.ld-x .tip{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translate(-50%,4px);padding:5px 9px;border-radius:8px;background:var(--ink);color:#fff;font-size:12px;font-weight:600;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .12s ease,transform .25s var(--spring)}
+.ld-x:hover .tip{opacity:1;transform:translate(-50%,0)}
+.ld-more{margin:6px 0 0 12px;border:0;background:transparent;color:var(--blue);font-size:13px;font-weight:600;cursor:pointer}
+.ld-stage{flex:none;margin-right:12px;padding:5px 11px;border-radius:99px;background:var(--soft);font-size:12px;font-weight:700;color:var(--ink2)}
+.ld-stage.s-talk,.ld-stage.s-asked{background:#E8ECFB;color:var(--blue)}
+.ld-stage.s-call{background:#FFF1DE;color:#B26A00}
+.ld-stage.s-client{background:#E3F6E8;color:#1E8E3E}
+.ld-stage.s-lost{background:var(--soft);color:var(--faint)}
+.ld-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.ld-tabs button{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 14px;border:0;border-radius:999px;background:var(--soft);font-size:13px;font-weight:600;color:var(--ink2);cursor:pointer;transition:background .15s ease,color .15s ease}
+.ld-tabs button span{font-size:12px;color:var(--faint)}
+.ld-tabs button.on{background:var(--ink);color:#fff}
+.ld-tabs button.on span{color:#9BA0AA}
+.lp-row{display:grid;grid-template-columns:minmax(0,1fr) repeat(5,80px) 150px;align-items:center;gap:8px;padding:12px;border-radius:14px;font-size:15px;font-variant-numeric:tabular-nums}
+.lp-row>span:not(.lp-t){text-align:right}
+.lp-row+.lp-row{box-shadow:0 -1px 0 #F0F1F4}
+.lp-h{font-size:12px;font-weight:600;color:var(--mute)}
+.lp-t{display:flex;flex-direction:column;gap:3px;min-width:0;font-size:14px;color:var(--ink2);overflow:hidden}
+.lp-t b{font-size:12px;color:var(--mute);font-weight:700}
+.lp-row:not(.lp-h) .lp-t{white-space:nowrap;text-overflow:ellipsis}
+.lp-row .win{color:#1E8E3E;font-weight:800}
+.lp-a{display:flex;justify-content:flex-end}
+.ld-panel{display:flex;flex-direction:column;gap:16px;width:560px}
+.ld-ph{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.ld-name{border:0;outline:0;padding:2px 0;background:transparent;font-family:Manrope,sans-serif;font-size:22px;font-weight:800;letter-spacing:-.02em}
+.ld-ph span,.ld-ph a{font-size:14px;color:var(--mute);text-decoration:none}
+.ld-ph a:hover{color:var(--blue)}
+.ld-bio,.ld-src{margin:0;font-size:14px;line-height:1.5;color:var(--ink2);white-space:pre-line}
+.ld-src{padding:10px 14px;border-radius:12px;background:var(--soft2);color:var(--mute)}
+.ld-sec{display:flex;flex-direction:column;gap:8px}
+.ld-k{font-size:12px;font-weight:600;color:var(--mute)}
+.ld-chips{display:flex;flex-wrap:wrap;gap:6px}
+.ld-chips button{height:34px;padding:0 14px;border:0;border-radius:999px;background:var(--soft);font-size:13px;font-weight:600;color:var(--ink2);cursor:pointer;transition:background .15s ease,color .15s ease,transform .25s var(--spring)}
+.ld-chips button:active{transform:scale(.95)}
+.ld-chips button.on{background:var(--blue);color:#fff}
+.ld-two{display:flex;gap:12px}
+.ld-two .fld{width:200px}
+.ld-note{min-height:90px;padding:12px 14px;border:0;border-radius:12px;background:var(--soft2);font-size:15px;line-height:1.45;resize:vertical;outline:0}
+.ld-note:focus{background:#fff;box-shadow:0 0 0 2px rgba(58,91,240,.3)}
+.ld-tplbtn{background:#fff;box-shadow:var(--sh1);height:44px;color:var(--ink)}
+.ld-panel .ld-note{min-height:72px}
+.ld-panel{max-height:calc(100vh - 64px);overflow:auto}
 </style>
 </head>
 <body>
@@ -534,6 +601,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     leads: '<circle cx="9" cy="8.5" r="3.25"/><path d="M3.5 19c.6-3 2.8-4.75 5.5-4.75s4.9 1.75 5.5 4.75"/><path d="M15.5 5.6a3.25 3.25 0 0 1 0 5.8"/><path d="M17.5 14.6c1.6.6 2.7 2.1 3 4.4"/>',
     clients: '<path d="M3.75 7.75a2 2 0 0 1 2-2h3.6c.5 0 1 .2 1.4.6l1.3 1.4h6.2a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2H5.75a2 2 0 0 1-2-2z"/><path d="M3.75 10.25h16.5"/>',
     threads: '<path d="M12 4.25c4.6 0 8 3.1 8 7.1s-3.4 7.1-8 7.1c-1 0-1.9-.1-2.8-.4l-3.9 1.7.9-3.4C4.9 15.1 4 13.3 4 11.35c0-4 3.4-7.1 8-7.1z"/><path d="M8.5 11.5h7"/>',
+    copy: '<rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/>',
     search: '<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>',
     plus: '<path d="M12 5v14M5 12h14"/>',
     x: '<path d="M6 6l12 12M18 6 6 18"/>',
@@ -638,13 +706,41 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   }
   function plural(n, a, b, c) { var m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 12 || h > 14) ? b : c; }
 
+
+  var STAGES = ['new', 'sent', 'asked', 'talk', 'call', 'client', 'lost'];
+  var STAGE = { new: 'Новый', sent: 'Карта отправлена', asked: 'Спросил', talk: 'Диалог', call: 'Созвон', client: 'Клиент', lost: 'Не пишу' };
+  var SRC = { lm: 'Лид-магнит', sale: 'Продающая ветка', telegram: 'Telegram', direct: 'Директ Threads', mailing: 'Рассылка', other: 'Другое' };
+  var TPL = {
+    lm_send: '{имя}, привет! Держи майнд-карту, как обещал: ',
+    lm_ask: '{имя}, привет! Получилось посмотреть карту? Что-то уже взял себе в работу?',
+    sale: '{имя}, привет! Видел твой плюс под постом. Расскажи, сколько у тебя сейчас клиентов на онлайне и какой чек?',
+    remind: '{имя}, привет! '
+  };
+  function leadName(l) { return l.name || (l.username ? '@' + l.username : 'Без имени'); }
+  function leadMeta(l) {
+    var a = [SRC[l.source] || ''];
+    if (l.followers > 0) a.push(fmtN(l.followers) + ' подп.');
+    if (l.remind_at) { var d = new Date(l.remind_at + 'T12:00:00'); a.push('напомнить ' + d.getDate() + ' ' + MONS[d.getMonth()]); }
+    else if (l.stage === 'sent' && l.sent_at) a.push('отправил ' + relDate(Date.parse(l.sent_at)));
+    else if (l.comment_at) a.push(relDate(Date.parse(l.comment_at)));
+    if (l.i_replied) a.push('ответил в комментах');
+    if (l.note) a.push(l.note.slice(0, 60));
+    return a.filter(Boolean).join(', ');
+  }
+  function fillTpl(t, l) {
+    var first = l.name ? l.name.split(/\s+/)[0] : '';
+    if (first) return t.replace(/\{имя\}/g, first);
+    t = t.replace(/\{имя\},\s*/g, '').replace(/\{имя\}\s*/g, '');
+    return t.charAt(0).toUpperCase() + t.slice(1);
+  }
+
   class App extends Component {
     constructor() {
       super();
       var d = load();
       var tasks = d.tasks || [];
       var order = d.order || tasks.map(function (t) { return t.id; });
-      this.state = { nav: 'tasks', query: '', tasks: tasks, order: order, nextId: d.nextId || 1, openId: null, showDone: false, draft: '', toast: null, leaving: null, drag: null, clients: loadClients(), user: undefined, authEmail: '', authSent: false, authErr: '', authBusy: false, th: { loading: true, profile: [], posts: [], views: [], replies: [], log: null }, thPeriod: 7, thSort: 'views', thBusy: false, syncErr: '', clientId: null, cq: '', newClient: null, ct: '', nq: '', lq: '', linkOpen: false };
+      this.state = { nav: 'tasks', query: '', tasks: tasks, order: order, nextId: d.nextId || 1, openId: null, showDone: false, draft: '', toast: null, leaving: null, drag: null, clients: loadClients(), user: undefined, authEmail: '', authSent: false, authErr: '', authBusy: false, th: { loading: true, profile: [], posts: [], views: [], replies: [], log: null }, thPeriod: 7, thSort: 'views', thBusy: false, syncErr: '', clientId: null, cq: '', newClient: null, ct: '', nq: '', lq: '', linkOpen: false, leads: [], leadsLoaded: false, leadQ: '', leadTab: 'open', leadOpen: null, newLead: null, leadMore: null, tplEdit: null };
       this.onMove = this.onMove.bind(this); this.onUp = this.onUp.bind(this);
       this.panel = createRef(); this.panelIn = createRef(); this.overlay = createRef();
       this.search = createRef(); this.title = createRef(); this.step = createRef();
@@ -662,7 +758,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     componentDidUpdate(pp, ps, rects) {
       save({ tasks: this.state.tasks, order: this.state.order, nextId: this.state.nextId });
       if (ps.tasks !== this.state.tasks || ps.order !== this.state.order || ps.clients !== this.state.clients) this.scheduleSync();
-      if (ps.nav !== this.state.nav && this.state.nav === 'threads' && this.state.user && !this.state.thBusy) { var lg = this.state.th.log; if (!lg || Date.now() - Date.parse(lg.ran_at) > 10 * 60000) this.refreshThreads(true); }
+      if (ps.nav !== this.state.nav && (this.state.nav === 'threads' || this.state.nav === 'leads') && this.state.user && !this.state.thBusy) { var lg = this.state.th.log; if (!lg || Date.now() - Date.parse(lg.ran_at) > 10 * 60000) this.refreshThreads(true); }
       if (reduce || !rects) return;
       var dragId = this.state.drag ? String(this.state.drag.id) : null;
       for (var id in this.cardEls) {
@@ -679,6 +775,9 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 
     onKey(e) {
       if (e.key === 'Escape') {
+        if (this.state.tplEdit) { this.setState({ tplEdit: null }); return; }
+        if (this.state.newLead) { this.setState({ newLead: null }); return; }
+        if (this.state.leadOpen) { this.setState({ leadOpen: null }); return; }
         if (this.state.newClient) { this.setState({ newClient: null }); return; }
         if (this.state.openId != null) { e.preventDefault(); this.close(); }
         else if (document.activeElement === this.search.current) { this.setState({ query: '' }); this.search.current.blur(); }
@@ -1070,7 +1169,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       var prev = this.state.user;
       if (u && prev && prev.id === u.id) return;
       this.setState({ user: u });
-      if (u) { if (location.hash.indexOf('access_token') !== -1) history.replaceState(null, '', location.pathname); this.loadRemote(); this.loadThreads(); }
+      if (u) { if (location.hash.indexOf('access_token') !== -1) history.replaceState(null, '', location.pathname); this.loadRemote(); this.loadThreads(); this.loadLeads(); }
     }
     sendLink() {
       var self = this, email = this.state.authEmail.trim();
@@ -1184,7 +1283,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       }).then(function (res) { return res.json(); }).then(function (j) {
         self.setState({ thBusy: false });
         if (!j.ok && !quiet) self.toast('Threads: ' + (j.error || 'ошибка'), null);
-        self.loadThreads();
+        self.loadThreads(); self.loadLeads();
       }).catch(function (e) { self.setState({ thBusy: false }); if (!quiet) self.toast('Threads: ' + e.message, null); });
     }
 
@@ -1278,6 +1377,178 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
             </a>`;
           }) : html`<p class="soft-empty">За этот период постов нет</p>`}
         </section>
+      </div>`;
+    }
+
+    /* ---------- leads ---------- */
+    loadLeads() {
+      var self = this;
+      sb.from('leads').select('*').order('comment_at', { ascending: false, nullsFirst: true }).then(function (r) { if (!r.error) self.setState({ leads: r.data || [], leadsLoaded: true }); });
+    }
+    patchLead(id, ch) {
+      var self = this, now = new Date().toISOString();
+      var full = Object.assign({}, ch, { updated_at: now });
+      this.setState(function (st) { return { leads: st.leads.map(function (l) { return l.id === id ? Object.assign({}, l, full) : l; }) }; });
+      sb.from('leads').update(full).eq('id', id).then(function (r) { if (r.error) self.toast('Лиды: ' + r.error.message, null); });
+    }
+    setStage(l, stage, silent) {
+      var ch = { stage: stage };
+      if (stage === 'sent' && !l.sent_at) ch.sent_at = new Date().toISOString();
+      if (stage === 'asked' && !l.asked_at) ch.asked_at = new Date().toISOString();
+      if (stage === 'lost' && !l.fit_manual) { ch.fit = 'no'; }
+      var prev = { stage: l.stage, sent_at: l.sent_at || null, asked_at: l.asked_at || null, fit: l.fit || null }, self = this;
+      this.patchLead(l.id, ch);
+      if (!silent) this.toast(STAGE[stage] + ': ' + leadName(l), function () { self.patchLead(l.id, prev); });
+    }
+    tpl() { try { var t = JSON.parse(localStorage.getItem('larp.tpl') || '{}'); return Object.assign({}, TPL, t); } catch (e) { return TPL; } }
+    copyFor(l, key) {
+      var t = fillTpl(this.tpl()[key] || '', l);
+      try { navigator.clipboard.writeText(t); } catch (e) {}
+      if (l.username) window.open('https://www.threads.net/@' + l.username, '_blank', 'noopener');
+      this.toast(l.username ? 'Текст скопирован, профиль открыт' : 'Текст скопирован', null);
+    }
+    addLead() {
+      var n = this.state.newLead, self = this;
+      if (!n || !n.name.trim()) return;
+      var row = { id: 'm:' + Date.now(), name: n.name.trim().replace(/^@/, ''), username: /^@/.test(n.name.trim()) ? n.name.trim().slice(1) : null, source: n.source, note: n.note || null, remind_at: n.remind || null, stage: 'new', fit: 'yes', fit_manual: true, comment_at: new Date().toISOString() };
+      this.setState(function (st) { return { leads: [row].concat(st.leads), newLead: null }; });
+      sb.from('leads').insert(row).then(function (r) { if (r.error) self.toast('Лиды: ' + r.error.message, null); });
+      this.toast('Лид добавлен', null);
+    }
+
+    renderLeads() {
+      var self = this, st = this.state, all = st.leads || [], q = (st.leadQ || '').trim().toLowerCase();
+      var now = Date.now(), todayK = dayKey(new Date());
+      var match = function (l) { return !q || ((l.username || '') + ' ' + (l.name || '') + ' ' + (l.note || '')).toLowerCase().indexOf(q) !== -1; };
+      var list = all.filter(match);
+      var open = function (l) { return l.stage !== 'client' && l.stage !== 'lost'; };
+      var due = list.filter(function (l) { return l.remind_at && l.remind_at <= todayK && open(l); });
+      var dueIds = {}; due.forEach(function (l) { dueIds[l.id] = 1; });
+      var groups = [
+        { key: 'lm_send', title: 'Отправить карту', act: ['sent', 'Отправил'], items: list.filter(function (l) { return !dueIds[l.id] && l.source === 'lm' && l.stage === 'new'; }) },
+        { key: 'lm_ask', title: 'Спросить про карту', act: ['asked', 'Спросил'], items: list.filter(function (l) { return !dueIds[l.id] && l.source === 'lm' && l.stage === 'sent' && l.sent_at && now - Date.parse(l.sent_at) > 12 * 3600e3; }) },
+        { key: 'sale', title: 'Ответить на плюс', act: ['talk', 'Написал'], items: list.filter(function (l) { return !dueIds[l.id] && l.source === 'sale' && l.stage === 'new'; }) },
+        { key: 'manual', title: 'Ответить', act: ['talk', 'Ответил'], items: list.filter(function (l) { return !dueIds[l.id] && /^m:/.test(l.id) && l.stage === 'new'; }) },
+        { key: 'remind', title: 'Напомнить', act: ['talk', 'Написал'], items: due }
+      ].filter(function (g) { return g.items.length; });
+      var total = groups.reduce(function (s, g) { return s + g.items.length; }, 0);
+      var tabs = [['open', 'В работе'], ['new', 'Новые'], ['sent', 'Карта отправлена'], ['talk', 'Диалог'], ['call', 'Созвон'], ['client', 'Клиенты'], ['lost', 'Не пишу']];
+      var cnt = function (k) { return list.filter(function (l) { return k === 'open' ? l.stage !== 'new' && open(l) : l.stage === k || (k === 'talk' && l.stage === 'asked'); }).length; };
+      var tab = st.leadTab || 'open';
+      var shown = list.filter(function (l) { return tab === 'open' ? l.stage !== 'new' && open(l) : l.stage === tab || (tab === 'talk' && l.stage === 'asked'); });
+
+      var posts = {}; all.forEach(function (l) { if (!l.post_id) return; var p = posts[l.post_id] || (posts[l.post_id] = { id: l.post_id, text: l.post_text || '', kind: l.source, at: l.comment_at, n: 0, sent: 0, talk: 0, call: 0, client: 0, fresh: 0 }); p.n++; if (l.stage === 'new') p.fresh++; if (l.stage !== 'new' && l.stage !== 'lost') p.sent++; if (['talk', 'asked', 'call', 'client'].indexOf(l.stage) !== -1 && l.stage !== 'asked') p.talk++; if (l.stage === 'call' || l.stage === 'client') p.call++; if (l.stage === 'client') p.client++; });
+      var plist = Object.keys(posts).map(function (k) { return posts[k]; }).sort(function (a, b) { return Date.parse(b.at || 0) - Date.parse(a.at || 0); });
+
+      var row = function (l, g) {
+        var lim = g && st.leadMore !== g.key;
+        return html`<div class="ld-row" key=${l.id}>
+          <button class="ld-main" onClick=${function () { self.setState({ leadOpen: l.id }); }}>
+            ${l.picture ? html`<img class="ld-av" src=${l.picture} alt="" />` : html`<span class="ld-av">${(leadName(l).replace(/^@/, '')[0] || '?').toUpperCase()}</span>`}
+            <span class="ld-who"><b>${leadName(l)}</b><span>${leadMeta(l)}</span></span>
+          </button>
+          ${g ? html`<div class="ld-acts">
+            <button class="ld-copy" onClick=${function () { self.copyFor(l, g.key === 'manual' || g.key === 'remind' ? 'remind' : g.key); }}><${Icon} n="copy" s=${15} w=${2} />${l.username ? 'Текст и профиль' : 'Текст'}</button>
+            <button class="ld-done" onClick=${function () { self.setStage(l, g.act[0]); }}><${Icon} n="check" s=${15} w=${2.4} />${g.act[1]}</button>
+            <button class="ld-x" aria-label="Не пишу" onClick=${function () { self.setStage(l, 'lost'); }}><${Icon} n="x" s=${14} w=${2.4} /><span class="tip">Не пишу</span></button>
+          </div>` : html`<span class=${'ld-stage s-' + l.stage}>${STAGE[l.stage]}</span>`}
+        </div>`;
+      };
+
+      return html`<div class="ldv">
+        <header class="head">
+          <h1 class="h1">Лиды</h1>
+          <div class="tools">
+            <label class="search"><span style="color:#6B7280;display:flex"><${Icon} n="search" s=${17} w=${2} /></span><input type="text" placeholder="Поиск по нику или заметке" value=${st.leadQ || ''} onInput=${function (e) { self.setState({ leadQ: e.target.value }); }} /></label>
+            <button class="text-btn ld-tplbtn" onClick=${function () { self.setState({ tplEdit: self.tpl() }); }}>Тексты</button>
+            <button class="plus" aria-label="Новый лид" onClick=${function () { self.setState({ newLead: { name: '', source: 'telegram', note: '', remind: '' } }); }}><${Icon} n="plus" s=${18} w=${2.4} /></button>
+          </div>
+        </header>
+
+        <section class="box ld-today">
+          <div class="box-h"><h2 class="box-t">Сегодня написать</h2><span class="box-s">${total ? total + ' ' + plural(total, 'человек', 'человека', 'человек') : ''}</span></div>
+          ${!st.leadsLoaded ? null : groups.length ? groups.map(function (g) {
+            var items = st.leadMore === g.key ? g.items : g.items.slice(0, 8);
+            return html`<div class="ld-g" key=${g.key}>
+              <div class="ld-gh"><span>${g.title}</span><b>${g.items.length}</b></div>
+              ${items.map(function (l) { return row(l, g); })}
+              ${g.items.length > items.length ? html`<button class="ld-more" onClick=${function () { self.setState({ leadMore: g.key }); }}>Показать все ${g.items.length}</button>` : null}
+            </div>`;
+          }) : html`<p class="soft-empty">На сегодня все написано</p>`}
+        </section>
+
+        <section class="box ld-all">
+          <div class="ld-tabs">${tabs.map(function (t) { var c = cnt(t[0]); return html`<button key=${t[0]} class=${tab === t[0] ? 'on' : ''} onClick=${function () { self.setState({ leadTab: t[0] }); }}>${t[1]}<span>${c}</span></button>`; })}</div>
+          ${shown.length ? shown.slice(0, 200).map(function (l) { return row(l, null); }) : html`<p class="soft-empty">Тут пока пусто</p>`}
+        </section>
+
+        ${plist.length ? html`<section class="box ld-posts">
+          <div class="box-h"><h2 class="box-t">По веткам</h2></div>
+          <div class="lp-row lp-h"><span class="lp-t">Ветка</span><span>Плюсов</span><span>Отправил</span><span>Диалог</span><span>Созвон</span><span>Клиент</span><span class="lp-a"></span></div>
+          ${plist.map(function (p) { return html`<div class="lp-row" key=${p.id}>
+            <span class="lp-t"><b>${p.kind === 'lm' ? 'Лид-магнит' : 'Продающая'}, ${relDate(Date.parse(p.at))}</b>${(p.text || '').replace(/\s+/g, ' ').slice(0, 90)}</span>
+            <span>${p.n}</span><span>${p.sent}</span><span>${p.talk}</span><span>${p.call}</span><span class=${p.client ? 'win' : ''}>${p.client}</span>
+            <span class="lp-a">${p.fresh ? html`<button class="text-btn" onClick=${function () { var hit = all.filter(function (l) { return l.post_id === p.id && l.stage === 'new'; }); hit.forEach(function (l) { self.setStage(l, 'sent', true); }); self.toast('Отмечено ' + hit.length + ' как отправленные', function () { hit.forEach(function (l) { self.patchLead(l.id, { stage: 'new', sent_at: null }); }); }); }}>Всем отправил</button>` : null}</span>
+          </div>`; })}
+        </section>` : null}
+
+        ${st.leadOpen ? this.renderLead(all.find(function (l) { return l.id === st.leadOpen; })) : null}
+        ${st.newLead ? this.renderNewLead() : null}
+        ${st.tplEdit ? this.renderTpl() : null}
+      </div>`;
+    }
+
+    renderLead(l) {
+      var self = this; if (!l) return null;
+      var close = function () { self.setState({ leadOpen: null }); };
+      return html`<div class="overlay soft" onClick=${close}>
+        <div class="panel small pop ld-panel" role="dialog" aria-modal="true" onClick=${function (e) { e.stopPropagation(); }}>
+          <div class="prow">
+            ${l.picture ? html`<img class="ld-av big" src=${l.picture} alt="" />` : html`<span class="ld-av big">${(leadName(l).replace(/^@/, '')[0] || '?').toUpperCase()}</span>`}
+            <div class="ld-ph"><input class="ld-name" value=${l.name || ''} placeholder=${l.username ? '@' + l.username : 'Имя'} onChange=${function (e) { self.patchLead(l.id, { name: e.target.value.trim() || null }); }} />
+              <span>${l.username ? html`<a href=${'https://www.threads.net/@' + l.username} target="_blank" rel="noopener">@${l.username}</a>` : SRC[l.source] || ''}${l.followers > 0 ? ', ' + fmtN(l.followers) + ' подписчиков' : ''}</span></div>
+            <button class="icon-btn" aria-label="Закрыть" onClick=${close}><${Icon} n="x" s=${16} w=${2.4} /></button>
+          </div>
+          ${l.bio ? html`<p class="ld-bio">${l.bio}</p>` : null}
+          ${l.post_text ? html`<p class="ld-src">${SRC[l.source]}: ${l.post_text.replace(/\s+/g, ' ').slice(0, 120)}</p>` : null}
+          <div class="ld-sec"><span class="ld-k">Этап</span><div class="ld-chips">${STAGES.map(function (s) { return html`<button key=${s} class=${l.stage === s ? 'on' : ''} onClick=${function () { self.setStage(l, s, true); }}>${STAGE[s]}</button>`; })}</div></div>
+          <div class="ld-sec"><span class="ld-k">Подходит</span><div class="ld-chips">${[['yes', 'Целевой'], ['maybe', 'Не знаю'], ['no', 'Не целевой']].map(function (f) { return html`<button key=${f[0]} class=${(l.fit || 'maybe') === f[0] ? 'on' : ''} onClick=${function () { self.patchLead(l.id, { fit: f[0], fit_manual: true }); }}>${f[1]}</button>`; })}</div></div>
+          <div class="ld-two">
+            <label class="fld"><span>Напомнить</span><input type="date" value=${l.remind_at || ''} onChange=${function (e) { self.patchLead(l.id, { remind_at: e.target.value || null }); }} /></label>
+          </div>
+          <label class="fld"><span>Заметка</span><textarea class="ld-note" placeholder="Что важно помнить про человека" value=${l.note || ''} onChange=${function (e) { self.patchLead(l.id, { note: e.target.value || null }); }}></textarea></label>
+        </div>
+      </div>`;
+    }
+
+    renderTpl() {
+      var self = this, t = this.state.tplEdit;
+      var close = function () { self.setState({ tplEdit: null }); };
+      var save = function () { try { localStorage.setItem('larp.tpl', JSON.stringify(t)); } catch (e) {} self.setState({ tplEdit: null }); self.toast('Тексты сохранены', null); };
+      var rows = [['lm_send', 'Отправить карту'], ['lm_ask', 'Спросить про карту'], ['sale', 'Ответить на плюс под продающей'], ['remind', 'Напомнить и ответить']];
+      return html`<div class="overlay soft" onClick=${close}>
+        <div class="panel small pop ld-panel" role="dialog" aria-modal="true" onClick=${function (e) { e.stopPropagation(); }}>
+          <div class="prow"><span class="ptitle">Тексты</span><button class="icon-btn" aria-label="Закрыть" onClick=${close}><${Icon} n="x" s=${16} w=${2.4} /></button></div>
+          <p class="ld-src">{имя} подставится само, если имя известно. Ссылку на карту вставь в первый текст.</p>
+          ${rows.map(function (r) { return html`<label class="fld" key=${r[0]}><span>${r[1]}</span><textarea class="ld-note" value=${t[r[0]]} onInput=${function (e) { var o = Object.assign({}, self.state.tplEdit); o[r[0]] = e.target.value; self.setState({ tplEdit: o }); }}></textarea></label>`; })}
+          <div class="pfoot"><span></span><button class="text-btn primary" onClick=${save}>Сохранить</button></div>
+        </div>
+      </div>`;
+    }
+
+    renderNewLead() {
+      var self = this, n = this.state.newLead;
+      var set = function (k, v) { self.setState(function (st) { var o = Object.assign({}, st.newLead); o[k] = v; return { newLead: o }; }); };
+      var close = function () { self.setState({ newLead: null }); };
+      return html`<div class="overlay soft" onClick=${close}>
+        <div class="panel small pop ld-panel" role="dialog" aria-modal="true" onClick=${function (e) { e.stopPropagation(); }}>
+          <div class="prow"><span class="ptitle">Новый лид</span><button class="icon-btn" aria-label="Закрыть" onClick=${close}><${Icon} n="x" s=${16} w=${2.4} /></button></div>
+          <label class="fld"><span>Имя или ник</span><input type="text" placeholder="Юля или @nick" value=${n.name} autofocus onInput=${function (e) { set('name', e.target.value); }} onKeyDown=${function (e) { if (e.key === 'Enter') self.addLead(); }} /></label>
+          <div class="ld-sec"><span class="ld-k">Откуда</span><div class="ld-chips">${[['telegram', 'Telegram'], ['direct', 'Директ Threads'], ['mailing', 'Рассылка'], ['other', 'Другое']].map(function (s) { return html`<button key=${s[0]} class=${n.source === s[0] ? 'on' : ''} onClick=${function () { set('source', s[0]); }}>${s[1]}</button>`; })}</div></div>
+          <div class="ld-two"><label class="fld"><span>Напомнить</span><input type="date" value=${n.remind} onInput=${function (e) { set('remind', e.target.value); }} /></label></div>
+          <label class="fld"><span>Заметка</span><textarea class="ld-note" placeholder="Например: пока не тянет фиксу, написать в конце декабря" value=${n.note} onInput=${function (e) { set('note', e.target.value); }}></textarea></label>
+          <div class="pfoot"><span></span><button class="text-btn primary" onClick=${function () { self.addLead(); }}>Добавить</button></div>
+        </div>
       </div>`;
     }
 
@@ -1446,7 +1717,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         <img class="logo" src="data:image/png;base64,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" alt="LARP" />
         ${this.renderIsland()}
         <main>
-          ${st.nav === 'tasks' ? this.renderTasks() : st.nav === 'threads' ? self.renderThreads() : st.nav === 'clients' ? (function () { var c = st.clientId != null ? st.clients.find(function (x) { return x.id === st.clientId; }) : null; return c ? self.renderClient(c) : self.renderClients(); })() : html`<div class="soon" key=${st.nav}><h1 class="h1">${names[st.nav]}</h1><p>Этот раздел соберем следующим.</p></div>`}
+          ${st.nav === 'tasks' ? this.renderTasks() : st.nav === 'threads' ? self.renderThreads() : st.nav === 'leads' ? self.renderLeads() : st.nav === 'clients' ? (function () { var c = st.clientId != null ? st.clients.find(function (x) { return x.id === st.clientId; }) : null; return c ? self.renderClient(c) : self.renderClients(); })() : html`<div class="soon" key=${st.nav}><h1 class="h1">${names[st.nav]}</h1><p>Этот раздел соберем следующим.</p></div>`}
         </main>
         ${this.renderModal()}
         <div class=${'toast' + (st.toast ? ' on' : '')} role="status" aria-live="polite">
