@@ -552,6 +552,9 @@ a.th-row:hover,a.th-row:hover+a.th-row{box-shadow:none}
 .ld-tplbtn{background:#fff;box-shadow:var(--sh1);height:44px;color:var(--ink)}
 .ld-panel .ld-note{min-height:72px}
 .ld-panel{max-height:calc(100vh - 64px);overflow:auto}
+.ld-who b i{font-style:normal;font-weight:500;color:var(--faint);font-size:13px}
+.ld-bio1{color:var(--ink2)!important;font-size:13px}
+.ld-open{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;text-decoration:none;line-height:40px}
 </style>
 </head>
 <body>
@@ -1420,7 +1423,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       var self = this, st = this.state, all = st.leads || [], q = (st.leadQ || '').trim().toLowerCase();
       var now = Date.now(), todayK = dayKey(new Date());
       var match = function (l) { return !q || ((l.username || '') + ' ' + (l.name || '') + ' ' + (l.note || '')).toLowerCase().indexOf(q) !== -1; };
-      var list = all.filter(match);
+      var list = all.filter(function (l) { return l.stage !== 'lost' && match(l); });
       var open = function (l) { return l.stage !== 'client' && l.stage !== 'lost'; };
       var due = list.filter(function (l) { return l.remind_at && l.remind_at <= todayK && open(l); });
       var dueIds = {}; due.forEach(function (l) { dueIds[l.id] = 1; });
@@ -1432,7 +1435,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         { key: 'remind', title: 'Напомнить', act: ['talk', 'Написал'], items: due }
       ].filter(function (g) { return g.items.length; });
       var total = groups.reduce(function (s, g) { return s + g.items.length; }, 0);
-      var tabs = [['open', 'В работе'], ['new', 'Новые'], ['sent', 'Карта отправлена'], ['talk', 'Диалог'], ['call', 'Созвон'], ['client', 'Клиенты'], ['lost', 'Не пишу']];
+      var tabs = [['open', 'В работе'], ['new', 'Новые'], ['sent', 'Карта отправлена'], ['talk', 'Диалог'], ['call', 'Созвон'], ['client', 'Клиенты']];
       var cnt = function (k) { return list.filter(function (l) { return k === 'open' ? l.stage !== 'new' && open(l) : l.stage === k || (k === 'talk' && l.stage === 'asked'); }).length; };
       var tab = st.leadTab || 'open';
       var shown = list.filter(function (l) { return tab === 'open' ? l.stage !== 'new' && open(l) : l.stage === tab || (tab === 'talk' && l.stage === 'asked'); });
@@ -1445,7 +1448,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         return html`<div class="ld-row" key=${l.id}>
           <button class="ld-main" onClick=${function () { self.setState({ leadOpen: l.id }); }}>
             ${l.picture ? html`<img class="ld-av" src=${l.picture} alt="" />` : html`<span class="ld-av">${(leadName(l).replace(/^@/, '')[0] || '?').toUpperCase()}</span>`}
-            <span class="ld-who"><b>${leadName(l)}</b><span>${leadMeta(l)}</span></span>
+            <span class="ld-who"><b>${leadName(l)}${l.name && l.username ? html` <i>@${l.username}</i>` : null}</b>${l.bio ? html`<span class="ld-bio1">${l.bio.replace(/\s+/g, ' ')}</span>` : null}<span>${leadMeta(l)}</span></span>
           </button>
           ${g ? html`<div class="ld-acts">
             <button class="ld-copy" onClick=${function () { self.copyFor(l, g.key === 'manual' || g.key === 'remind' ? 'remind' : g.key); }}><${Icon} n="copy" s=${15} w=${2} />${l.username ? 'Текст и профиль' : 'Текст'}</button>
@@ -1511,12 +1514,12 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
           </div>
           ${l.bio ? html`<p class="ld-bio">${l.bio}</p>` : null}
           ${l.post_text ? html`<p class="ld-src">${SRC[l.source]}: ${l.post_text.replace(/\s+/g, ' ').slice(0, 120)}</p>` : null}
-          <div class="ld-sec"><span class="ld-k">Этап</span><div class="ld-chips">${STAGES.map(function (s) { return html`<button key=${s} class=${l.stage === s ? 'on' : ''} onClick=${function () { self.setStage(l, s, true); }}>${STAGE[s]}</button>`; })}</div></div>
-          <div class="ld-sec"><span class="ld-k">Подходит</span><div class="ld-chips">${[['yes', 'Целевой'], ['maybe', 'Не знаю'], ['no', 'Не целевой']].map(function (f) { return html`<button key=${f[0]} class=${(l.fit || 'maybe') === f[0] ? 'on' : ''} onClick=${function () { self.patchLead(l.id, { fit: f[0], fit_manual: true }); }}>${f[1]}</button>`; })}</div></div>
-          <div class="ld-two">
+          <div class="ld-sec"><span class="ld-k">Этап</span><div class="ld-chips">${STAGES.filter(function (s) { return s !== 'lost'; }).map(function (s) { return html`<button key=${s} class=${l.stage === s ? 'on' : ''} onClick=${function () { self.setStage(l, s, true); }}>${STAGE[s]}</button>`; })}</div></div>
+          ${/^m:/.test(l.id) ? html`<div class="ld-two">
             <label class="fld"><span>Напомнить</span><input type="date" value=${l.remind_at || ''} onChange=${function (e) { self.patchLead(l.id, { remind_at: e.target.value || null }); }} /></label>
           </div>
-          <label class="fld"><span>Заметка</span><textarea class="ld-note" placeholder="Что важно помнить про человека" value=${l.note || ''} onChange=${function (e) { self.patchLead(l.id, { note: e.target.value || null }); }}></textarea></label>
+          <label class="fld"><span>Заметка</span><textarea class="ld-note" placeholder="Что важно помнить про человека" value=${l.note || ''} onChange=${function (e) { self.patchLead(l.id, { note: e.target.value || null }); }}></textarea></label>` : null}
+          ${l.username ? html`<a class="text-btn primary ld-open" href=${'https://www.threads.net/@' + l.username} target="_blank" rel="noopener">Открыть профиль в Threads</a>` : null}
         </div>
       </div>`;
     }
