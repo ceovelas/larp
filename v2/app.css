@@ -1,7 +1,7 @@
 
 @font-face{font-family:Satoshi;src:url(https://cdn.fontshare.com/wf/NWBQYJIM7GCZ5XWD7D26ARB3VDY55ZRT/K63EV2KZIGKLE7RANQ2U42S6SVHU5RJ7/X6XYTKIVDUW7GZTZPZNN4EUM5KH54KHF.woff2) format('woff2');font-weight:300 900;font-display:swap}
 @font-face{font-family:SatFb;src:local("Arial");ascent-override:92.36%;descent-override:21.95%;line-gap-override:9.14%;size-adjust:109.35%}
-body{margin:0}*{box-sizing:border-box}
+body{margin:0;font-family:Satoshi,SatFb,-apple-system,sans-serif;color:#0b0b0c;-webkit-font-smoothing:antialiased}button,input,textarea{font:inherit;color:inherit}*{box-sizing:border-box}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
 a{color:inherit;text-decoration:none}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #1e5bff;outline-offset:2px}
