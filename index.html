@@ -646,7 +646,7 @@ a.th-row:hover,a.th-row:hover+a.th-row{box-shadow:none}
  background:radial-gradient(closest-side,#2448d8 0%,#3156ee 40%,#3A5BF0 70%,#5b7cff 94%,#7d98ff 100%);transition:transform .34s cubic-bezier(.65,0,.35,1)}
 .lq:hover::before{transform:translate(-50%,-50%) scale(1);transition:transform .6s cubic-bezier(.22,.61,.36,1)}
 .lq:hover{color:#fff!important}
-.lq:hover small,.lq:hover .box-s{color:rgba(255,255,255,.75)!important}
+.lq:hover small,.lq:hover .xb-s{color:rgba(255,255,255,.75)!important}
 .lq.s::before{background:radial-gradient(closest-side,#eef1f6 0%,#e7ebf2 60%,#dfe4ee 100%)}
 .lq.s:hover{color:var(--ink)!important}
 .lq.s:hover small{color:var(--mute)!important}
@@ -663,12 +663,12 @@ a.th-row:hover,a.th-row:hover+a.th-row{box-shadow:none}
 .pill-btn::before{background:radial-gradient(closest-side,#1d3fcf 0%,#2448d8 50%,#2f52e6 100%)!important}
 .pill-btn:hover{box-shadow:0 2px 4px rgba(58,91,240,.3),0 10px 24px rgba(58,91,240,.36)}
 .pill-btn:active{transform:scale(.96)}
-.pill-btn.sm{height:36px;padding:0 15px;font-size:13.5px}
+.pill-btn.xsm{height:36px;padding:0 15px;font-size:13.5px}
 .ghost{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:0;border-radius:999px;background:#EEF0F3;color:var(--ink2);font:600 13.5px Manrope,sans-serif;cursor:pointer;text-decoration:none;transition:transform .3s var(--spring)}
 .ghost:active{transform:scale(.96)}
-.box-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
-.box-t{font:700 16px Manrope,sans-serif;letter-spacing:-.01em;color:var(--ink)}
-.box-s{font-size:13px;color:var(--mute);font-weight:500}
+.xb-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.xb-t{font:700 16px Manrope,sans-serif;letter-spacing:-.01em;color:var(--ink)}
+.xb-s{font-size:13px;color:var(--mute);font-weight:500}
 
 /* money hero */
 .money-hero{position:relative;margin:22px 0 18px;padding:34px 20px 30px;border-radius:30px;background:#fff;box-shadow:var(--sh1);text-align:center;overflow:hidden;animation:fadeUp .5s var(--spring) both}
@@ -682,8 +682,8 @@ a.th-row:hover,a.th-row:hover+a.th-row{box-shadow:none}
 .mchip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 14px;border:0;border-radius:999px;background:#F1F3F6;color:var(--ink2);font:600 13.5px Manrope,sans-serif}
 .mchip b{color:var(--ink);font-weight:800}
 .mchip.mh-go{background:var(--ink);color:#fff;cursor:pointer}
-.mchip.sm{height:26px;padding:0 10px;font-size:12px;background:#E9F7EF;color:#14804a}
-.mchip.sm.neg{background:#FDECEC;color:#C03B3B}
+.mchip.xsm{height:26px;padding:0 10px;font-size:12px;background:#E9F7EF;color:#14804a}
+.mchip.xsm.xneg{background:#FDECEC;color:#C03B3B}
 .star{position:absolute;z-index:0;color:#3A5BF0;opacity:.0;animation:twinkle 4.6s ease-in-out var(--sd) infinite,drift 9s ease-in-out var(--sd) infinite alternate}
 @keyframes twinkle{0%,100%{opacity:0;transform:scale(.4) rotate(0)}40%{opacity:.55;transform:scale(1) rotate(25deg)}60%{opacity:.4}}
 @keyframes drift{from{translate:0 0}to{translate:6px -10px}}
@@ -693,24 +693,24 @@ a.th-row:hover,a.th-row:hover+a.th-row{box-shadow:none}
 .home-side{display:flex;flex-direction:column;gap:16px}
 .cal-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr)) minmax(0,1.15fr);gap:7px}
 .cal-h{font:600 11.5px Manrope,sans-serif;color:var(--faint);text-align:center;padding-bottom:2px}
-.cal-d{position:relative;height:66px;border-radius:14px;background:#F6F7F9;padding:8px 9px;display:flex;flex-direction:column;justify-content:space-between;animation:fadeUp .4s var(--spring) var(--d) both;transition:transform .3s var(--spring),box-shadow .2s ease}
-.cal-d:not(.off):hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(16,24,40,.08)}
+.cal-d{position:relative;box-sizing:border-box;height:66px;border-radius:14px;background:#F6F7F9;padding:8px 9px;display:flex;flex-direction:column;justify-content:space-between;animation:fadeUp .4s var(--spring) var(--d) both;transition:box-shadow .2s ease,background .2s ease}
+.cal-d:not(.off):hover{box-shadow:inset 0 0 0 1.5px rgba(58,91,240,.35)}
 .cal-d.off{background:transparent}
 .cal-d.fut{opacity:.55}
 .cal-d.now{box-shadow:inset 0 0 0 1.5px var(--blue)}
-.cal-d.pay{background:linear-gradient(145deg,rgba(58,91,240,var(--a)),rgba(33,64,214,var(--a)));color:#fff}
+.cal-d.has{background:linear-gradient(145deg,rgba(58,91,240,var(--a)),rgba(33,64,214,var(--a)));color:#fff}
 .cal-n{font:700 12.5px Manrope,sans-serif;color:var(--mute)}
-.cal-d.pay .cal-n{color:rgba(255,255,255,.8)}
+.cal-d.has .cal-n{color:rgba(255,255,255,.8)}
 .cal-v{font:800 14px Manrope,sans-serif;letter-spacing:-.02em}
 .cal-w{height:66px;border-radius:14px;background:#EEF0F4;padding:8px 10px;display:flex;flex-direction:column;justify-content:space-between}
 .cal-w span{font:600 11px Manrope,sans-serif;color:var(--faint)}
 .cal-w b{font:800 14px Manrope,sans-serif;color:var(--ink)}
-.goal-t{display:block;width:100%;padding:0;border:0;background:none;text-align:left;font:800 24px/1.25 Manrope,sans-serif;letter-spacing:-.025em;color:var(--ink);cursor:text}
-.goal-in{width:100%;border:0;border-radius:14px;background:#F4F5F7;padding:12px 14px;font:800 22px/1.3 Manrope,sans-serif;letter-spacing:-.02em;color:var(--ink);resize:none;outline:none;box-shadow:0 0 0 3px rgba(58,91,240,.18)}
-.goal-empty{display:flex;align-items:center;gap:14px;width:100%;padding:16px;border:0;border-radius:18px;background:#F4F5F7;text-align:left;cursor:pointer;color:var(--ink)}
-.goal-empty span{display:flex;flex-direction:column;gap:3px}
-.goal-empty b{font:800 18px Manrope,sans-serif;letter-spacing:-.01em}
-.goal-empty small{font-size:13px;color:var(--mute)}
+.xg-t{display:block;width:100%;padding:0;border:0;background:none;text-align:left;font:800 24px/1.25 Manrope,sans-serif;letter-spacing:-.025em;color:var(--ink);cursor:text}
+.xg-in{width:100%;border:0;border-radius:14px;background:#F4F5F7;padding:12px 14px;font:800 22px/1.3 Manrope,sans-serif;letter-spacing:-.02em;color:var(--ink);resize:none;outline:none;box-shadow:0 0 0 3px rgba(58,91,240,.18)}
+.xg-empty{display:flex;align-items:center;gap:14px;width:100%;padding:16px;border:0;border-radius:18px;background:#F4F5F7;text-align:left;cursor:pointer;color:var(--ink)}
+.xg-empty span{display:flex;flex-direction:column;gap:3px}
+.xg-empty b{font:800 18px Manrope,sans-serif;letter-spacing:-.01em}
+.xg-empty small{font-size:13px;color:var(--mute)}
 .steps{display:flex;flex-direction:column;gap:4px;margin-top:14px}
 .step{position:relative;display:flex;align-items:center;gap:12px;min-height:42px;padding:0 10px;margin:0 -10px;border-radius:12px;cursor:pointer;font-size:15px;font-weight:500;transition:background .15s}
 .step:hover{background:#F4F5F7}
@@ -723,8 +723,8 @@ a.th-row:hover,a.th-row:hover+a.th-row{box-shadow:none}
 .step:hover .step-x{opacity:1}
 .step-add{height:42px;border:0;border-radius:12px;background:#F4F5F7;padding:0 14px;font:500 14.5px inherit;font-family:inherit;outline:none}
 .step-add:focus{box-shadow:0 0 0 3px rgba(58,91,240,.18)}
-.goal-prev{display:flex;justify-content:space-between;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
-.goal-prev span:last-child{color:var(--ink2);text-align:right}
+.xg-prev{display:flex;justify-content:space-between;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.xg-prev span:last-child{color:var(--ink2);text-align:right}
 .pay{display:flex;align-items:center;gap:12px;min-height:50px;padding:6px 10px;margin:0 -10px;border-radius:14px;transition:background .15s}
 .pay:hover{background:#F6F7F9}
 .pay-dot{width:9px;height:9px;border-radius:50%;background:#F5A524;flex:none}
@@ -744,10 +744,10 @@ a.th-row:hover,a.th-row:hover+a.th-row{box-shadow:none}
 @keyframes fadeIn{from{opacity:0}}
 .sheet-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
 .sheet-t{font:800 26px Manrope,sans-serif;letter-spacing:-.03em}
-.fld{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}
-.fld > span{font:600 12.5px Manrope,sans-serif;color:var(--mute)}
-.fld2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.fld2.r21{grid-template-columns:2fr 1fr}
+.xf{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}
+.xf > span{font:600 12.5px Manrope,sans-serif;color:var(--mute)}
+.xf2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.xf2.r21{grid-template-columns:2fr 1fr}
 .in,.big-in{width:100%;border:0;border-radius:14px;background:#F4F5F7;padding:0 14px;height:46px;font:500 15px Manrope,sans-serif;color:var(--ink);outline:none;transition:box-shadow .2s,background .2s}
 textarea.in{height:auto;padding:12px 14px;line-height:1.5;resize:vertical}
 .in:focus,.big-in:focus{box-shadow:0 0 0 3px rgba(58,91,240,.18);background:#fff}
@@ -767,7 +767,7 @@ textarea.in{height:auto;padding:12px 14px;line-height:1.5;resize:vertical}
 .strat:hover{transform:translateY(-3px);box-shadow:var(--sh2)}
 .strat-top{display:flex;gap:6px}
 .tag{height:24px;padding:0 10px;border-radius:999px;background:var(--ink);color:#fff;font:700 11.5px Manrope,sans-serif;display:inline-flex;align-items:center}
-.tag.soft{background:#EEF0F3;color:var(--ink2)}
+.tag.xsoft{background:#EEF0F3;color:var(--ink2)}
 .strat-t{margin:14px 0 0;font:800 22px/1.2 Manrope,sans-serif;letter-spacing:-.025em}
 .strat-g{margin:6px 0 0;font-size:15px;color:var(--ink2);line-height:1.45}
 .strat-k{margin-top:16px;font:700 11.5px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
@@ -778,7 +778,7 @@ textarea.in{height:auto;padding:12px 14px;line-height:1.5;resize:vertical}
 .th2 .mh-v{font-size:76px}
 .th2-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:stretch}
 .th2-side{display:flex;flex-direction:column;gap:16px}
-.th-vh{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.x-vh{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 .ringbox{display:flex;align-items:center;gap:16px}
 .ring{position:relative;width:96px;height:96px;flex:none}
 .rk{stroke:#E3E6EC;stroke-width:2.6;stroke-linecap:round;animation:fadeIn .25s ease var(--d) both}
@@ -797,10 +797,52 @@ textarea.in{height:auto;padding:12px 14px;line-height:1.5;resize:vertical}
 .top-m b{font:800 15.5px Manrope,sans-serif;letter-spacing:-.02em}
 .top-m small{font-size:11.5px;color:var(--mute)}
 @media (max-width:1100px){.home-grid,.th2-grid{grid-template-columns:1fr}.top-row{grid-template-columns:28px minmax(0,1fr) 90px}.top-row .top-m:nth-child(n+4){display:none}}
-@media (max-width:700px){.mh-v{font-size:60px}.cal-d,.cal-w{height:54px;padding:6px}.cal-v{font-size:11.5px}.fld2,.fld2.r21{grid-template-columns:1fr}}
+@media (max-width:700px){.mh-v{font-size:60px}.cal-d,.cal-w{height:54px;padding:6px}.cal-v{font-size:11.5px}.xf2,.xf2.r21{grid-template-columns:1fr}}
 @media (prefers-reduced-motion: reduce){.mh-v,.star{animation:none}.star{opacity:.35}}
-.fld .seg2{display:flex;width:100%}
-.fld .seg2 button{flex:1;min-width:0}
+.xf .seg2{display:flex;width:100%}
+.xf .seg2 button{flex:1;min-width:0}
+
+/* v3.1 */
+.head{height:auto;min-height:44px;align-items:flex-start}
+.home .box,.money-hero,.strat,.th2-grid .box,.th-top{box-shadow:0 0 0 .5px rgba(16,24,40,.05),0 1px 2px rgba(16,24,40,.04),0 10px 28px -14px rgba(16,24,40,.12)}
+.xg-card{display:flex;flex-direction:column;gap:10px;width:100%;padding:14px 16px;margin:0 -4px;border:0;border-radius:18px;background:#F6F7F9;text-align:left;cursor:pointer;color:var(--ink);transition:background .2s,box-shadow .2s}
+.xg-card:hover{background:#F0F2F6;box-shadow:inset 0 0 0 1.5px rgba(58,91,240,.25)}
+.xg-t{font:700 18px/1.35 Manrope,sans-serif;letter-spacing:-.015em}
+.xg-steps{display:flex;flex-direction:column;gap:6px}
+.xg-st{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:500;color:var(--ink2)}
+.xg-st i{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1.6px #CDD2DA;display:grid;place-items:center;color:transparent;flex:none}
+.xg-st.on i{background:var(--blue);box-shadow:none;color:#fff}
+.xg-st.on{color:var(--faint);text-decoration:line-through}
+.xg-more{font-size:12.5px;color:var(--blue);font-weight:600}
+.xg-empty{display:flex;align-items:center;gap:14px;width:100%;padding:16px;border:0;border-radius:18px;background:#F4F5F7;text-align:left;cursor:pointer;color:var(--ink)}
+.xg-empty span{display:flex;flex-direction:column;gap:3px}
+.xg-empty b{font:800 17px Manrope,sans-serif;letter-spacing:-.01em}
+.xg-empty small{font-size:13px;color:var(--mute)}
+.xg-next{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:46px;margin-top:10px;padding:0 14px;border:0;border-radius:14px;background:transparent;box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;color:var(--ink);font:500 13px Manrope,sans-serif;text-align:left}
+.xg-next span{color:var(--mute)}
+.xg-next b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60%}
+.xs-k{font:600 12px Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:2px}
+.goal-big{height:56px;font:700 20px Manrope,sans-serif;letter-spacing:-.015em}
+.xf .step{margin:0 0 4px;background:#F6F7F9}
+.xf3{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:12px}
+.sheet-wrap.bottom{place-items:end center;padding:0}
+.bsheet{width:min(980px,100%);max-height:92vh;border-radius:28px 28px 0 0;padding:10px 34px 26px;animation:layerRise .46s cubic-bezier(.32,.72,0,1) both}
+@keyframes layerRise{from{transform:translateY(100%)}}
+.grab{width:40px;height:5px;border-radius:3px;background:#DADDE3;margin:0 auto 14px}
+.bsheet .sheet-t{font-size:28px}
+.cw{display:inline-flex;gap:2px;margin-left:12px;padding:2px;border-radius:999px;background:rgba(255,255,255,.09);vertical-align:middle}
+.cw button{height:22px;padding:0 10px;border:0;border-radius:999px;background:transparent;color:#9BA0AA;font:600 11.5px Manrope,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.cw button.on{background:#fff;color:#111318}
+.star{display:none}
+.snow{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+.flake{position:absolute;top:-24px;width:var(--sz);height:var(--sz);color:#8FA4CE;opacity:var(--op);animation:fall var(--du) linear var(--de) infinite}
+.flake svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;animation:sway 3.6s ease-in-out var(--de) infinite alternate}
+@keyframes fall{from{transform:translateY(-30px)}to{transform:translateY(calc(100vh + 40px))}}
+@keyframes sway{from{transform:translateX(calc(var(--sw) * -.5)) rotate(-25deg)}to{transform:translateX(calc(var(--sw) * .5)) rotate(35deg)}}
+.snow-ground{position:fixed;left:0;right:0;bottom:0;width:100%;height:42px;z-index:3;pointer-events:none;filter:drop-shadow(0 -4px 10px rgba(120,140,180,.12));animation:fadeIn 1.2s ease both}
+.home{padding-bottom:40px}
+@media (prefers-reduced-motion: reduce){.flake,.flake svg{animation:none}.flake{display:none}}
+@media (max-width:700px){.xf3{grid-template-columns:1fr}.bsheet{padding:10px 18px 22px}}
 </style>
 </head>
 <body>
@@ -874,7 +916,6 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   }
 
   var NAV = [['home', 'Главная'], ['tasks', 'Задачи'], ['leads', 'Лиды'], ['clients', 'Клиенты'], ['threads', 'Threads'], ['strategy', 'Стратегия']];
-  /* liquid hover: remember where the pointer came in */
   document.addEventListener('pointerover', function (e) {
     var el = e.target && e.target.closest && e.target.closest('.lq'); if (!el) return;
     if (e.relatedTarget && el.contains(e.relatedTarget)) return;
@@ -999,7 +1040,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       var d = load();
       var tasks = d.tasks || [];
       var order = d.order || tasks.map(function (t) { return t.id; });
-      this.state = { nav: 'home', pays: [], goals: {}, strats: [], paySheet: null, stratSheet: null, goalEdit: null, stepDraft: '', query: '', tasks: tasks, order: order, nextId: d.nextId || 1, openId: null, showDone: false, draft: '', toast: null, leaving: null, drag: null, clients: loadClients(), user: undefined, authEmail: '', authSent: false, authErr: '', authBusy: false, th: { loading: true, profile: [], posts: [], views: [], replies: [], log: null }, thPeriod: 7, thSort: 'views', thBusy: false, syncErr: '', clientId: null, cq: '', newClient: null, ct: '', nq: '', lq: '', linkOpen: false, leads: [], leadsLoaded: false, leadQ: '', leadTab: 'open', leadOpen: null, newLead: null, leadMore: null, tplEdit: null };
+      this.state = { nav: 'home', pays: [], goals: {}, strats: [], paySheet: null, stratSheet: null, goalSheet: null, cWeek: 0, query: '', tasks: tasks, order: order, nextId: d.nextId || 1, openId: null, showDone: false, draft: '', toast: null, leaving: null, drag: null, clients: loadClients(), user: undefined, authEmail: '', authSent: false, authErr: '', authBusy: false, th: { loading: true, profile: [], posts: [], views: [], replies: [], log: null }, thPeriod: 7, thSort: 'views', thBusy: false, syncErr: '', clientId: null, cq: '', newClient: null, ct: '', nq: '', lq: '', linkOpen: false, leads: [], leadsLoaded: false, leadQ: '', leadTab: 'open', leadOpen: null, newLead: null, leadMore: null, tplEdit: null };
       this.onMove = this.onMove.bind(this); this.onUp = this.onUp.bind(this);
       this.panel = createRef(); this.panelIn = createRef(); this.overlay = createRef();
       this.search = createRef(); this.title = createRef(); this.step = createRef();
@@ -1036,6 +1077,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       if (e.key === 'Escape') {
         if (this.state.paySheet) { this.setState({ paySheet: null }); return; }
         if (this.state.stratSheet) { this.setState({ stratSheet: null }); return; }
+        if (this.state.goalSheet) { this.setState({ goalSheet: null }); return; }
         if (this.state.tplEdit) { this.setState({ tplEdit: null }); return; }
         if (this.state.newLead) { this.setState({ newLead: null }); return; }
         if (this.state.leadOpen) { this.setState({ leadOpen: null }); return; }
@@ -1312,10 +1354,10 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     }
 
     renderClient(c) {
-      var self = this, st = this.state, wk = weekKey(new Date());
+      var self = this, st = this.state, nowWk = weekKey(new Date()), gDate = new Date(Date.now() + (st.cWeek ? 7 * 864e5 : 0)), wk = weekKey(gDate);
       var goal = (c.goals || {})[wk] || { text: '', done: false };
       var tasks = c.tasks || [], open = tasks.filter(function (t) { return !t.done; }), done = tasks.filter(function (t) { return t.done; });
-      var weekDone = done.filter(function (t) { return t.doneWeek === wk; }).length;
+      var weekDone = done.filter(function (t) { return t.doneWeek === nowWk; }).length;
       var setGoal = function (patch) { self.patchClient(c.id, function (x) { var g = Object.assign({}, x.goals || {}); g[wk] = Object.assign({}, goal, patch); return Object.assign({}, x, { goals: g }); }); };
       var addTask = function () { var v = st.ct.trim(); if (!v) return; self.setState({ ct: '' }); self.patchClient(c.id, function (x) { return Object.assign({}, x, { tasks: [{ id: Date.now(), text: v, done: false }].concat(x.tasks || []) }); }); };
       var addNote = function () { var v = st.nq.trim(); if (!v) return; self.setState({ nq: '' }); self.patchClient(c.id, function (x) { return Object.assign({}, x, { notes: [{ id: Date.now(), text: v, ts: Date.now(), pin: false }].concat(x.notes || []) }); }); };
@@ -1353,8 +1395,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
           <div class="ccol">
             <section class="goalc">
               <div style="flex:1;min-width:0">
-                <span class="goal-k">Цель на неделю, ${weekLabel(new Date())}</span>
-                <input class="goal-in" type="text" placeholder="Какая главная цель на эту неделю" value=${goal.text} onInput=${function (e) { setGoal({ text: e.target.value }); }} />
+                <span class="goal-k">Цель на неделю, ${weekLabel(gDate)}<span class="cw">${['Эта', 'Следующая'].map(function (t, k) { return html`<button key=${k} class=${st.cWeek === k ? 'on' : ''} onClick=${function () { self.setState({ cWeek: k }); }}>${t}</button>`; })}</span></span>
+                <input class="goal-in" type="text" placeholder=${st.cWeek ? 'Цель на следующую неделю' : 'Какая главная цель на эту неделю'} value=${goal.text} onInput=${function (e) { setGoal({ text: e.target.value }); }} />
                 <span class="goal-s">${weekDone ? 'На этой неделе закрыто задач: ' + weekDone : 'Закрывай задачи ниже, прогресс недели считается сам'}</span>
               </div>
               <button class=${'gdone' + (goal.done ? ' on' : '')} onClick=${function () { setGoal({ done: !goal.done }); }}><span class="gc"><${Icon} n="check" s=${12} w=${3.4} /></span>${goal.done ? 'Выполнена' : 'Отметить'}</button>
@@ -1810,7 +1852,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         <div class="nav">
           <div class="nav-ind" style=${{ '--i': idx }}></div>
           ${NAV.map(function (n) {
-            return html`<button class=${'nav-btn lq' + (st.nav === n[0] ? ' on' : '')} aria-label=${n[1]} aria-current=${st.nav === n[0] ? 'page' : null} onClick=${function () { self.setState({ nav: n[0], clientId: null }); window.scrollTo(0, 0); }}>
+            return html`<button class=${'nav-btn lq' + (st.nav === n[0] ? ' on' : '')} aria-label=${n[1]} aria-current=${st.nav === n[0] ? 'page' : null} onClick=${function () { self.setState({ nav: n[0], clientId: null, cWeek: 0 }); window.scrollTo(0, 0); }}>
               <${Icon} n=${n[0]} /><span class="nav-label">${n[1]}</span></button>`;
           })}
         </div>
@@ -1957,12 +1999,39 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       });
     }
     weekISO(d) { var m = monday(d || new Date()); return dayKey(m); }
-    saveGoal(patch) {
-      var self = this, wk = this.weekISO(), cur = this.state.goals[wk] || { week: wk, text: '', steps: [], done: false };
+    nextWeekISO() { var m = monday(new Date()); m.setDate(m.getDate() + 7); return dayKey(m); }
+    rangeLabel(a, b) { return a.getMonth() === b.getMonth() ? a.getDate() + '-' + b.getDate() + ' ' + MON[b.getMonth()] : a.getDate() + ' ' + MON[a.getMonth()] + ' - ' + b.getDate() + ' ' + MON[b.getMonth()]; }
+    weekRange(iso) { var a = new Date(iso + 'T12:00'), b = new Date(a); b.setDate(a.getDate() + 6); return this.rangeLabel(a, b); }
+    saveGoal(patch, wkArg) {
+      var self = this, wk = wkArg || this.weekISO(), cur = this.state.goals[wk] || { week: wk, text: '', steps: [], done: false, notes: '', summary: '' };
       var row = Object.assign({}, cur, patch, { week: wk, updated_at: new Date().toISOString() });
       var g = Object.assign({}, this.state.goals); g[wk] = row;
       this.setState({ goals: g });
-      sb.from('larp_week_goals').upsert({ user_id: this.state.user.id, week: wk, text: row.text, steps: row.steps, done: row.done, updated_at: row.updated_at }).then(function (r) { if (r.error) self.toast('Цель не сохранилась: ' + r.error.message, null); });
+      sb.from('larp_week_goals').upsert({ user_id: this.state.user.id, week: wk, text: row.text || '', steps: row.steps || [], done: !!row.done, notes: row.notes || '', summary: row.summary || '', updated_at: row.updated_at }).then(function (r) { if (r.error) self.toast('Цель не сохранилась: ' + r.error.message, null); });
+    }
+    openGoal(wk) { var g = this.state.goals[wk] || {}; this.setState({ goalSheet: { week: wk, text: g.text || '', steps: (g.steps || []).slice(), notes: g.notes || '', summary: g.summary || '', step: '' } }); }
+    renderGoalSheet() {
+      var st = this.state, self = this, g = st.goalSheet;
+      if (!g) return null;
+      var set = function (k, v) { var n = Object.assign({}, g); n[k] = v; self.setState({ goalSheet: n }); };
+      var cur = this.weekISO(), nxt = this.nextWeekISO();
+      var pick = function (wk) { var x = st.goals[wk] || {}; self.setState({ goalSheet: { week: wk, text: x.text || '', steps: (x.steps || []).slice(), notes: x.notes || '', summary: x.summary || '', step: '' } }); };
+      var addStep = function () { var v = (g.step || '').trim(); if (!v || g.steps.length >= 3) return; var n = Object.assign({}, g, { steps: g.steps.concat([{ text: v, done: false }]), step: '' }); self.setState({ goalSheet: n }); };
+      var save = function () { self.saveGoal({ text: g.text.trim(), steps: g.steps, notes: g.notes, summary: g.summary }, g.week); self.setState({ goalSheet: null }); self.toast('Цель сохранена', null); };
+      return html`<div class="sheet-wrap bottom" onClick=${function (e) { if (e.target === e.currentTarget) self.setState({ goalSheet: null }); }}>
+        <div class="sheet bsheet" role="dialog" aria-label="Цель недели">
+          <div class="grab"></div>
+          <div class="sheet-h"><div><div class="xs-k">Цель недели</div><span class="sheet-t">${self.weekRange(g.week)}</span></div><button class="rb" aria-label="Закрыть" onClick=${function () { self.setState({ goalSheet: null }); }}><${Icon} n="x" s=${16} w=${2.2} /></button></div>
+          <div class="xf"><div class="seg2" style=${{ '--i': g.week === nxt ? 1 : 0 }}><span class="seg2-pill"></span><button class=${g.week === cur ? 'on' : ''} onClick=${function () { pick(cur); }}>Эта неделя, ${self.weekRange(cur)}</button><button class=${g.week === nxt ? 'on' : ''} onClick=${function () { pick(nxt); }}>Следующая, ${self.weekRange(nxt)}</button></div></div>
+          <label class="xf"><span>Цель</span><input class="in goal-big" autofocus placeholder="К чему придешь к воскресенью" value=${g.text} onInput=${function (e) { set('text', e.target.value); }} /></label>
+          <div class="xf"><span>Шаги, до трех</span>
+            ${g.steps.map(function (x, k) { return html`<div key=${k} class=${'step' + (x.done ? ' on' : '')} onClick=${function () { set('steps', g.steps.map(function (y, j) { return j === k ? { text: y.text, done: !y.done } : y; })); }}><i><${Icon} n="check" s=${12} w=${3} /></i><span>${x.text}</span><button class="step-x" aria-label="Убрать шаг" onClick=${function (e) { e.stopPropagation(); set('steps', g.steps.filter(function (_, j) { return j !== k; })); }}><${Icon} n="x" s=${12} w=${2.2} /></button></div>`; })}
+            ${g.steps.length < 3 ? html`<input class="in" placeholder="Новый шаг, Enter" value=${g.step} onInput=${function (e) { set('step', e.target.value); }} onKeyDown=${function (e) { if (e.key === 'Enter') { e.preventDefault(); addStep(); } }} />` : null}
+          </div>
+          <div class="xf2"><label class="xf"><span>Заметки</span><textarea class="in" rows="5" placeholder="Мысли, договоренности, что важно не забыть" value=${g.notes} onInput=${function (e) { set('notes', e.target.value); }}></textarea></label>
+          <label class="xf"><span>Итоги недели</span><textarea class="in" rows="5" placeholder="Заполни в воскресенье, что получилось и что нет" value=${g.summary} onInput=${function (e) { set('summary', e.target.value); }}></textarea></label></div>
+          <div class="sheet-f"><button class="ghost lq" onClick=${function () { self.setState({ goalSheet: null }); }}>Отмена</button><button class="pill-btn lq" onClick=${save}>Сохранить</button></div>
+        </div></div>`;
     }
     savePay(p) {
       var self = this, amount = parseFloat(String(p.amount).replace(',', '.').replace(/[^0-9.]/g, ''));
@@ -2008,17 +2077,20 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
           var n = i - lead + 1;
           if (n < 1 || n > days) { cells.push(html`<div class="cal-d off"></div>`); continue; }
           var v = byDay[n] || 0; wsum += v; if (n <= now.getDate()) started = true;
-          cells.push(html`<div class=${'cal-d' + (v ? ' pay' : '') + (n === now.getDate() ? ' now' : '') + (n > now.getDate() ? ' fut' : '')} style=${{ '--d': (i * 0.012).toFixed(3) + 's', '--a': v ? (0.35 + 0.65 * v / maxDay).toFixed(2) : 0 }}>
+          cells.push(html`<div class=${'cal-d' + (v ? ' has' : '') + (n === now.getDate() ? ' now' : '') + (n > now.getDate() ? ' fut' : '')} style=${{ '--d': (i * 0.012).toFixed(3) + 's', '--a': v ? (0.35 + 0.65 * v / maxDay).toFixed(2) : 0 }}>
             <span class="cal-n">${n}</span>${v ? html`<span class="cal-v">${self.money(v)}</span>` : null}</div>`);
         }
         cells.push(html`<div class="cal-w"><span>Неделя ${++wi}</span><b>${started ? self.money(wsum) : ''}</b></div>`);
       }
       var wk = this.weekISO(), goal = st.goals[wk] || { text: '', steps: [] }, steps = goal.steps || [];
       var pm = monday(now), pe = new Date(pm); pe.setDate(pm.getDate() + 6);
-      var prevK = dayKey(new Date(pm.getTime() - 7 * 864e5)), prev = st.goals[prevK];
+      var prevK = dayKey(new Date(pm.getTime() - 7 * 864e5)), prev = st.goals[prevK], nk = this.nextWeekISO(), next = st.goals[nk];
       var stars = [[8, 22, 9, 0], [17, 70, 6, 1.4], [27, 36, 5, 2.6], [74, 26, 7, .8], [84, 66, 10, 2], [92, 38, 5, 3.1], [63, 78, 4, 1.1], [36, 80, 6, 3.6]];
-      var editing = st.goalEdit != null;
+      
+      var flakes = []; for (var f = 0; f < 34; f++) { var rnd = function (k) { var x = Math.sin(f * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); }, r1 = rnd(1), r2 = rnd(2), r3 = rnd(3); flakes.push(html`<i key=${f} class="flake" style=${{ left: (r1 * 100).toFixed(2) + '%', '--sz': (7 + r2 * 11).toFixed(1) + 'px', '--du': (11 + r3 * 12).toFixed(1) + 's', '--de': (-rnd(4) * 24).toFixed(1) + 's', '--op': (0.35 + r3 * 0.5).toFixed(2), '--sw': (10 + r1 * 26).toFixed(0) + 'px' }}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M12 2l-2 2.5M12 2l2 2.5M12 22l-2-2.5M12 22l2-2.5M3.3 7l3.1.4M3.3 7l1.2 2.9M20.7 17l-3.1-.4M20.7 17l-1.2-2.9M3.3 17l1.2-2.9M3.3 17l3.1-.4M20.7 7l-1.2 2.9M20.7 7l-3.1.4" /></svg></i>`); }
       return html`<div class="home" key="home">
+        <div class="snow" aria-hidden="true">${flakes}</div>
+        <svg class="snow-ground" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e3e9f4"/></linearGradient></defs><path d="M0 60V38c60-16 110-20 170-8s110 16 170 2 120-30 190-18 110 22 180 12 120-28 200-20 120 24 190 16 100-24 170-18 70 12 110 10V60z" fill="url(#sg)"/><path d="M0 60V48c90-10 160-6 250 2s170 6 260-4 180-12 270 0 170 10 260 2 170-12 260-2 100 6 140 4V60z" fill="#fff" opacity=".9"/></svg>
         <header class="head"><div><h1 class="h1">Главная</h1><div class="h-date">${['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота'][now.getDay()]}, ${now.getDate()} ${MON[now.getMonth()]}</div></div>
           <div class="tools"><button class="pill-btn lq" onClick=${function () { self.setState({ paySheet: { amount: '', client: '', status: 'paid', date: dayKey(new Date()), note: '' } }); }}><${Icon} n="plus" s=${16} w=${2.2} />Оплата</button></div></header>
 
@@ -2027,7 +2099,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
           <div class="mh-k">Доход за ${MP[now.getMonth()]}</div>
           <div class="mh-v"><${Count} value=${total} dur=${1100} fmt=${function (n) { return self.money(n); }} /></div>
           <div class="mh-chips">
-            <span class="mchip">${plural(paid.length, ['оплата', 'оплаты', 'оплат'])}</span>
+            ${paid.length ? html`<span class="mchip">${plural(paid.length, ['оплата', 'оплаты', 'оплат'])}</span>` : null}
             ${waitSum ? html`<span class="mchip">ждем <b>${self.money(waitSum)}</b></span>` : null}
             <button class="mchip mh-go lq" onClick=${function () { self.setState({ paySheet: { amount: '', client: '', status: 'paid', date: dayKey(new Date()), note: '' } }); }}>Внести оплату <${Icon} n="arrow" s=${12} w=${2.4} /></button>
           </div>
@@ -2035,25 +2107,25 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 
         <div class="home-grid">
           <section class="box cal">
-            <div class="box-h"><span class="box-t">${MN[now.getMonth()]}, доход по дням</span><span class="box-s">${plural(Object.keys(byDay).length, ['день', 'дня', 'дней'])} с оплатой</span></div>
+            <div class="xb-h"><span class="xb-t">${MN[now.getMonth()]}, доход по дням</span><span class="xb-s">${plural(Object.keys(byDay).length, ['день', 'дня', 'дней'])} с оплатой</span></div>
             <div class="cal-g">${['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс', ''].map(function (w, k) { return html`<span key=${k} class="cal-h">${w}</span>`; })}${cells}</div>
           </section>
 
           <div class="home-side">
-            <section class="box goal">
-              <div class="box-h"><span class="box-t">Цель недели</span><span class="box-s">${pm.getDate()} ${MON[pm.getMonth()]}, ${pe.getDate()} ${MON[pe.getMonth()]}</span></div>
-              ${editing ? html`<textarea class="goal-in" rows="2" autofocus placeholder="Одна строка, к чему придешь к воскресенью" value=${st.goalEdit} onInput=${function (e) { self.setState({ goalEdit: e.target.value }); }} onKeyDown=${function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); self.saveGoal({ text: st.goalEdit.trim() }); self.setState({ goalEdit: null }); } if (e.key === 'Escape') self.setState({ goalEdit: null }); }} onBlur=${function () { self.saveGoal({ text: (st.goalEdit || '').trim() }); self.setState({ goalEdit: null }); }}></textarea>`
-                : goal.text ? html`<button class="goal-t" onClick=${function () { self.setState({ goalEdit: goal.text }); }}>${goal.text}</button>`
-                : html`<button class="goal-empty lq" onClick=${function () { self.setState({ goalEdit: '' }); }}><${Icon} n="plus" s=${18} w=${2.2} /><span><b>Поставить цель</b><small>Одна строка на неделю и до трех шагов к ней</small></span></button>`}
-              ${goal.text ? html`<div class="steps">
-                ${steps.map(function (s, k) { return html`<label key=${k} class=${'step' + (s.done ? ' on' : '')}><input type="checkbox" checked=${s.done} onChange=${function () { var ns = steps.map(function (x, j) { return j === k ? { text: x.text, done: !x.done } : x; }); self.saveGoal({ steps: ns }); }} /><i><${Icon} n="check" s=${12} w=${3} /></i><span>${s.text}</span><button class="step-x" aria-label="Убрать шаг" onClick=${function (e) { e.preventDefault(); self.saveGoal({ steps: steps.filter(function (_, j) { return j !== k; }) }); }}><${Icon} n="x" s=${12} w=${2.2} /></button></label>`; })}
-                ${steps.length < 3 ? html`<input class="step-add" placeholder="Шаг к цели, Enter" value=${st.stepDraft || ''} onInput=${function (e) { self.setState({ stepDraft: e.target.value }); }} onKeyDown=${function (e) { if (e.key === 'Enter' && (st.stepDraft || '').trim()) { self.saveGoal({ steps: steps.concat([{ text: st.stepDraft.trim(), done: false }]) }); self.setState({ stepDraft: '' }); } }} />` : null}
-              </div>` : null}
-              ${prev && prev.text ? html`<div class="goal-prev"><span>Прошлая неделя</span><span>${prev.text}</span></div>` : null}
+            <section class="box xgoal">
+              <div class="xb-h"><span class="xb-t">Цель недели</span><span class="xb-s">${self.weekRange(wk)}</span></div>
+              ${goal.text ? html`<button class="xg-card" onClick=${function () { self.openGoal(wk); }}>
+                  <span class="xg-t">${goal.text}</span>
+                  ${steps.length ? html`<span class="xg-steps">${steps.map(function (x, k) { return html`<span key=${k} class=${'xg-st' + (x.done ? ' on' : '')}><i><${Icon} n="check" s=${10} w=${3.2} /></i>${x.text}</span>`; })}</span>` : null}
+                  <span class="xg-more">${goal.notes ? 'Есть заметки, ' : ''}${goal.summary ? 'итоги записаны, ' : ''}открыть</span>
+                </button>`
+                : html`<button class="xg-empty lq" onClick=${function () { self.openGoal(wk); }}><${Icon} n="plus" s=${18} w=${2.2} /><span><b>Поставить цель</b><small>Цель, до трех шагов, заметки и итоги недели</small></span></button>`}
+              <button class="xg-next lq s" onClick=${function () { self.openGoal(nk); }}><span>Следующая неделя, ${self.weekRange(nk)}</span><b>${next && next.text ? next.text : 'Поставить'}</b></button>
+              ${prev && prev.text ? html`<div class="xg-prev"><span>Прошлая неделя</span><span>${prev.text}</span></div>` : null}
             </section>
 
             <section class="box pays">
-              <div class="box-h"><span class="box-t">Оплаты</span><span class="box-s">${pays.length ? plural(pays.length, ['запись', 'записи', 'записей']) : ''}</span></div>
+              <div class="xb-h"><span class="xb-t">Оплаты</span><span class="xb-s">${pays.length ? plural(pays.length, ['запись', 'записи', 'записей']) : ''}</span></div>
               ${pays.length ? pays.slice(0, 6).map(function (p) {
                 var d = p.paid_at ? new Date(p.paid_at + 'T12:00') : null;
                 return html`<div class="pay" key=${p.id}>
@@ -2078,18 +2150,18 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       return html`<div class="sheet-wrap" onClick=${function (e) { if (e.target === e.currentTarget) self.setState({ paySheet: null }); }}>
         <div class="sheet" role="dialog" aria-label="Новая оплата">
           <div class="sheet-h"><span class="sheet-t">Оплата</span><button class="rb" aria-label="Закрыть" onClick=${function () { self.setState({ paySheet: null }); }}><${Icon} n="x" s=${16} w=${2.2} /></button></div>
-          <label class="fld"><span>Сумма, $</span><input class="big-in" inputmode="decimal" autofocus placeholder="0" value=${p.amount} onInput=${function (e) { set('amount', e.target.value); }} onKeyDown=${function (e) { if (e.key === 'Enter') self.savePay(p); }} /></label>
-          <div class="fld"><span>Статус</span><div class="seg2" style=${{ '--i': p.status === 'paid' ? 0 : 1 }}><span class="seg2-pill"></span><button class=${p.status === 'paid' ? 'on' : ''} onClick=${function () { set('status', 'paid'); }}>Пришла</button><button class=${p.status !== 'paid' ? 'on' : ''} onClick=${function () { set('status', 'wait'); }}>Ждем</button></div></div>
-          <div class="fld"><span>От кого</span><div class="chips">${names.concat(['Другое']).map(function (n) { var v = n === 'Другое' ? '' : n; return html`<button key=${n} class=${'chip lq' + (p.client === v ? ' on' : '')} onClick=${function () { set('client', v); }}>${n}</button>`; })}</div></div>
-          <div class="fld2"><label class="fld"><span>Дата</span><input class="in" type="date" value=${p.date} onInput=${function (e) { set('date', e.target.value); }} /></label>
-          <label class="fld"><span>Заметка</span><input class="in" placeholder="За что, например запуск" value=${p.note} onInput=${function (e) { set('note', e.target.value); }} /></label></div>
+          <label class="xf"><span>Сумма, $</span><input class="big-in" inputmode="decimal" autofocus placeholder="0" value=${p.amount} onInput=${function (e) { set('amount', e.target.value); }} onKeyDown=${function (e) { if (e.key === 'Enter') self.savePay(p); }} /></label>
+          <div class="xf"><span>Статус</span><div class="seg2" style=${{ '--i': p.status === 'paid' ? 0 : 1 }}><span class="seg2-pill"></span><button class=${p.status === 'paid' ? 'on' : ''} onClick=${function () { set('status', 'paid'); }}>Пришла</button><button class=${p.status !== 'paid' ? 'on' : ''} onClick=${function () { set('status', 'wait'); }}>Ждем</button></div></div>
+          <div class="xf"><span>От кого</span><div class="chips">${names.concat(['Другое']).map(function (n) { var v = n === 'Другое' ? '' : n; return html`<button key=${n} class=${'chip lq' + (p.client === v ? ' on' : '')} onClick=${function () { set('client', v); }}>${n}</button>`; })}</div></div>
+          <div class="xf2"><label class="xf"><span>Дата</span><input class="in" type="date" value=${p.date} onInput=${function (e) { set('date', e.target.value); }} /></label>
+          <label class="xf"><span>Заметка</span><input class="in" placeholder="За что, например запуск" value=${p.note} onInput=${function (e) { set('note', e.target.value); }} /></label></div>
           <div class="sheet-f"><button class="ghost lq" onClick=${function () { self.setState({ paySheet: null }); }}>Отмена</button><button class="pill-btn lq" onClick=${function () { self.savePay(p); }}>Сохранить</button></div>
         </div></div>`;
     }
 
     /* ---------- strategy ---------- */
     stratText(s) {
-      return [s.title + (s.code ? ' (' + s.code + ')' : ''), 'Период, ' + (s.period || 'Месяц'), s.goal ? 'Цель\n' + s.goal : '', s.doing ? 'Что делаем\n' + s.doing : '', s.avoid ? 'Чего не делаем\n' + s.avoid : '', s.check_text ? 'Как поймем, что работает\n' + s.check_text : ''].filter(Boolean).join('\n\n');
+      return [s.title + (s.code ? ' (' + s.code + ')' : ''), 'Период, ' + (s.period || 'Месяц') + (s.starts_on && s.ends_on ? ', ' + this.rangeLabel(new Date(s.starts_on + 'T12:00'), new Date(s.ends_on + 'T12:00')) : ''), s.goal ? 'Цель\n' + s.goal : '', s.doing ? 'Что делаем\n' + s.doing : '', s.avoid ? 'Чего не делаем\n' + s.avoid : '', s.check_text ? 'Как поймем, что работает\n' + s.check_text : ''].filter(Boolean).join('\n\n');
     }
     copyText(t, msg) {
       var self = this;
@@ -2098,7 +2170,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     saveStrat(s) {
       var self = this;
       if (!(s.title || '').trim()) { this.toast('Впиши название', null); return; }
-      var row = { title: s.title.trim(), code: s.code || null, period: s.period || 'Месяц', goal: s.goal || null, doing: s.doing || null, avoid: s.avoid || null, check_text: s.check_text || null, updated_at: new Date().toISOString() };
+      var row = { title: s.title.trim(), code: s.code || null, period: s.period || 'Месяц', starts_on: s.starts_on || null, ends_on: s.ends_on || null, goal: s.goal || null, doing: s.doing || null, avoid: s.avoid || null, check_text: s.check_text || null, updated_at: new Date().toISOString() };
       this.setState({ stratSheet: null });
       var q = s.id ? sb.from('larp_strategies').update(row).eq('id', s.id).select() : sb.from('larp_strategies').insert(row).select();
       q.then(function (r) {
@@ -2116,17 +2188,17 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     }
     renderStrategy() {
       var st = this.state, self = this, list = st.strats || [];
-      var blank = { title: '', code: '', period: 'Месяц', goal: '', doing: '', avoid: '', check_text: '' };
+      var blank = { title: '', code: '', starts_on: '', ends_on: '', period: 'Месяц', goal: '', doing: '', avoid: '', check_text: '' };
       return html`<div key="strategy">
         <header class="head"><div><h1 class="h1">Стратегия</h1><div class="h-date">Пишешь стратегию, копируешь одним текстом и вставляешь в чат отдела</div></div>
           <div class="tools"><button class="pill-btn lq" onClick=${function () { self.setState({ stratSheet: Object.assign({}, blank) }); }}><${Icon} n="plus" s=${16} w=${2.2} />Новая стратегия</button></div></header>
         ${list.length ? html`<div class="strat-grid">${list.map(function (s, k) {
           return html`<article class="box strat" key=${s.id} style=${{ '--d': (k * 0.05) + 's' }}>
-            <div class="strat-top"><span class="tag">${s.period || 'Месяц'}</span>${s.code ? html`<span class="tag soft">${s.code}</span>` : null}</div>
+            <div class="strat-top"><span class="tag">${s.period || 'Месяц'}</span>${s.code ? html`<span class="tag xsoft">${s.code}</span>` : null}${s.starts_on && s.ends_on ? html`<span class="tag xsoft">${self.rangeLabel(new Date(s.starts_on + 'T12:00'), new Date(s.ends_on + 'T12:00'))}</span>` : null}</div>
             <h2 class="strat-t">${s.title}</h2>
             ${s.goal ? html`<p class="strat-g">${s.goal}</p>` : null}
             ${s.doing ? html`<div class="strat-k">Что делаем</div><p class="strat-p">${s.doing}</p>` : null}
-            <div class="strat-f"><button class="pill-btn sm lq" onClick=${function () { self.copyText(self.stratText(s), 'Скопировано, вставляй в чат отдела'); }}><${Icon} n="copy" s=${15} w=${2} />Копировать</button>
+            <div class="strat-f"><button class="pill-btn xsm lq" onClick=${function () { self.copyText(self.stratText(s), 'Скопировано, вставляй в чат отдела'); }}><${Icon} n="copy" s=${15} w=${2} />Копировать</button>
               <button class="ghost lq" onClick=${function () { self.setState({ stratSheet: Object.assign({}, s) }); }}>Изменить</button>
               <button class="ghost lq" onClick=${function () { self.delStrat(s); }}>Удалить</button></div>
           </article>`;
@@ -2139,13 +2211,15 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       if (!s) return null;
       var set = function (k, v) { var n = Object.assign({}, s); n[k] = v; self.setState({ stratSheet: n }); };
       var P = ['Месяц', 'Квартал', 'Год', 'Общая'], pi = Math.max(0, P.indexOf(s.period));
-      var area = function (k, label, ph, rows) { return html`<label class="fld"><span>${label}</span><textarea class="in" rows=${rows} placeholder=${ph} value=${s[k] || ''} onInput=${function (e) { set(k, e.target.value); }}></textarea></label>`; };
-      return html`<div class="sheet-wrap" onClick=${function (e) { if (e.target === e.currentTarget) self.setState({ stratSheet: null }); }}>
-        <div class="sheet wide" role="dialog" aria-label="Стратегия">
+      var area = function (k, label, ph, rows) { return html`<label class="xf"><span>${label}</span><textarea class="in" rows=${rows} placeholder=${ph} value=${s[k] || ''} onInput=${function (e) { set(k, e.target.value); }}></textarea></label>`; };
+      return html`<div class="sheet-wrap bottom" onClick=${function (e) { if (e.target === e.currentTarget) self.setState({ stratSheet: null }); }}>
+        <div class="sheet bsheet" role="dialog" aria-label="Стратегия"><div class="grab"></div>
           <div class="sheet-h"><span class="sheet-t">${s.id ? 'Стратегия' : 'Новая стратегия'}</span><button class="rb" aria-label="Закрыть" onClick=${function () { self.setState({ stratSheet: null }); }}><${Icon} n="x" s=${16} w=${2.2} /></button></div>
-          <div class="fld2 r21"><label class="fld"><span>Название</span><input class="in" autofocus placeholder="Например, декабрь, два запуска и рассылки" value=${s.title} onInput=${function (e) { set('title', e.target.value); }} /></label>
-          <label class="fld"><span>Короткое имя</span><input class="in" placeholder="ДЕК" value=${s.code || ''} onInput=${function (e) { set('code', e.target.value); }} /></label></div>
-          <div class="fld"><span>Период</span><div class="seg2 s4" style=${{ '--i': pi }}><span class="seg2-pill"></span>${P.map(function (p) { return html`<button key=${p} class=${s.period === p ? 'on' : ''} onClick=${function () { set('period', p); }}>${p}</button>`; })}</div></div>
+          <div class="xf2 r21"><label class="xf"><span>Название</span><input class="in" autofocus placeholder="Например, декабрь, два запуска и рассылки" value=${s.title} onInput=${function (e) { set('title', e.target.value); }} /></label>
+          <label class="xf"><span>Короткое имя</span><input class="in" placeholder="ДЕК" value=${s.code || ''} onInput=${function (e) { set('code', e.target.value); }} /></label></div>
+          <div class="xf3"><div class="xf"><span>Период</span><div class="seg2 s4" style=${{ '--i': pi }}><span class="seg2-pill"></span>${P.map(function (p) { return html`<button key=${p} class=${s.period === p ? 'on' : ''} onClick=${function () { set('period', p); }}>${p}</button>`; })}</div></div>
+          <label class="xf"><span>С</span><input class="in" type="date" value=${s.starts_on || ''} onInput=${function (e) { set('starts_on', e.target.value); }} /></label>
+          <label class="xf"><span>По</span><input class="in" type="date" value=${s.ends_on || ''} onInput=${function (e) { set('ends_on', e.target.value); }} /></label></div>
           ${area('goal', 'Цель периода', 'К чему придем в конце периода', 2)}
           ${area('doing', 'Что делаем', 'Шаги, каналы, ритм. Например, 40 холодных сообщений в день', 4)}
           ${area('avoid', 'Чего не делаем', 'От чего отказываемся в этом периоде', 2)}
@@ -2195,24 +2269,24 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         </section>
         <div class="th2-grid">
           <section class="box th-views">
-            <div class="th-vh"><span class="box-t">Просмотры по дням</span>
+            <div class="x-vh"><span class="xb-t">Просмотры по дням</span>
               <div class="seg2" style=${{ '--i': P === 7 ? 0 : 1 }}><span class="seg2-pill"></span>${[7, 30].map(function (p) { return html`<button key=${p} class=${P === p ? 'on' : ''} onClick=${function () { self.setState({ thPeriod: p }); }}>${p} дней</button>`; })}</div></div>
             <${LineChart} items=${items} h=${230} />
           </section>
           <div class="th2-side">
             <section class="box ringbox">
               <div class="ring"><svg viewBox="0 0 96 96" width="96" height="96" aria-hidden="true">${ring}</svg><div class="ring-c"><b>${today}</b><span>из ${target}</span></div></div>
-              <div><div class="box-t">Постов сегодня</div><div class="box-s" style="margin-top:4px">Считаются с полуночи</div></div>
+              <div><div class="xb-t">Постов сегодня</div><div class="xb-s" style="margin-top:4px">Считаются с полуночи</div></div>
             </section>
             <section class="box folbox">
-              <div class="box-h"><span class="box-t">Подписчики</span>${gWeek != null ? html`<span class=${'mchip sm' + (gWeek < 0 ? ' neg' : '')}>${sg(gWeek)} за неделю</span>` : null}</div>
+              <div class="xb-h"><span class="xb-t">Подписчики</span>${gWeek != null ? html`<span class=${'mchip xsm' + (gWeek < 0 ? ' xneg' : '')}>${sg(gWeek)} за неделю</span>` : null}</div>
               <div class="fol-v"><${Count} value=${nowF || 0} /></div>
-              ${gToday != null ? html`<div class="box-s">${sg(gToday)} сегодня</div>` : null}
+              ${gToday != null ? html`<div class="xb-s">${sg(gToday)} сегодня</div>` : null}
             </section>
           </div>
         </div>
         <section class="box th-top">
-          <div class="box-h"><span class="box-t">Лучшие посты за ${P} дней</span><span class="box-s">по просмотрам</span></div>
+          <div class="xb-h"><span class="xb-t">Лучшие посты за ${P} дней</span><span class="xb-s">по просмотрам</span></div>
           ${top.length ? top.map(function (p, k) {
             return html`<a class="top-row lq s" key=${p.id} href=${p.permalink} target="_blank" rel="noopener">
               <span class="top-n">${k + 1}</span>
@@ -2240,6 +2314,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         ${this.renderModal()}
         ${this.renderPaySheet()}
         ${this.renderStratSheet()}
+        ${this.renderGoalSheet()}
         <div class=${'toast' + (st.toast ? ' on' : '')} role="status" aria-live="polite">
           <span class="tt">${st.toast || ''}</span>
           ${this._undo ? html`<button onClick=${function () { self.undo(); }}>Вернуть</button>` : null}
