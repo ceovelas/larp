@@ -634,6 +634,173 @@ a.th-row:hover,a.th-row:hover+a.th-row{box-shadow:none}
   .ld-two .fld{width:100%}
   .login{padding:16px}
 }
+
+/* ===== LARP 3: island with 6 sections ===== */
+.island{height:328px}
+.island-shape:not(.island-h){height:328px}
+@media (max-width:640px){.island{width:252px}.island-h{width:252px}.nav-ind{width:calc((100% - 20px) / 6)}}
+
+/* liquid hover: fill flows in from the side the cursor came from */
+.lq{position:relative;isolation:isolate;overflow:hidden}
+.lq::before{content:"";position:absolute;z-index:-1;left:var(--hx,50%);top:var(--hy,100%);width:var(--hd,260px);height:var(--hd,260px);border-radius:50%;transform:translate(-50%,-50%) scale(0);pointer-events:none;
+ background:radial-gradient(closest-side,#2448d8 0%,#3156ee 40%,#3A5BF0 70%,#5b7cff 94%,#7d98ff 100%);transition:transform .34s cubic-bezier(.65,0,.35,1)}
+.lq:hover::before{transform:translate(-50%,-50%) scale(1);transition:transform .6s cubic-bezier(.22,.61,.36,1)}
+.lq:hover{color:#fff!important}
+.lq:hover small,.lq:hover .box-s{color:rgba(255,255,255,.75)!important}
+.lq.s::before{background:radial-gradient(closest-side,#eef1f6 0%,#e7ebf2 60%,#dfe4ee 100%)}
+.lq.s:hover{color:var(--ink)!important}
+.lq.s:hover small{color:var(--mute)!important}
+.nav-btn.lq::before{background:radial-gradient(closest-side,#c9ced6 0%,#e1e4ea 30%,#f2f3f6 58%,#fff 92%,#e9ecf1 100%)}
+.nav-btn.lq:hover{color:var(--ink)!important;background:transparent}
+.nav-btn:active{transform:scale(.9)}
+.nav-btn{transition:color .3s ease,transform .25s var(--spring)}
+.pill-btn.lq:hover{color:#fff!important}
+
+/* shared bits */
+.h-date{margin-top:6px;font-size:13.5px;color:var(--mute);font-weight:500}
+.home .head,.thv .head{height:auto;align-items:flex-start}
+.pill-btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border:0;border-radius:999px;background:var(--blue);color:#fff;font:600 14.5px Manrope,sans-serif;cursor:pointer;box-shadow:0 1px 2px rgba(58,91,240,.3),0 6px 16px rgba(58,91,240,.28);transition:transform .3s var(--spring),box-shadow .2s ease}
+.pill-btn::before{background:radial-gradient(closest-side,#1d3fcf 0%,#2448d8 50%,#2f52e6 100%)!important}
+.pill-btn:hover{box-shadow:0 2px 4px rgba(58,91,240,.3),0 10px 24px rgba(58,91,240,.36)}
+.pill-btn:active{transform:scale(.96)}
+.pill-btn.sm{height:36px;padding:0 15px;font-size:13.5px}
+.ghost{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:0;border-radius:999px;background:#EEF0F3;color:var(--ink2);font:600 13.5px Manrope,sans-serif;cursor:pointer;text-decoration:none;transition:transform .3s var(--spring)}
+.ghost:active{transform:scale(.96)}
+.box-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.box-t{font:700 16px Manrope,sans-serif;letter-spacing:-.01em;color:var(--ink)}
+.box-s{font-size:13px;color:var(--mute);font-weight:500}
+
+/* money hero */
+.money-hero{position:relative;margin:22px 0 18px;padding:34px 20px 30px;border-radius:30px;background:#fff;box-shadow:var(--sh1);text-align:center;overflow:hidden;animation:fadeUp .5s var(--spring) both}
+.money-hero::after{content:"";position:absolute;left:50%;top:46%;width:520px;height:220px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(58,91,240,.10),transparent);pointer-events:none}
+.mh-k{position:relative;z-index:1;font:600 12px Manrope,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+.mh-v{position:relative;z-index:1;display:inline-block;margin-top:6px;font:800 88px/1.1 Manrope,sans-serif;letter-spacing:-.045em;font-variant-numeric:tabular-nums;
+ background:linear-gradient(110deg,#1b37b8 0%,#2f52e6 22%,#6f8dff 38%,#2f52e6 52%,#1b37b8 70%,#3A5BF0 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 5.5s ease-in-out infinite;filter:drop-shadow(0 6px 22px rgba(58,91,240,.22))}
+.mh-v.ink{background:linear-gradient(110deg,#111318 0%,#2a2f3a 30%,#5a6170 45%,#2a2f3a 60%,#111318 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;filter:none}
+@keyframes shimmer{0%{background-position:100% 0}50%{background-position:0 0}100%{background-position:100% 0}}
+.mh-chips{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}
+.mchip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 14px;border:0;border-radius:999px;background:#F1F3F6;color:var(--ink2);font:600 13.5px Manrope,sans-serif}
+.mchip b{color:var(--ink);font-weight:800}
+.mchip.mh-go{background:var(--ink);color:#fff;cursor:pointer}
+.mchip.sm{height:26px;padding:0 10px;font-size:12px;background:#E9F7EF;color:#14804a}
+.mchip.sm.neg{background:#FDECEC;color:#C03B3B}
+.star{position:absolute;z-index:0;color:#3A5BF0;opacity:.0;animation:twinkle 4.6s ease-in-out var(--sd) infinite,drift 9s ease-in-out var(--sd) infinite alternate}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.4) rotate(0)}40%{opacity:.55;transform:scale(1) rotate(25deg)}60%{opacity:.4}}
+@keyframes drift{from{translate:0 0}to{translate:6px -10px}}
+
+/* home grid */
+.home-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(320px,1fr);gap:16px;align-items:start}
+.home-side{display:flex;flex-direction:column;gap:16px}
+.cal-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr)) minmax(0,1.15fr);gap:7px}
+.cal-h{font:600 11.5px Manrope,sans-serif;color:var(--faint);text-align:center;padding-bottom:2px}
+.cal-d{position:relative;height:66px;border-radius:14px;background:#F6F7F9;padding:8px 9px;display:flex;flex-direction:column;justify-content:space-between;animation:fadeUp .4s var(--spring) var(--d) both;transition:transform .3s var(--spring),box-shadow .2s ease}
+.cal-d:not(.off):hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(16,24,40,.08)}
+.cal-d.off{background:transparent}
+.cal-d.fut{opacity:.55}
+.cal-d.now{box-shadow:inset 0 0 0 1.5px var(--blue)}
+.cal-d.pay{background:linear-gradient(145deg,rgba(58,91,240,var(--a)),rgba(33,64,214,var(--a)));color:#fff}
+.cal-n{font:700 12.5px Manrope,sans-serif;color:var(--mute)}
+.cal-d.pay .cal-n{color:rgba(255,255,255,.8)}
+.cal-v{font:800 14px Manrope,sans-serif;letter-spacing:-.02em}
+.cal-w{height:66px;border-radius:14px;background:#EEF0F4;padding:8px 10px;display:flex;flex-direction:column;justify-content:space-between}
+.cal-w span{font:600 11px Manrope,sans-serif;color:var(--faint)}
+.cal-w b{font:800 14px Manrope,sans-serif;color:var(--ink)}
+.goal-t{display:block;width:100%;padding:0;border:0;background:none;text-align:left;font:800 24px/1.25 Manrope,sans-serif;letter-spacing:-.025em;color:var(--ink);cursor:text}
+.goal-in{width:100%;border:0;border-radius:14px;background:#F4F5F7;padding:12px 14px;font:800 22px/1.3 Manrope,sans-serif;letter-spacing:-.02em;color:var(--ink);resize:none;outline:none;box-shadow:0 0 0 3px rgba(58,91,240,.18)}
+.goal-empty{display:flex;align-items:center;gap:14px;width:100%;padding:16px;border:0;border-radius:18px;background:#F4F5F7;text-align:left;cursor:pointer;color:var(--ink)}
+.goal-empty span{display:flex;flex-direction:column;gap:3px}
+.goal-empty b{font:800 18px Manrope,sans-serif;letter-spacing:-.01em}
+.goal-empty small{font-size:13px;color:var(--mute)}
+.steps{display:flex;flex-direction:column;gap:4px;margin-top:14px}
+.step{position:relative;display:flex;align-items:center;gap:12px;min-height:42px;padding:0 10px;margin:0 -10px;border-radius:12px;cursor:pointer;font-size:15px;font-weight:500;transition:background .15s}
+.step:hover{background:#F4F5F7}
+.step input{position:absolute;opacity:0;pointer-events:none}
+.step i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1.75px #CDD2DA;display:grid;place-items:center;color:transparent;flex:none;transition:background .2s,box-shadow .2s,color .2s}
+.step.on i{background:var(--blue);box-shadow:none;color:#fff}
+.step.on span{color:var(--faint);text-decoration:line-through}
+.step span{flex:1}
+.step-x{opacity:0;border:0;background:none;color:var(--faint);cursor:pointer;display:flex;padding:6px}
+.step:hover .step-x{opacity:1}
+.step-add{height:42px;border:0;border-radius:12px;background:#F4F5F7;padding:0 14px;font:500 14.5px inherit;font-family:inherit;outline:none}
+.step-add:focus{box-shadow:0 0 0 3px rgba(58,91,240,.18)}
+.goal-prev{display:flex;justify-content:space-between;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.goal-prev span:last-child{color:var(--ink2);text-align:right}
+.pay{display:flex;align-items:center;gap:12px;min-height:50px;padding:6px 10px;margin:0 -10px;border-radius:14px;transition:background .15s}
+.pay:hover{background:#F6F7F9}
+.pay-dot{width:9px;height:9px;border-radius:50%;background:#F5A524;flex:none}
+.pay-dot.ok{background:#22B573}
+.pay-t{flex:1;min-width:0;display:flex;flex-direction:column;font-size:15px;font-weight:600}
+.pay-t small{font-size:12.5px;color:var(--mute);font-weight:500}
+.pay b{font:800 16px Manrope,sans-serif;letter-spacing:-.02em}
+.pay-a{height:30px;padding:0 12px;border:0;border-radius:999px;background:#EEF0F3;font:600 12.5px Manrope,sans-serif;cursor:pointer;color:var(--ink2)}
+.pay-x{opacity:0;border:0;background:none;color:var(--faint);cursor:pointer;display:flex;padding:6px;border-radius:8px}
+.pay:hover .pay-x{opacity:1}
+
+/* sheets */
+.sheet-wrap{position:fixed;inset:0;z-index:60;background:rgba(17,19,24,.28);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px;animation:fadeIn .25s ease both}
+.sheet{width:min(520px,100%);max-height:calc(100vh - 40px);overflow:auto;background:#fff;border-radius:28px;padding:22px 24px 20px;box-shadow:0 30px 80px rgba(16,24,40,.22);animation:sheetIn .5s var(--spring) both}
+.sheet.wide{width:min(720px,100%)}
+@keyframes sheetIn{from{opacity:0;transform:translateY(24px) scale(.97)}}
+@keyframes fadeIn{from{opacity:0}}
+.sheet-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.sheet-t{font:800 26px Manrope,sans-serif;letter-spacing:-.03em}
+.fld{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}
+.fld > span{font:600 12.5px Manrope,sans-serif;color:var(--mute)}
+.fld2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fld2.r21{grid-template-columns:2fr 1fr}
+.in,.big-in{width:100%;border:0;border-radius:14px;background:#F4F5F7;padding:0 14px;height:46px;font:500 15px Manrope,sans-serif;color:var(--ink);outline:none;transition:box-shadow .2s,background .2s}
+textarea.in{height:auto;padding:12px 14px;line-height:1.5;resize:vertical}
+.in:focus,.big-in:focus{box-shadow:0 0 0 3px rgba(58,91,240,.18);background:#fff}
+.big-in{height:64px;font:800 34px Manrope,sans-serif;letter-spacing:-.03em}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{height:36px;padding:0 15px;border:0;border-radius:999px;background:#F1F3F6;color:var(--ink2);font:600 13.5px Manrope,sans-serif;cursor:pointer}
+.chip.on{background:var(--ink);color:#fff}
+.chip.on::before{display:none}
+.sheet-f{display:flex;justify-content:flex-end;gap:10px;margin-top:6px}
+.seg2.s4 .seg2-pill{width:calc(25% - 3.5px)}
+.seg2.s4 button{min-width:0;flex:1}
+.seg2.s4{display:flex}
+
+/* strategy */
+.strat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;margin-top:22px}
+.strat{display:flex;flex-direction:column;animation:fadeUp .45s var(--spring) var(--d) both;transition:transform .35s var(--spring),box-shadow .25s ease}
+.strat:hover{transform:translateY(-3px);box-shadow:var(--sh2)}
+.strat-top{display:flex;gap:6px}
+.tag{height:24px;padding:0 10px;border-radius:999px;background:var(--ink);color:#fff;font:700 11.5px Manrope,sans-serif;display:inline-flex;align-items:center}
+.tag.soft{background:#EEF0F3;color:var(--ink2)}
+.strat-t{margin:14px 0 0;font:800 22px/1.2 Manrope,sans-serif;letter-spacing:-.025em}
+.strat-g{margin:6px 0 0;font-size:15px;color:var(--ink2);line-height:1.45}
+.strat-k{margin-top:16px;font:700 11.5px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.strat-p{margin:6px 0 0;font-size:14.5px;line-height:1.55;white-space:pre-wrap;color:var(--ink);display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.strat-f{display:flex;gap:8px;margin-top:auto;padding-top:18px;flex-wrap:wrap}
+
+/* threads 2 */
+.th2 .mh-v{font-size:76px}
+.th2-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:stretch}
+.th2-side{display:flex;flex-direction:column;gap:16px}
+.th-vh{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.ringbox{display:flex;align-items:center;gap:16px}
+.ring{position:relative;width:96px;height:96px;flex:none}
+.rk{stroke:#E3E6EC;stroke-width:2.6;stroke-linecap:round;animation:fadeIn .25s ease var(--d) both}
+.rk.on{stroke:var(--blue)}
+.ring-c{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring-c b{font:800 26px/1 Manrope,sans-serif;letter-spacing:-.03em}
+.ring-c span{font-size:11.5px;color:var(--mute);font-weight:600}
+.folbox{flex:1}
+.fol-v{font:800 40px/1.1 Manrope,sans-serif;letter-spacing:-.04em;margin:4px 0 4px}
+.th-top{margin-top:16px}
+.top-row{display:grid;grid-template-columns:34px minmax(0,1fr) 110px 90px 90px;align-items:center;gap:12px;min-height:60px;padding:8px 12px;margin:0 -12px;border-radius:16px;color:var(--ink);text-decoration:none}
+.top-n{font:800 15px Manrope,sans-serif;color:var(--faint);text-align:center}
+.top-t{min-width:0;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;flex-direction:column}
+.top-t small{font-size:12.5px;color:var(--mute);font-weight:500}
+.top-m{display:flex;flex-direction:column;align-items:flex-end}
+.top-m b{font:800 15.5px Manrope,sans-serif;letter-spacing:-.02em}
+.top-m small{font-size:11.5px;color:var(--mute)}
+@media (max-width:1100px){.home-grid,.th2-grid{grid-template-columns:1fr}.top-row{grid-template-columns:28px minmax(0,1fr) 90px}.top-row .top-m:nth-child(n+4){display:none}}
+@media (max-width:700px){.mh-v{font-size:60px}.cal-d,.cal-w{height:54px;padding:6px}.cal-v{font-size:11.5px}.fld2,.fld2.r21{grid-template-columns:1fr}}
+@media (prefers-reduced-motion: reduce){.mh-v,.star{animation:none}.star{opacity:.35}}
+.fld .seg2{display:flex;width:100%}
+.fld .seg2 button{flex:1;min-width:0}
 </style>
 </head>
 <body>
@@ -698,13 +865,23 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     ig: '<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.5"/><circle cx="16.7" cy="7.3" r=".6" fill="currentColor"/>',
     tg: '<path d="M20 5 3.8 11.3c-.8.3-.8 1.4 0 1.7l3.9 1.3 1.5 4.6c.2.6 1 .8 1.5.3l2.2-2.1 4 3c.6.4 1.4.1 1.6-.6L21 6.2c.2-.8-.4-1.5-1-1.2z"/><path d="m7.7 14.3 8.8-6.1"/>',
     doc: '<path d="M7 3.75h6.5L18.25 8.5v10a1.75 1.75 0 0 1-1.75 1.75h-9.5A1.75 1.75 0 0 1 5.25 18.5v-13A1.75 1.75 0 0 1 7 3.75z"/><path d="M13.25 3.75V8.5h5"/><path d="M8.75 13h6.5M8.75 16.25h4"/>',
-    link: '<path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/>'
+    link: '<path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/>',
+    home: '<path d="M4.5 10.2 12 4l7.5 6.2V19a1.25 1.25 0 0 1-1.25 1.25h-3.5v-5.5h-5.5v5.5h-3.5A1.25 1.25 0 0 1 4.5 19z"/>',
+    strategy: '<circle cx="12" cy="12" r="8.25"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.1" fill="currentColor"/>'
   };
   function Icon(p) {
     return html`<svg width=${p.s || 18} height=${p.s || 18} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=${p.w || 1.9} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" dangerouslySetInnerHTML=${{ __html: I[p.n] }}></svg>`;
   }
 
-  var NAV = [['tasks', 'Задачи'], ['leads', 'Лиды'], ['clients', 'Клиенты'], ['threads', 'Threads']];
+  var NAV = [['home', 'Главная'], ['tasks', 'Задачи'], ['leads', 'Лиды'], ['clients', 'Клиенты'], ['threads', 'Threads'], ['strategy', 'Стратегия']];
+  /* liquid hover: remember where the pointer came in */
+  document.addEventListener('pointerover', function (e) {
+    var el = e.target && e.target.closest && e.target.closest('.lq'); if (!el) return;
+    if (e.relatedTarget && el.contains(e.relatedTarget)) return;
+    var r = el.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    var fx = Math.max(x, r.width - x), fy = Math.max(y, r.height - y);
+    el.style.setProperty('--hx', x + 'px'); el.style.setProperty('--hy', y + 'px'); el.style.setProperty('--hd', (2 * Math.hypot(fx, fy) + 6) + 'px');
+  }, { passive: true });
 
   /* ---------- count up ---------- */
   class Count extends Component {
@@ -822,7 +999,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       var d = load();
       var tasks = d.tasks || [];
       var order = d.order || tasks.map(function (t) { return t.id; });
-      this.state = { nav: 'tasks', query: '', tasks: tasks, order: order, nextId: d.nextId || 1, openId: null, showDone: false, draft: '', toast: null, leaving: null, drag: null, clients: loadClients(), user: undefined, authEmail: '', authSent: false, authErr: '', authBusy: false, th: { loading: true, profile: [], posts: [], views: [], replies: [], log: null }, thPeriod: 7, thSort: 'views', thBusy: false, syncErr: '', clientId: null, cq: '', newClient: null, ct: '', nq: '', lq: '', linkOpen: false, leads: [], leadsLoaded: false, leadQ: '', leadTab: 'open', leadOpen: null, newLead: null, leadMore: null, tplEdit: null };
+      this.state = { nav: 'home', pays: [], goals: {}, strats: [], paySheet: null, stratSheet: null, goalEdit: null, stepDraft: '', query: '', tasks: tasks, order: order, nextId: d.nextId || 1, openId: null, showDone: false, draft: '', toast: null, leaving: null, drag: null, clients: loadClients(), user: undefined, authEmail: '', authSent: false, authErr: '', authBusy: false, th: { loading: true, profile: [], posts: [], views: [], replies: [], log: null }, thPeriod: 7, thSort: 'views', thBusy: false, syncErr: '', clientId: null, cq: '', newClient: null, ct: '', nq: '', lq: '', linkOpen: false, leads: [], leadsLoaded: false, leadQ: '', leadTab: 'open', leadOpen: null, newLead: null, leadMore: null, tplEdit: null };
       this.onMove = this.onMove.bind(this); this.onUp = this.onUp.bind(this);
       this.panel = createRef(); this.panelIn = createRef(); this.overlay = createRef();
       this.search = createRef(); this.title = createRef(); this.step = createRef();
@@ -857,6 +1034,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 
     onKey(e) {
       if (e.key === 'Escape') {
+        if (this.state.paySheet) { this.setState({ paySheet: null }); return; }
+        if (this.state.stratSheet) { this.setState({ stratSheet: null }); return; }
         if (this.state.tplEdit) { this.setState({ tplEdit: null }); return; }
         if (this.state.newLead) { this.setState({ newLead: null }); return; }
         if (this.state.leadOpen) { this.setState({ leadOpen: null }); return; }
@@ -1255,7 +1434,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       var prev = this.state.user;
       if (u && prev && prev.id === u.id) return;
       this.setState({ user: u });
-      if (u) { if (location.hash.indexOf('access_token') !== -1) history.replaceState(null, '', location.pathname); this.loadRemote(); this.loadThreads(); this.loadLeads(); }
+      if (u) { if (location.hash.indexOf('access_token') !== -1) history.replaceState(null, '', location.pathname); this.loadRemote(); this.loadThreads(); this.loadLeads(); this.loadMoney(); }
     }
     sendLink() {
       var self = this, email = this.state.authEmail.trim();
@@ -1631,7 +1810,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         <div class="nav">
           <div class="nav-ind" style=${{ '--i': idx }}></div>
           ${NAV.map(function (n) {
-            return html`<button class=${'nav-btn' + (st.nav === n[0] ? ' on' : '')} aria-label=${n[1]} aria-current=${st.nav === n[0] ? 'page' : null} onClick=${function () { self.setState({ nav: n[0], clientId: null }); window.scrollTo(0, 0); }}>
+            return html`<button class=${'nav-btn lq' + (st.nav === n[0] ? ' on' : '')} aria-label=${n[1]} aria-current=${st.nav === n[0] ? 'page' : null} onClick=${function () { self.setState({ nav: n[0], clientId: null }); window.scrollTo(0, 0); }}>
               <${Icon} n=${n[0]} /><span class="nav-label">${n[1]}</span></button>`;
           })}
         </div>
@@ -1765,6 +1944,288 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       </div>`;
     }
 
+    /* ---------- money, week goal, strategies ---------- */
+    loadMoney() {
+      var self = this;
+      Promise.all([
+        sb.from('larp_payments').select('*').order('paid_at', { ascending: false }),
+        sb.from('larp_week_goals').select('*').order('week', { ascending: false }).limit(8),
+        sb.from('larp_strategies').select('*').order('created_at', { ascending: false })
+      ]).then(function (rs) {
+        var g = {}; (rs[1].data || []).forEach(function (r) { g[r.week] = r; });
+        self.setState({ pays: rs[0].data || [], goals: g, strats: rs[2].data || [], moneyLoaded: true });
+      });
+    }
+    weekISO(d) { var m = monday(d || new Date()); return dayKey(m); }
+    saveGoal(patch) {
+      var self = this, wk = this.weekISO(), cur = this.state.goals[wk] || { week: wk, text: '', steps: [], done: false };
+      var row = Object.assign({}, cur, patch, { week: wk, updated_at: new Date().toISOString() });
+      var g = Object.assign({}, this.state.goals); g[wk] = row;
+      this.setState({ goals: g });
+      sb.from('larp_week_goals').upsert({ user_id: this.state.user.id, week: wk, text: row.text, steps: row.steps, done: row.done, updated_at: row.updated_at }).then(function (r) { if (r.error) self.toast('Цель не сохранилась: ' + r.error.message, null); });
+    }
+    savePay(p) {
+      var self = this, amount = parseFloat(String(p.amount).replace(',', '.').replace(/[^0-9.]/g, ''));
+      if (!amount) { this.toast('Впиши сумму', null); return; }
+      var row = { amount: amount, client: p.client || null, status: p.status, paid_at: p.date || dayKey(new Date()), note: p.note || null };
+      this.setState({ paySheet: null });
+      sb.from('larp_payments').insert(row).select().then(function (r) {
+        if (r.error) { self.toast('Оплата не сохранилась: ' + r.error.message, null); return; }
+        self.setState({ pays: (r.data || []).concat(self.state.pays) });
+        self.toast(row.status === 'paid' ? 'Оплата внесена' : 'Добавлено в ожидание', null);
+      });
+    }
+    markPaid(p) {
+      var self = this, today = dayKey(new Date());
+      this.setState({ pays: this.state.pays.map(function (x) { return x.id === p.id ? Object.assign({}, x, { status: 'paid', paid_at: today }) : x; }) });
+      sb.from('larp_payments').update({ status: 'paid', paid_at: today }).eq('id', p.id).then(function (r) { if (r.error) self.toast(r.error.message, null); });
+    }
+    delPay(p) {
+      var self = this;
+      this.setState({ pays: this.state.pays.filter(function (x) { return x.id !== p.id; }) });
+      sb.from('larp_payments').delete().eq('id', p.id).then(function (r) { if (r.error) self.toast(r.error.message, null); });
+    }
+    money(n) { return '$' + Math.round(n || 0).toLocaleString('ru-RU'); }
+
+    renderHome() {
+      var st = this.state, self = this, now = new Date();
+      var mk = now.getFullYear() + '-' + (now.getMonth() < 9 ? '0' : '') + (now.getMonth() + 1);
+      var MN = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
+      var MP = ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'];
+      var pays = st.pays || [];
+      var paid = pays.filter(function (p) { return p.status === 'paid' && (p.paid_at || '').slice(0, 7) === mk; });
+      var wait = pays.filter(function (p) { return p.status !== 'paid'; });
+      var total = paid.reduce(function (s, p) { return s + Number(p.amount || 0); }, 0);
+      var waitSum = wait.reduce(function (s, p) { return s + Number(p.amount || 0); }, 0);
+      var plural = function (n, f) { var a = n % 100, b = n % 10; return n + ' ' + (a > 10 && a < 20 ? f[2] : b === 1 ? f[0] : b > 1 && b < 5 ? f[1] : f[2]); };
+      var byDay = {}; paid.forEach(function (p) { var d = +p.paid_at.slice(8, 10); byDay[d] = (byDay[d] || 0) + Number(p.amount || 0); });
+      var maxDay = Math.max.apply(null, [1].concat(Object.keys(byDay).map(function (k) { return byDay[k]; })));
+      var first = new Date(now.getFullYear(), now.getMonth(), 1), lead = (first.getDay() + 6) % 7, days = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+      var cells = [], i = 0, wi = 0;
+      while (i < lead + days) {
+        var wsum = 0, started = false;
+        for (var c = 0; c < 7; c++, i++) {
+          var n = i - lead + 1;
+          if (n < 1 || n > days) { cells.push(html`<div class="cal-d off"></div>`); continue; }
+          var v = byDay[n] || 0; wsum += v; if (n <= now.getDate()) started = true;
+          cells.push(html`<div class=${'cal-d' + (v ? ' pay' : '') + (n === now.getDate() ? ' now' : '') + (n > now.getDate() ? ' fut' : '')} style=${{ '--d': (i * 0.012).toFixed(3) + 's', '--a': v ? (0.35 + 0.65 * v / maxDay).toFixed(2) : 0 }}>
+            <span class="cal-n">${n}</span>${v ? html`<span class="cal-v">${self.money(v)}</span>` : null}</div>`);
+        }
+        cells.push(html`<div class="cal-w"><span>Неделя ${++wi}</span><b>${started ? self.money(wsum) : ''}</b></div>`);
+      }
+      var wk = this.weekISO(), goal = st.goals[wk] || { text: '', steps: [] }, steps = goal.steps || [];
+      var pm = monday(now), pe = new Date(pm); pe.setDate(pm.getDate() + 6);
+      var prevK = dayKey(new Date(pm.getTime() - 7 * 864e5)), prev = st.goals[prevK];
+      var stars = [[8, 22, 9, 0], [17, 70, 6, 1.4], [27, 36, 5, 2.6], [74, 26, 7, .8], [84, 66, 10, 2], [92, 38, 5, 3.1], [63, 78, 4, 1.1], [36, 80, 6, 3.6]];
+      var editing = st.goalEdit != null;
+      return html`<div class="home" key="home">
+        <header class="head"><div><h1 class="h1">Главная</h1><div class="h-date">${['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота'][now.getDay()]}, ${now.getDate()} ${MON[now.getMonth()]}</div></div>
+          <div class="tools"><button class="pill-btn lq" onClick=${function () { self.setState({ paySheet: { amount: '', client: '', status: 'paid', date: dayKey(new Date()), note: '' } }); }}><${Icon} n="plus" s=${16} w=${2.2} />Оплата</button></div></header>
+
+        <section class="money-hero">
+          ${stars.map(function (s, k) { return html`<svg key=${k} class="star" style=${{ left: s[0] + '%', top: s[1] + '%', width: s[2] * 2 + 'px', height: s[2] * 2 + 'px', '--sd': s[3] + 's' }} viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0c.6 5.6 4.4 9.4 10 10-5.6.6-9.4 4.4-10 10-.6-5.6-4.4-9.4-10-10C5.6 9.4 9.4 5.6 10 0z" fill="currentColor"/></svg>`; })}
+          <div class="mh-k">Доход за ${MP[now.getMonth()]}</div>
+          <div class="mh-v"><${Count} value=${total} dur=${1100} fmt=${function (n) { return self.money(n); }} /></div>
+          <div class="mh-chips">
+            <span class="mchip">${plural(paid.length, ['оплата', 'оплаты', 'оплат'])}</span>
+            ${waitSum ? html`<span class="mchip">ждем <b>${self.money(waitSum)}</b></span>` : null}
+            <button class="mchip mh-go lq" onClick=${function () { self.setState({ paySheet: { amount: '', client: '', status: 'paid', date: dayKey(new Date()), note: '' } }); }}>Внести оплату <${Icon} n="arrow" s=${12} w=${2.4} /></button>
+          </div>
+        </section>
+
+        <div class="home-grid">
+          <section class="box cal">
+            <div class="box-h"><span class="box-t">${MN[now.getMonth()]}, доход по дням</span><span class="box-s">${plural(Object.keys(byDay).length, ['день', 'дня', 'дней'])} с оплатой</span></div>
+            <div class="cal-g">${['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс', ''].map(function (w, k) { return html`<span key=${k} class="cal-h">${w}</span>`; })}${cells}</div>
+          </section>
+
+          <div class="home-side">
+            <section class="box goal">
+              <div class="box-h"><span class="box-t">Цель недели</span><span class="box-s">${pm.getDate()} ${MON[pm.getMonth()]}, ${pe.getDate()} ${MON[pe.getMonth()]}</span></div>
+              ${editing ? html`<textarea class="goal-in" rows="2" autofocus placeholder="Одна строка, к чему придешь к воскресенью" value=${st.goalEdit} onInput=${function (e) { self.setState({ goalEdit: e.target.value }); }} onKeyDown=${function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); self.saveGoal({ text: st.goalEdit.trim() }); self.setState({ goalEdit: null }); } if (e.key === 'Escape') self.setState({ goalEdit: null }); }} onBlur=${function () { self.saveGoal({ text: (st.goalEdit || '').trim() }); self.setState({ goalEdit: null }); }}></textarea>`
+                : goal.text ? html`<button class="goal-t" onClick=${function () { self.setState({ goalEdit: goal.text }); }}>${goal.text}</button>`
+                : html`<button class="goal-empty lq" onClick=${function () { self.setState({ goalEdit: '' }); }}><${Icon} n="plus" s=${18} w=${2.2} /><span><b>Поставить цель</b><small>Одна строка на неделю и до трех шагов к ней</small></span></button>`}
+              ${goal.text ? html`<div class="steps">
+                ${steps.map(function (s, k) { return html`<label key=${k} class=${'step' + (s.done ? ' on' : '')}><input type="checkbox" checked=${s.done} onChange=${function () { var ns = steps.map(function (x, j) { return j === k ? { text: x.text, done: !x.done } : x; }); self.saveGoal({ steps: ns }); }} /><i><${Icon} n="check" s=${12} w=${3} /></i><span>${s.text}</span><button class="step-x" aria-label="Убрать шаг" onClick=${function (e) { e.preventDefault(); self.saveGoal({ steps: steps.filter(function (_, j) { return j !== k; }) }); }}><${Icon} n="x" s=${12} w=${2.2} /></button></label>`; })}
+                ${steps.length < 3 ? html`<input class="step-add" placeholder="Шаг к цели, Enter" value=${st.stepDraft || ''} onInput=${function (e) { self.setState({ stepDraft: e.target.value }); }} onKeyDown=${function (e) { if (e.key === 'Enter' && (st.stepDraft || '').trim()) { self.saveGoal({ steps: steps.concat([{ text: st.stepDraft.trim(), done: false }]) }); self.setState({ stepDraft: '' }); } }} />` : null}
+              </div>` : null}
+              ${prev && prev.text ? html`<div class="goal-prev"><span>Прошлая неделя</span><span>${prev.text}</span></div>` : null}
+            </section>
+
+            <section class="box pays">
+              <div class="box-h"><span class="box-t">Оплаты</span><span class="box-s">${pays.length ? plural(pays.length, ['запись', 'записи', 'записей']) : ''}</span></div>
+              ${pays.length ? pays.slice(0, 6).map(function (p) {
+                var d = p.paid_at ? new Date(p.paid_at + 'T12:00') : null;
+                return html`<div class="pay" key=${p.id}>
+                  <span class=${'pay-dot' + (p.status === 'paid' ? ' ok' : '')}></span>
+                  <span class="pay-t">${p.client || p.note || 'Оплата'}<small>${p.status === 'paid' ? (d ? d.getDate() + ' ' + MON[d.getMonth()] : '') : 'ждем'}</small></span>
+                  <b>${self.money(p.amount)}</b>
+                  ${p.status !== 'paid' ? html`<button class="pay-a lq" onClick=${function () { self.markPaid(p); }}>Пришла</button>` : null}
+                  <button class="pay-x" aria-label="Удалить" onClick=${function () { self.delPay(p); }}><${Icon} n="x" s=${13} w=${2.2} /></button>
+                </div>`;
+              }) : html`<p class="soft-empty">Оплат пока нет. Внеси первую кнопкой сверху</p>`}
+            </section>
+          </div>
+        </div>
+      </div>`;
+    }
+
+    renderPaySheet() {
+      var st = this.state, self = this, p = st.paySheet;
+      if (!p) return null;
+      var set = function (k, v) { var n = Object.assign({}, p); n[k] = v; self.setState({ paySheet: n }); };
+      var names = st.clients.map(function (c) { return c.name; });
+      return html`<div class="sheet-wrap" onClick=${function (e) { if (e.target === e.currentTarget) self.setState({ paySheet: null }); }}>
+        <div class="sheet" role="dialog" aria-label="Новая оплата">
+          <div class="sheet-h"><span class="sheet-t">Оплата</span><button class="rb" aria-label="Закрыть" onClick=${function () { self.setState({ paySheet: null }); }}><${Icon} n="x" s=${16} w=${2.2} /></button></div>
+          <label class="fld"><span>Сумма, $</span><input class="big-in" inputmode="decimal" autofocus placeholder="0" value=${p.amount} onInput=${function (e) { set('amount', e.target.value); }} onKeyDown=${function (e) { if (e.key === 'Enter') self.savePay(p); }} /></label>
+          <div class="fld"><span>Статус</span><div class="seg2" style=${{ '--i': p.status === 'paid' ? 0 : 1 }}><span class="seg2-pill"></span><button class=${p.status === 'paid' ? 'on' : ''} onClick=${function () { set('status', 'paid'); }}>Пришла</button><button class=${p.status !== 'paid' ? 'on' : ''} onClick=${function () { set('status', 'wait'); }}>Ждем</button></div></div>
+          <div class="fld"><span>От кого</span><div class="chips">${names.concat(['Другое']).map(function (n) { var v = n === 'Другое' ? '' : n; return html`<button key=${n} class=${'chip lq' + (p.client === v ? ' on' : '')} onClick=${function () { set('client', v); }}>${n}</button>`; })}</div></div>
+          <div class="fld2"><label class="fld"><span>Дата</span><input class="in" type="date" value=${p.date} onInput=${function (e) { set('date', e.target.value); }} /></label>
+          <label class="fld"><span>Заметка</span><input class="in" placeholder="За что, например запуск" value=${p.note} onInput=${function (e) { set('note', e.target.value); }} /></label></div>
+          <div class="sheet-f"><button class="ghost lq" onClick=${function () { self.setState({ paySheet: null }); }}>Отмена</button><button class="pill-btn lq" onClick=${function () { self.savePay(p); }}>Сохранить</button></div>
+        </div></div>`;
+    }
+
+    /* ---------- strategy ---------- */
+    stratText(s) {
+      return [s.title + (s.code ? ' (' + s.code + ')' : ''), 'Период, ' + (s.period || 'Месяц'), s.goal ? 'Цель\n' + s.goal : '', s.doing ? 'Что делаем\n' + s.doing : '', s.avoid ? 'Чего не делаем\n' + s.avoid : '', s.check_text ? 'Как поймем, что работает\n' + s.check_text : ''].filter(Boolean).join('\n\n');
+    }
+    copyText(t, msg) {
+      var self = this;
+      (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { self.toast(msg || 'Скопировано', null); }, function () { self.toast('Не получилось скопировать', null); });
+    }
+    saveStrat(s) {
+      var self = this;
+      if (!(s.title || '').trim()) { this.toast('Впиши название', null); return; }
+      var row = { title: s.title.trim(), code: s.code || null, period: s.period || 'Месяц', goal: s.goal || null, doing: s.doing || null, avoid: s.avoid || null, check_text: s.check_text || null, updated_at: new Date().toISOString() };
+      this.setState({ stratSheet: null });
+      var q = s.id ? sb.from('larp_strategies').update(row).eq('id', s.id).select() : sb.from('larp_strategies').insert(row).select();
+      q.then(function (r) {
+        if (r.error) { self.toast('Не сохранилось: ' + r.error.message, null); return; }
+        var saved = (r.data || [])[0]; if (!saved) return;
+        var list = s.id ? self.state.strats.map(function (x) { return x.id === s.id ? saved : x; }) : [saved].concat(self.state.strats);
+        self.setState({ strats: list }); self.toast(s.id ? 'Стратегия сохранена' : 'Стратегия создана', null);
+      });
+    }
+    delStrat(s) {
+      var self = this;
+      if (!confirm('Удалить стратегию «' + s.title + '»?')) return;
+      this.setState({ strats: this.state.strats.filter(function (x) { return x.id !== s.id; }) });
+      sb.from('larp_strategies').delete().eq('id', s.id).then(function (r) { if (r.error) self.toast(r.error.message, null); });
+    }
+    renderStrategy() {
+      var st = this.state, self = this, list = st.strats || [];
+      var blank = { title: '', code: '', period: 'Месяц', goal: '', doing: '', avoid: '', check_text: '' };
+      return html`<div key="strategy">
+        <header class="head"><div><h1 class="h1">Стратегия</h1><div class="h-date">Пишешь стратегию, копируешь одним текстом и вставляешь в чат отдела</div></div>
+          <div class="tools"><button class="pill-btn lq" onClick=${function () { self.setState({ stratSheet: Object.assign({}, blank) }); }}><${Icon} n="plus" s=${16} w=${2.2} />Новая стратегия</button></div></header>
+        ${list.length ? html`<div class="strat-grid">${list.map(function (s, k) {
+          return html`<article class="box strat" key=${s.id} style=${{ '--d': (k * 0.05) + 's' }}>
+            <div class="strat-top"><span class="tag">${s.period || 'Месяц'}</span>${s.code ? html`<span class="tag soft">${s.code}</span>` : null}</div>
+            <h2 class="strat-t">${s.title}</h2>
+            ${s.goal ? html`<p class="strat-g">${s.goal}</p>` : null}
+            ${s.doing ? html`<div class="strat-k">Что делаем</div><p class="strat-p">${s.doing}</p>` : null}
+            <div class="strat-f"><button class="pill-btn sm lq" onClick=${function () { self.copyText(self.stratText(s), 'Скопировано, вставляй в чат отдела'); }}><${Icon} n="copy" s=${15} w=${2} />Копировать</button>
+              <button class="ghost lq" onClick=${function () { self.setState({ stratSheet: Object.assign({}, s) }); }}>Изменить</button>
+              <button class="ghost lq" onClick=${function () { self.delStrat(s); }}>Удалить</button></div>
+          </article>`;
+        })}</div>` : html`<div class="empty" style="min-height:440px"><span class="empty-ic"><${Icon} n="strategy" s=${22} w=${2} /></span><span class="empty-t">Стратегий пока нет</span><span class="empty-s">Создай первую, например на декабрь</span>
+          <button class="pill-btn lq" style="margin-top:10px" onClick=${function () { self.setState({ stratSheet: Object.assign({}, blank) }); }}><${Icon} n="plus" s=${16} w=${2.2} />Новая стратегия</button></div>`}
+      </div>`;
+    }
+    renderStratSheet() {
+      var st = this.state, self = this, s = st.stratSheet;
+      if (!s) return null;
+      var set = function (k, v) { var n = Object.assign({}, s); n[k] = v; self.setState({ stratSheet: n }); };
+      var P = ['Месяц', 'Квартал', 'Год', 'Общая'], pi = Math.max(0, P.indexOf(s.period));
+      var area = function (k, label, ph, rows) { return html`<label class="fld"><span>${label}</span><textarea class="in" rows=${rows} placeholder=${ph} value=${s[k] || ''} onInput=${function (e) { set(k, e.target.value); }}></textarea></label>`; };
+      return html`<div class="sheet-wrap" onClick=${function (e) { if (e.target === e.currentTarget) self.setState({ stratSheet: null }); }}>
+        <div class="sheet wide" role="dialog" aria-label="Стратегия">
+          <div class="sheet-h"><span class="sheet-t">${s.id ? 'Стратегия' : 'Новая стратегия'}</span><button class="rb" aria-label="Закрыть" onClick=${function () { self.setState({ stratSheet: null }); }}><${Icon} n="x" s=${16} w=${2.2} /></button></div>
+          <div class="fld2 r21"><label class="fld"><span>Название</span><input class="in" autofocus placeholder="Например, декабрь, два запуска и рассылки" value=${s.title} onInput=${function (e) { set('title', e.target.value); }} /></label>
+          <label class="fld"><span>Короткое имя</span><input class="in" placeholder="ДЕК" value=${s.code || ''} onInput=${function (e) { set('code', e.target.value); }} /></label></div>
+          <div class="fld"><span>Период</span><div class="seg2 s4" style=${{ '--i': pi }}><span class="seg2-pill"></span>${P.map(function (p) { return html`<button key=${p} class=${s.period === p ? 'on' : ''} onClick=${function () { set('period', p); }}>${p}</button>`; })}</div></div>
+          ${area('goal', 'Цель периода', 'К чему придем в конце периода', 2)}
+          ${area('doing', 'Что делаем', 'Шаги, каналы, ритм. Например, 40 холодных сообщений в день', 4)}
+          ${area('avoid', 'Чего не делаем', 'От чего отказываемся в этом периоде', 2)}
+          ${area('check_text', 'Как поймем, что работает', 'Какие цифры или события покажут результат', 2)}
+          <div class="sheet-f">${s.id ? html`<button class="ghost lq" onClick=${function () { self.copyText(self.stratText(s), 'Скопировано'); }}>Копировать</button>` : null}<button class="ghost lq" onClick=${function () { self.setState({ stratSheet: null }); }}>Отмена</button><button class="pill-btn lq" onClick=${function () { self.saveStrat(s); }}>Сохранить</button></div>
+        </div></div>`;
+    }
+
+    /* ---------- threads (new layout) ---------- */
+    renderThreads2() {
+      var self = this, st = this.state, th = st.th, P = st.thPeriod;
+      var fmt = fmtN, since = Date.now() - P * 864e5;
+      var prof = th.profile.length ? th.profile[th.profile.length - 1] : null;
+      var upd = th.log ? new Date(th.log.ran_at) : null;
+      var tools = html`<div class="tools">
+        ${upd ? html`<span class="th-upd">Обновлено ${relDate(upd.getTime())}</span>` : null}
+        ${prof ? html`<a class="ghost lq" href=${'https://www.threads.net/@' + prof.username} target="_blank" rel="noopener">@${prof.username}</a>` : null}
+        <button class="rb lq" aria-label="Обновить" onClick=${function () { self.refreshThreads(); }}><span class=${st.thBusy ? 'spin' : ''} style="display:flex"><${Icon} n="refresh" s=${17} w=${2} /></span></button>
+      </div>`;
+      if (!prof) return this.renderThreads();
+      var fol = th.fol || [], nowF = fol.length ? fol[fol.length - 1].followers : prof.followers;
+      var lastBefore = function (t) { var r = null; fol.forEach(function (x) { if (Date.parse(x.ts) < t) r = x; }); return r; };
+      var w0 = lastBefore(Date.now() - 7 * 864e5), gWeek = w0 && nowF != null ? nowF - w0.followers : null;
+      var d0 = new Date(); d0.setHours(0, 0, 0, 0); var e0 = lastBefore(d0.getTime()), gToday = e0 && nowF != null ? nowF - e0.followers : null;
+      var sg = function (n) { return (n > 0 ? '+' : '') + fmt(n); };
+      var vmap = {}; th.views.forEach(function (v) { vmap[v.day] = v.views; });
+      var todayK = dayKey(new Date()), yestK = dayKey(new Date(Date.now() - 864e5)), items = [];
+      for (var i = P - 1; i >= 0; i--) {
+        var d = new Date(Date.now() - i * 864e5), k = dayKey(d);
+        items.push({ key: k, value: vmap[k] || 0, partial: k === todayK || k === yestK, short: d.getDate() + ' ' + MONS[d.getMonth()], title: k === todayK ? 'Сегодня' : k === yestK ? 'Вчера' : WD[d.getDay()] + ', ' + d.getDate() + ' ' + MONS[d.getMonth()] });
+      }
+      var views = items.reduce(function (s, x) { return s + x.value; }, 0);
+      var target = (st.tasks.find(function (t) { return t.daily && t.threadsTarget; }) || {}).threadsTarget || 6;
+      var today = self.postsToday();
+      var posts = th.posts.filter(function (p) { return Date.parse(p.posted_at) >= since; });
+      var best = posts.reduce(function (m, p) { return Math.max(m, p.views || 0); }, 0);
+      var top = posts.slice().sort(function (a, b) { return (b.views || 0) - (a.views || 0); }).slice(0, 8);
+      var N = 40, on = Math.min(N, Math.round(today / target * N)), ring = [];
+      for (var r = 0; r < N; r++) { var a = r / N * Math.PI * 2 - Math.PI / 2; ring.push(html`<line key=${r} class=${'rk' + (r < on ? ' on' : '')} style=${{ '--d': (0.2 + r * 0.014).toFixed(3) + 's' }} x1=${(48 + Math.cos(a) * 36).toFixed(2)} y1=${(48 + Math.sin(a) * 36).toFixed(2)} x2=${(48 + Math.cos(a) * 44).toFixed(2)} y2=${(48 + Math.sin(a) * 44).toFixed(2)} />`); }
+      var short = function (n) { return n >= 1000 ? (Math.round(n / 100) / 10).toString().replace('.', ',') + 'к' : String(n); };
+      return html`<div class="thv" key="threads">
+        <header class="head"><h1 class="h1">Threads</h1>${tools}</header>
+        <section class="money-hero th2">
+          <div class="mh-k">Просмотры за ${P} дней</div>
+          <div class="mh-v ink"><${Count} value=${views} dur=${1100} /></div>
+          <div class="mh-chips"><span class="mchip">${fmt(posts.length)} постов</span><span class="mchip">подписчиков <b>${fmt(nowF || 0)}</b></span>${best ? html`<span class="mchip">лучший пост <b>${short(best)}</b></span>` : null}</div>
+        </section>
+        <div class="th2-grid">
+          <section class="box th-views">
+            <div class="th-vh"><span class="box-t">Просмотры по дням</span>
+              <div class="seg2" style=${{ '--i': P === 7 ? 0 : 1 }}><span class="seg2-pill"></span>${[7, 30].map(function (p) { return html`<button key=${p} class=${P === p ? 'on' : ''} onClick=${function () { self.setState({ thPeriod: p }); }}>${p} дней</button>`; })}</div></div>
+            <${LineChart} items=${items} h=${230} />
+          </section>
+          <div class="th2-side">
+            <section class="box ringbox">
+              <div class="ring"><svg viewBox="0 0 96 96" width="96" height="96" aria-hidden="true">${ring}</svg><div class="ring-c"><b>${today}</b><span>из ${target}</span></div></div>
+              <div><div class="box-t">Постов сегодня</div><div class="box-s" style="margin-top:4px">Считаются с полуночи</div></div>
+            </section>
+            <section class="box folbox">
+              <div class="box-h"><span class="box-t">Подписчики</span>${gWeek != null ? html`<span class=${'mchip sm' + (gWeek < 0 ? ' neg' : '')}>${sg(gWeek)} за неделю</span>` : null}</div>
+              <div class="fol-v"><${Count} value=${nowF || 0} /></div>
+              ${gToday != null ? html`<div class="box-s">${sg(gToday)} сегодня</div>` : null}
+            </section>
+          </div>
+        </div>
+        <section class="box th-top">
+          <div class="box-h"><span class="box-t">Лучшие посты за ${P} дней</span><span class="box-s">по просмотрам</span></div>
+          ${top.length ? top.map(function (p, k) {
+            return html`<a class="top-row lq s" key=${p.id} href=${p.permalink} target="_blank" rel="noopener">
+              <span class="top-n">${k + 1}</span>
+              <span class="top-t">${(p.text || 'Пост без текста').replace(/\s+/g, ' ')}<small>${relDate(Date.parse(p.posted_at))}</small></span>
+              <span class="top-m"><b>${fmt(p.views)}</b><small>просмотров</small></span>
+              <span class="top-m"><b>${fmt(p.likes)}</b><small>лайков</small></span>
+              <span class="top-m"><b>${fmt(p.replies)}</b><small>ответов</small></span>
+            </a>`;
+          }) : html`<p class="soft-empty">За этот период постов нет</p>`}
+        </section>
+      </div>`;
+    }
+
     render() {
       var st = this.state, self = this;
       var names = { leads: 'Лиды', clients: 'Клиенты', threads: 'Threads' };
@@ -1774,9 +2235,11 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         <img class="logo" src="data:image/png;base64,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" alt="LARP" />
         ${this.renderIsland()}
         <main>
-          ${st.nav === 'tasks' ? this.renderTasks() : st.nav === 'threads' ? self.renderThreads() : st.nav === 'leads' ? self.renderLeads() : st.nav === 'clients' ? (function () { var c = st.clientId != null ? st.clients.find(function (x) { return x.id === st.clientId; }) : null; return c ? self.renderClient(c) : self.renderClients(); })() : html`<div class="soon" key=${st.nav}><h1 class="h1">${names[st.nav]}</h1><p>Этот раздел соберем следующим.</p></div>`}
+          ${st.nav === 'home' ? this.renderHome() : st.nav === 'strategy' ? this.renderStrategy() : st.nav === 'tasks' ? this.renderTasks() : st.nav === 'threads' ? self.renderThreads2() : st.nav === 'leads' ? self.renderLeads() : st.nav === 'clients' ? (function () { var c = st.clientId != null ? st.clients.find(function (x) { return x.id === st.clientId; }) : null; return c ? self.renderClient(c) : self.renderClients(); })() : html`<div class="soon" key=${st.nav}><h1 class="h1">${names[st.nav]}</h1><p>Этот раздел соберем следующим.</p></div>`}
         </main>
         ${this.renderModal()}
+        ${this.renderPaySheet()}
+        ${this.renderStratSheet()}
         <div class=${'toast' + (st.toast ? ' on' : '')} role="status" aria-live="polite">
           <span class="tt">${st.toast || ''}</span>
           ${this._undo ? html`<button onClick=${function () { self.undo(); }}>Вернуть</button>` : null}
