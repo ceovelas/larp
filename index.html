@@ -2019,7 +2019,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         var g = {}; (rs[1].data || []).forEach(function (r) { g[r.week] = r; });
         self.setState({ pays: rs[0].data || [], goals: g, strats: rs[2].data || [], moneyLoaded: true });
       });
-      fetch('https://www.cbr-xml-daily.ru/daily_json.js').then(function (r) { return r.json(); }).then(function (j) { if (j && j.Valute && j.Valute.USD) self.setState({ usdRub: j.Valute.USD.Value }); }).catch(function () {});
+      fetch('https://www.cbr-xml-daily.ru/daily_json.js').then(function (r) { return r.json(); }).then(function (j) { if (j && j.Valute && j.Valute.USD) { self.setState({ usdRub: j.Valute.USD.Value }); try { localStorage.setItem('larp.usdRub', String(j.Valute.USD.Value)); } catch (e) {} } }).catch(function () {});
     }
     weekISO(d) { var m = monday(d || new Date()); return dayKey(m); }
     nextWeekISO() { var m = monday(new Date()); m.setDate(m.getDate() + 7); return dayKey(m); }
@@ -2059,13 +2059,14 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     num(v) { return parseFloat(String(v == null ? '' : v).replace(/\s/g, '').replace(',', '.').replace(/[^0-9.]/g, '')) || 0; }
     payCalc(p) { if (p.mode !== 'share') return this.num(p.amount); var g = this.num(p.gross), pct = this.num(p.pct), tax = this.num(p.tax); return Math.round(g * (1 - tax / 100) * pct / 100); }
     shareDefaults(name) { var d = {}; try { d = JSON.parse(localStorage.getItem('larp.share') || '{}'); } catch (e) {} var base = { 'Лера': { pct: '40', tax: '' }, 'Вика': { pct: '40', tax: '6' } }; return d[name] || base[name] || null; }
-    usd(p) { var a = Number(p.amount || 0); return p.currency === 'RUB' ? (this.state.usdRub ? a / this.state.usdRub : 0) : a; }
+    rate() { var r = this.state.usdRub; if (!r) { try { r = parseFloat(localStorage.getItem('larp.usdRub')); } catch (e) {} } return r || 0; }
+    usd(p) { var a = Number(p.amount || 0), r = this.rate(); return p.currency === 'RUB' ? (r ? a / r : 0) : a; }
     savePay(p) {
       var self = this, amount = this.payCalc(p);
       if (!amount) { this.toast(p.mode === 'share' ? 'Впиши оборот и процент' : 'Впиши сумму', null); return; }
       var client = (p.client || '').trim();
       if (p.mode === 'share' && client) { try { var d = JSON.parse(localStorage.getItem('larp.share') || '{}'); d[client] = { pct: p.pct, tax: p.tax }; localStorage.setItem('larp.share', JSON.stringify(d)); } catch (e) {} }
-      var row = { amount: amount, currency: p.currency, client: client || null, status: p.status, paid_at: p.date || dayKey(new Date()), note: p.note || null, gross: p.mode === 'share' ? this.num(p.gross) : null, share_pct: p.mode === 'share' ? this.num(p.pct) : null, tax_pct: p.mode === 'share' ? this.num(p.tax) : null };
+      var row = { amount: amount, currency: p.currency, client: client || null, status: p.status, paid_at: p.date || dayKey(new Date()), note: p.note || null,  };
       this.setState({ paySheet: null });
       sb.from('larp_payments').insert(row).select().then(function (r) {
         if (r.error) { self.toast('Оплата не сохранилась: ' + r.error.message, null); return; }
@@ -2131,7 +2132,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
           <div class="mh-v"><${Count} value=${total} dur=${1100} fmt=${function (n) { return self.money(n); }} /></div>
           <div class="mh-chips">
             ${paid.length ? html`<span class="mchip">${plural(paid.length, ['оплата', 'оплаты', 'оплат'])}</span>` : null}
-            ${rubPaid ? html`<span class="mchip">из них <b>${self.money(rubPaid, 'RUB')}</b>${st.usdRub ? ' по ' + st.usdRub.toFixed(1).replace('.', ',') : ''}</span>` : null}
+            ${rubPaid ? html`<span class="mchip">из них <b>${self.money(rubPaid, 'RUB')}</b>${self.rate() ? ' по курсу ' + self.rate().toFixed(1).replace('.', ',') : ''}</span>` : null}
             ${waitSum ? html`<span class="mchip">ждем <b>${self.money(waitSum)}</b></span>` : null}
             <button class="mchip mh-go lq" onClick=${function () { self.setState({ paySheet: self.newPay() }); }}>Внести оплату <${Icon} n="arrow" s=${12} w=${2.4} /></button>
           </div>
@@ -2162,7 +2163,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
                 var d = p.paid_at ? new Date(p.paid_at + 'T12:00') : null;
                 return html`<div class="pay" key=${p.id}>
                   <span class=${'pay-dot' + (p.status === 'paid' ? ' ok' : '')}></span>
-                  <span class="pay-t">${p.client || p.note || 'Оплата'}<small>${p.status === 'paid' ? (d ? d.getDate() + ' ' + MON[d.getMonth()] : '') : 'ждем'}${p.share_pct ? ', ' + p.share_pct + '% от ' + Number(p.gross || 0).toLocaleString('ru-RU') + (p.tax_pct ? ' после налога ' + p.tax_pct + '%' : '') : ''}${p.note && p.client ? ', ' + p.note : ''}</small></span>
+                  <span class="pay-t">${p.client || p.note || 'Оплата'}<small>${p.status === 'paid' ? (d ? d.getDate() + ' ' + MON[d.getMonth()] : '') : 'ждем'}${p.note && p.client ? ', ' + p.note : ''}</small></span>
                   <b>${self.money(p.amount, p.currency)}</b>
                   ${p.status !== 'paid' ? html`<button class="pay-a lq" onClick=${function () { self.markPaid(p); }}>Пришла</button>` : null}
                   <button class="pay-x" aria-label="Удалить" onClick=${function () { self.delPay(p); }}><${Icon} n="x" s=${13} w=${2.2} /></button>
@@ -2184,15 +2185,10 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       return html`<div class="sheet-wrap" onClick=${function (e) { if (e.target === e.currentTarget) self.setState({ paySheet: null }); }}>
         <div class="sheet" role="dialog" aria-label="Новая оплата">
           <div class="sheet-h"><span class="sheet-t">Оплата</span><button class="rb" aria-label="Закрыть" onClick=${function () { self.setState({ paySheet: null }); }}><${Icon} n="x" s=${16} w=${2.2} /></button></div>
-          <div class="xf2"><div class="xf"><span>Как считать</span><div class="seg2" style=${{ '--i': p.mode === 'share' ? 1 : 0 }}><span class="seg2-pill"></span><button class=${p.mode !== 'share' ? 'on' : ''} onClick=${function () { set('mode', 'amount'); }}>Моя сумма</button><button class=${p.mode === 'share' ? 'on' : ''} onClick=${function () { set('mode', 'share'); }}>Доля с проекта</button></div></div>
-          <div class="xf"><span>Валюта</span><div class="seg2" style=${{ '--i': p.currency === 'USD' ? 1 : 0 }}><span class="seg2-pill"></span><button class=${p.currency === 'RUB' ? 'on' : ''} onClick=${function () { set('currency', 'RUB'); }}>Рубли</button><button class=${p.currency === 'USD' ? 'on' : ''} onClick=${function () { set('currency', 'USD'); }}>Доллары</button></div></div></div>
+          ${html`<label class="xf"><span>Сумма, ${sym}</span><input class="big-in" inputmode="decimal" autofocus placeholder="0" value=${p.amount} onInput=${function (e) { set('amount', e.target.value); }} onKeyDown=${function (e) { if (e.key === 'Enter') self.savePay(p); }} /></label>`}
+          <div class="xf"><span>Валюта</span><div class="seg2" style=${{ '--i': p.currency === 'USD' ? 1 : 0 }}><span class="seg2-pill"></span><button class=${p.currency === 'RUB' ? 'on' : ''} onClick=${function () { set('currency', 'RUB'); }}>Рубли</button><button class=${p.currency === 'USD' ? 'on' : ''} onClick=${function () { set('currency', 'USD'); }}>Доллары</button></div></div>
           <div class="xf"><span>От кого</span><div class="chips">${names.map(function (n) { return html`<button key=${n} class=${'chip lq' + (p.client === n ? ' on' : '')} onClick=${function () { set('client', n); }}>${n}</button>`; })}</div>
             <input class="in" placeholder="Или впиши сам, например Дима" value=${known ? '' : p.client} onInput=${function (e) { set('client', e.target.value); }} /></div>
-          ${p.mode === 'share' ? html`<div class="xf3 eq"><label class="xf"><span>Оборот проекта, ${sym}</span><input class="in" inputmode="decimal" placeholder="250 000" value=${p.gross} onInput=${function (e) { set('gross', e.target.value); }} /></label>
-              <label class="xf"><span>Мой процент</span><input class="in" inputmode="decimal" placeholder="40" value=${p.pct} onInput=${function (e) { set('pct', e.target.value); }} /></label>
-              <label class="xf"><span>Налог до деления, %</span><input class="in" inputmode="decimal" placeholder="0, для УСН 6" value=${p.tax} onInput=${function (e) { set('tax', e.target.value); }} /></label></div>
-            <div class="calc"><span>Тебе</span><b>${self.money(calc, p.currency)}</b><small>${self.num(p.gross) ? Number(self.num(p.gross)).toLocaleString('ru-RU') + (self.num(p.tax) ? ' минус налог ' + self.num(p.tax) + '%' : '') + ', твои ' + (self.num(p.pct) || 0) + '%' : 'Процент и налог запомнятся для этого клиента'}</small></div>`
-          : html`<label class="xf"><span>Сумма, ${sym}</span><input class="big-in" inputmode="decimal" autofocus placeholder="0" value=${p.amount} onInput=${function (e) { set('amount', e.target.value); }} onKeyDown=${function (e) { if (e.key === 'Enter') self.savePay(p); }} /></label>`}
           <div class="xf2"><div class="xf"><span>Статус</span><div class="seg2" style=${{ '--i': p.status === 'paid' ? 0 : 1 }}><span class="seg2-pill"></span><button class=${p.status === 'paid' ? 'on' : ''} onClick=${function () { set('status', 'paid'); }}>Пришла</button><button class=${p.status !== 'paid' ? 'on' : ''} onClick=${function () { set('status', 'expected'); }}>Ждем</button></div></div>
           <label class="xf"><span>Дата</span><input class="in" type="date" value=${p.date} onInput=${function (e) { set('date', e.target.value); }} /></label></div>
           <label class="xf"><span>За что</span><input class="in" placeholder="Например, запуск АПГРЕЙД" value=${p.note} onInput=${function (e) { set('note', e.target.value); }} /></label>
