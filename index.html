@@ -843,6 +843,24 @@ textarea.in{height:auto;padding:12px 14px;line-height:1.5;resize:vertical}
 .home{padding-bottom:40px}
 @media (prefers-reduced-motion: reduce){.flake,.flake svg{animation:none}.flake{display:none}}
 @media (max-width:700px){.xf3{grid-template-columns:1fr}.bsheet{padding:10px 18px 22px}}
+/* v3.2 */
+.strat{border:0;width:100%;text-align:left;cursor:pointer;font:inherit;color:var(--ink);min-height:150px;gap:0}
+.strat-t{display:block}
+.strat-open{display:inline-flex;align-items:center;gap:4px;margin-top:auto;padding-top:16px;font:600 13px Manrope,sans-serif;color:var(--blue)}
+.lq.s:hover .strat-open{color:var(--blue)!important}
+.sv-b{margin-top:22px}
+.sv-k{font:700 12px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.sv-p{margin-top:8px;font-size:16px;line-height:1.6;color:var(--ink);white-space:pre-wrap}
+.bsheet .sheet-f{position:sticky;bottom:-26px;margin:20px -34px -26px;padding:14px 34px 22px;background:linear-gradient(rgba(255,255,255,0),#fff 30%)}
+textarea.in.auto{overflow:hidden;resize:none;min-height:70px}
+.xf3.eq{grid-template-columns:1fr 1fr 1fr}
+.calc{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:2px 0 14px;padding:14px 16px;border-radius:16px;background:#F1F4FF}
+.calc span{font:600 13px Manrope,sans-serif;color:var(--mute)}
+.calc b{font:800 26px Manrope,sans-serif;letter-spacing:-.03em;color:var(--blue)}
+.calc small{flex-basis:100%;font-size:12.5px;color:var(--mute)}
+.sheet .chips{margin-bottom:8px}
+.sheet:not(.bsheet){width:min(620px,100%)}
+.sheet .seg2 button{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -869,6 +887,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   var html = htm.bind(h);
   var SB_URL = 'https://rasxfuhxmqiygywscddd.supabase.co', SB_KEY = 'sb_publishable_qUSExGJQRkrJBmD0sEbCqA_mMqjrH9Z';
   var sb = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
+  function fitArea(t) { if (!t) return; t.style.height = 'auto'; t.style.height = (t.scrollHeight + 2) + 'px'; }
+  function fitAll() { requestAnimationFrame(function () { document.querySelectorAll('textarea.auto').forEach(fitArea); }); }
   function dayKey(d) { return d.getFullYear() + '-' + (d.getMonth() < 9 ? '0' : '') + (d.getMonth() + 1) + '-' + (d.getDate() < 10 ? '0' : '') + d.getDate(); }
   function hm(ts) { var d = new Date(ts); return (d.getHours() < 10 ? '0' : '') + d.getHours() + ':' + (d.getMinutes() < 10 ? '0' : '') + d.getMinutes(); }
   var KEY = 'larp.tasks.v1', CKEY = 'larp.clients.v1';
@@ -1040,7 +1060,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       var d = load();
       var tasks = d.tasks || [];
       var order = d.order || tasks.map(function (t) { return t.id; });
-      this.state = { nav: 'home', pays: [], goals: {}, strats: [], paySheet: null, stratSheet: null, goalSheet: null, cWeek: 0, query: '', tasks: tasks, order: order, nextId: d.nextId || 1, openId: null, showDone: false, draft: '', toast: null, leaving: null, drag: null, clients: loadClients(), user: undefined, authEmail: '', authSent: false, authErr: '', authBusy: false, th: { loading: true, profile: [], posts: [], views: [], replies: [], log: null }, thPeriod: 7, thSort: 'views', thBusy: false, syncErr: '', clientId: null, cq: '', newClient: null, ct: '', nq: '', lq: '', linkOpen: false, leads: [], leadsLoaded: false, leadQ: '', leadTab: 'open', leadOpen: null, newLead: null, leadMore: null, tplEdit: null };
+      this.state = { nav: 'home', pays: [], goals: {}, strats: [], paySheet: null, stratSheet: null, stratView: null, goalSheet: null, cWeek: 0, usdRub: null, query: '', tasks: tasks, order: order, nextId: d.nextId || 1, openId: null, showDone: false, draft: '', toast: null, leaving: null, drag: null, clients: loadClients(), user: undefined, authEmail: '', authSent: false, authErr: '', authBusy: false, th: { loading: true, profile: [], posts: [], views: [], replies: [], log: null }, thPeriod: 7, thSort: 'views', thBusy: false, syncErr: '', clientId: null, cq: '', newClient: null, ct: '', nq: '', lq: '', linkOpen: false, leads: [], leadsLoaded: false, leadQ: '', leadTab: 'open', leadOpen: null, newLead: null, leadMore: null, tplEdit: null };
       this.onMove = this.onMove.bind(this); this.onUp = this.onUp.bind(this);
       this.panel = createRef(); this.panelIn = createRef(); this.overlay = createRef();
       this.search = createRef(); this.title = createRef(); this.step = createRef();
@@ -1056,6 +1076,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       return rects;
     }
     componentDidUpdate(pp, ps, rects) {
+      if (this.state.stratSheet && !ps.stratSheet) fitAll();
       save({ tasks: this.state.tasks, order: this.state.order, nextId: this.state.nextId });
       if (ps.tasks !== this.state.tasks || ps.order !== this.state.order || ps.clients !== this.state.clients) this.scheduleSync();
       if (ps.nav !== this.state.nav && (this.state.nav === 'threads' || this.state.nav === 'leads') && this.state.user && !this.state.thBusy) { var lg = this.state.th.log; if (!lg || Date.now() - Date.parse(lg.ran_at) > 10 * 60000) this.refreshThreads(true); }
@@ -1077,6 +1098,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       if (e.key === 'Escape') {
         if (this.state.paySheet) { this.setState({ paySheet: null }); return; }
         if (this.state.stratSheet) { this.setState({ stratSheet: null }); return; }
+        if (this.state.stratView) { this.setState({ stratView: null }); return; }
         if (this.state.goalSheet) { this.setState({ goalSheet: null }); return; }
         if (this.state.tplEdit) { this.setState({ tplEdit: null }); return; }
         if (this.state.newLead) { this.setState({ newLead: null }); return; }
@@ -1997,6 +2019,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         var g = {}; (rs[1].data || []).forEach(function (r) { g[r.week] = r; });
         self.setState({ pays: rs[0].data || [], goals: g, strats: rs[2].data || [], moneyLoaded: true });
       });
+      fetch('https://www.cbr-xml-daily.ru/daily_json.js').then(function (r) { return r.json(); }).then(function (j) { if (j && j.Valute && j.Valute.USD) self.setState({ usdRub: j.Valute.USD.Value }); }).catch(function () {});
     }
     weekISO(d) { var m = monday(d || new Date()); return dayKey(m); }
     nextWeekISO() { var m = monday(new Date()); m.setDate(m.getDate() + 7); return dayKey(m); }
@@ -2033,10 +2056,16 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
           <div class="sheet-f"><button class="ghost lq" onClick=${function () { self.setState({ goalSheet: null }); }}>Отмена</button><button class="pill-btn lq" onClick=${save}>Сохранить</button></div>
         </div></div>`;
     }
+    num(v) { return parseFloat(String(v == null ? '' : v).replace(/\s/g, '').replace(',', '.').replace(/[^0-9.]/g, '')) || 0; }
+    payCalc(p) { if (p.mode !== 'share') return this.num(p.amount); var g = this.num(p.gross), pct = this.num(p.pct), tax = this.num(p.tax); return Math.round(g * (1 - tax / 100) * pct / 100); }
+    shareDefaults(name) { var d = {}; try { d = JSON.parse(localStorage.getItem('larp.share') || '{}'); } catch (e) {} var base = { 'Лера': { pct: '40', tax: '' }, 'Вика': { pct: '40', tax: '6' } }; return d[name] || base[name] || null; }
+    usd(p) { var a = Number(p.amount || 0); return p.currency === 'RUB' ? (this.state.usdRub ? a / this.state.usdRub : 0) : a; }
     savePay(p) {
-      var self = this, amount = parseFloat(String(p.amount).replace(',', '.').replace(/[^0-9.]/g, ''));
-      if (!amount) { this.toast('Впиши сумму', null); return; }
-      var row = { amount: amount, client: p.client || null, status: p.status, paid_at: p.date || dayKey(new Date()), note: p.note || null };
+      var self = this, amount = this.payCalc(p);
+      if (!amount) { this.toast(p.mode === 'share' ? 'Впиши оборот и процент' : 'Впиши сумму', null); return; }
+      var client = (p.client || '').trim();
+      if (p.mode === 'share' && client) { try { var d = JSON.parse(localStorage.getItem('larp.share') || '{}'); d[client] = { pct: p.pct, tax: p.tax }; localStorage.setItem('larp.share', JSON.stringify(d)); } catch (e) {} }
+      var row = { amount: amount, currency: p.currency, client: client || null, status: p.status, paid_at: p.date || dayKey(new Date()), note: p.note || null, gross: p.mode === 'share' ? this.num(p.gross) : null, share_pct: p.mode === 'share' ? this.num(p.pct) : null, tax_pct: p.mode === 'share' ? this.num(p.tax) : null };
       this.setState({ paySheet: null });
       sb.from('larp_payments').insert(row).select().then(function (r) {
         if (r.error) { self.toast('Оплата не сохранилась: ' + r.error.message, null); return; }
@@ -2054,7 +2083,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       this.setState({ pays: this.state.pays.filter(function (x) { return x.id !== p.id; }) });
       sb.from('larp_payments').delete().eq('id', p.id).then(function (r) { if (r.error) self.toast(r.error.message, null); });
     }
-    money(n) { return '$' + Math.round(n || 0).toLocaleString('ru-RU'); }
+    money(n, cur) { return cur === 'RUB' ? Math.round(n || 0).toLocaleString('ru-RU') + ' ₽' : '$' + Math.round(n || 0).toLocaleString('ru-RU'); }
+    newPay() { var cur = 'RUB'; try { cur = localStorage.getItem('larp.cur') || 'RUB'; } catch (e) {} return { mode: 'amount', amount: '', gross: '', pct: '', tax: '', currency: cur, client: '', status: 'paid', date: dayKey(new Date()), note: '' }; }
 
     renderHome() {
       var st = this.state, self = this, now = new Date();
@@ -2064,10 +2094,11 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       var pays = st.pays || [];
       var paid = pays.filter(function (p) { return p.status === 'paid' && (p.paid_at || '').slice(0, 7) === mk; });
       var wait = pays.filter(function (p) { return p.status !== 'paid'; });
-      var total = paid.reduce(function (s, p) { return s + Number(p.amount || 0); }, 0);
-      var waitSum = wait.reduce(function (s, p) { return s + Number(p.amount || 0); }, 0);
+      var total = paid.reduce(function (s, p) { return s + self.usd(p); }, 0);
+      var waitSum = wait.reduce(function (s, p) { return s + self.usd(p); }, 0);
+      var rubPaid = paid.filter(function (p) { return p.currency === 'RUB'; }).reduce(function (s, p) { return s + Number(p.amount || 0); }, 0);
       var plural = function (n, f) { var a = n % 100, b = n % 10; return n + ' ' + (a > 10 && a < 20 ? f[2] : b === 1 ? f[0] : b > 1 && b < 5 ? f[1] : f[2]); };
-      var byDay = {}; paid.forEach(function (p) { var d = +p.paid_at.slice(8, 10); byDay[d] = (byDay[d] || 0) + Number(p.amount || 0); });
+      var byDay = {}; paid.forEach(function (p) { var d = +p.paid_at.slice(8, 10); byDay[d] = (byDay[d] || 0) + self.usd(p); });
       var maxDay = Math.max.apply(null, [1].concat(Object.keys(byDay).map(function (k) { return byDay[k]; })));
       var first = new Date(now.getFullYear(), now.getMonth(), 1), lead = (first.getDay() + 6) % 7, days = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
       var cells = [], i = 0, wi = 0;
@@ -2092,7 +2123,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         <div class="snow" aria-hidden="true">${flakes}</div>
         <svg class="snow-ground" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e3e9f4"/></linearGradient></defs><path d="M0 60V38c60-16 110-20 170-8s110 16 170 2 120-30 190-18 110 22 180 12 120-28 200-20 120 24 190 16 100-24 170-18 70 12 110 10V60z" fill="url(#sg)"/><path d="M0 60V48c90-10 160-6 250 2s170 6 260-4 180-12 270 0 170 10 260 2 170-12 260-2 100 6 140 4V60z" fill="#fff" opacity=".9"/></svg>
         <header class="head"><div><h1 class="h1">Главная</h1><div class="h-date">${['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота'][now.getDay()]}, ${now.getDate()} ${MON[now.getMonth()]}</div></div>
-          <div class="tools"><button class="pill-btn lq" onClick=${function () { self.setState({ paySheet: { amount: '', client: '', status: 'paid', date: dayKey(new Date()), note: '' } }); }}><${Icon} n="plus" s=${16} w=${2.2} />Оплата</button></div></header>
+          <div class="tools"><button class="pill-btn lq" onClick=${function () { self.setState({ paySheet: self.newPay() }); }}><${Icon} n="plus" s=${16} w=${2.2} />Оплата</button></div></header>
 
         <section class="money-hero">
           ${stars.map(function (s, k) { return html`<svg key=${k} class="star" style=${{ left: s[0] + '%', top: s[1] + '%', width: s[2] * 2 + 'px', height: s[2] * 2 + 'px', '--sd': s[3] + 's' }} viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0c.6 5.6 4.4 9.4 10 10-5.6.6-9.4 4.4-10 10-.6-5.6-4.4-9.4-10-10C5.6 9.4 9.4 5.6 10 0z" fill="currentColor"/></svg>`; })}
@@ -2100,8 +2131,9 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
           <div class="mh-v"><${Count} value=${total} dur=${1100} fmt=${function (n) { return self.money(n); }} /></div>
           <div class="mh-chips">
             ${paid.length ? html`<span class="mchip">${plural(paid.length, ['оплата', 'оплаты', 'оплат'])}</span>` : null}
+            ${rubPaid ? html`<span class="mchip">из них <b>${self.money(rubPaid, 'RUB')}</b>${st.usdRub ? ' по ' + st.usdRub.toFixed(1).replace('.', ',') : ''}</span>` : null}
             ${waitSum ? html`<span class="mchip">ждем <b>${self.money(waitSum)}</b></span>` : null}
-            <button class="mchip mh-go lq" onClick=${function () { self.setState({ paySheet: { amount: '', client: '', status: 'paid', date: dayKey(new Date()), note: '' } }); }}>Внести оплату <${Icon} n="arrow" s=${12} w=${2.4} /></button>
+            <button class="mchip mh-go lq" onClick=${function () { self.setState({ paySheet: self.newPay() }); }}>Внести оплату <${Icon} n="arrow" s=${12} w=${2.4} /></button>
           </div>
         </section>
 
@@ -2130,8 +2162,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
                 var d = p.paid_at ? new Date(p.paid_at + 'T12:00') : null;
                 return html`<div class="pay" key=${p.id}>
                   <span class=${'pay-dot' + (p.status === 'paid' ? ' ok' : '')}></span>
-                  <span class="pay-t">${p.client || p.note || 'Оплата'}<small>${p.status === 'paid' ? (d ? d.getDate() + ' ' + MON[d.getMonth()] : '') : 'ждем'}</small></span>
-                  <b>${self.money(p.amount)}</b>
+                  <span class="pay-t">${p.client || p.note || 'Оплата'}<small>${p.status === 'paid' ? (d ? d.getDate() + ' ' + MON[d.getMonth()] : '') : 'ждем'}${p.share_pct ? ', ' + p.share_pct + '% от ' + Number(p.gross || 0).toLocaleString('ru-RU') + (p.tax_pct ? ' после налога ' + p.tax_pct + '%' : '') : ''}${p.note && p.client ? ', ' + p.note : ''}</small></span>
+                  <b>${self.money(p.amount, p.currency)}</b>
                   ${p.status !== 'paid' ? html`<button class="pay-a lq" onClick=${function () { self.markPaid(p); }}>Пришла</button>` : null}
                   <button class="pay-x" aria-label="Удалить" onClick=${function () { self.delPay(p); }}><${Icon} n="x" s=${13} w=${2.2} /></button>
                 </div>`;
@@ -2145,16 +2177,25 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     renderPaySheet() {
       var st = this.state, self = this, p = st.paySheet;
       if (!p) return null;
-      var set = function (k, v) { var n = Object.assign({}, p); n[k] = v; self.setState({ paySheet: n }); };
+      var set = function (k, v) { var n = Object.assign({}, p); n[k] = v; if (k === 'client' && n.mode === 'share') { var d = self.shareDefaults(v); if (d) { n.pct = d.pct; n.tax = d.tax; } } if (k === 'mode' && v === 'share') { var d2 = self.shareDefaults(n.client); if (d2) { n.pct = d2.pct; n.tax = d2.tax; } } if (k === 'currency') { try { localStorage.setItem('larp.cur', v); } catch (e) {} } self.setState({ paySheet: n }); };
       var names = st.clients.map(function (c) { return c.name; });
+      var known = names.indexOf(p.client) !== -1;
+      var calc = this.payCalc(p), sym = p.currency === 'RUB' ? '₽' : '$';
       return html`<div class="sheet-wrap" onClick=${function (e) { if (e.target === e.currentTarget) self.setState({ paySheet: null }); }}>
         <div class="sheet" role="dialog" aria-label="Новая оплата">
           <div class="sheet-h"><span class="sheet-t">Оплата</span><button class="rb" aria-label="Закрыть" onClick=${function () { self.setState({ paySheet: null }); }}><${Icon} n="x" s=${16} w=${2.2} /></button></div>
-          <label class="xf"><span>Сумма, $</span><input class="big-in" inputmode="decimal" autofocus placeholder="0" value=${p.amount} onInput=${function (e) { set('amount', e.target.value); }} onKeyDown=${function (e) { if (e.key === 'Enter') self.savePay(p); }} /></label>
-          <div class="xf"><span>Статус</span><div class="seg2" style=${{ '--i': p.status === 'paid' ? 0 : 1 }}><span class="seg2-pill"></span><button class=${p.status === 'paid' ? 'on' : ''} onClick=${function () { set('status', 'paid'); }}>Пришла</button><button class=${p.status !== 'paid' ? 'on' : ''} onClick=${function () { set('status', 'wait'); }}>Ждем</button></div></div>
-          <div class="xf"><span>От кого</span><div class="chips">${names.concat(['Другое']).map(function (n) { var v = n === 'Другое' ? '' : n; return html`<button key=${n} class=${'chip lq' + (p.client === v ? ' on' : '')} onClick=${function () { set('client', v); }}>${n}</button>`; })}</div></div>
-          <div class="xf2"><label class="xf"><span>Дата</span><input class="in" type="date" value=${p.date} onInput=${function (e) { set('date', e.target.value); }} /></label>
-          <label class="xf"><span>Заметка</span><input class="in" placeholder="За что, например запуск" value=${p.note} onInput=${function (e) { set('note', e.target.value); }} /></label></div>
+          <div class="xf2"><div class="xf"><span>Как считать</span><div class="seg2" style=${{ '--i': p.mode === 'share' ? 1 : 0 }}><span class="seg2-pill"></span><button class=${p.mode !== 'share' ? 'on' : ''} onClick=${function () { set('mode', 'amount'); }}>Моя сумма</button><button class=${p.mode === 'share' ? 'on' : ''} onClick=${function () { set('mode', 'share'); }}>Доля с проекта</button></div></div>
+          <div class="xf"><span>Валюта</span><div class="seg2" style=${{ '--i': p.currency === 'USD' ? 1 : 0 }}><span class="seg2-pill"></span><button class=${p.currency === 'RUB' ? 'on' : ''} onClick=${function () { set('currency', 'RUB'); }}>Рубли</button><button class=${p.currency === 'USD' ? 'on' : ''} onClick=${function () { set('currency', 'USD'); }}>Доллары</button></div></div></div>
+          <div class="xf"><span>От кого</span><div class="chips">${names.map(function (n) { return html`<button key=${n} class=${'chip lq' + (p.client === n ? ' on' : '')} onClick=${function () { set('client', n); }}>${n}</button>`; })}</div>
+            <input class="in" placeholder="Или впиши сам, например Дима" value=${known ? '' : p.client} onInput=${function (e) { set('client', e.target.value); }} /></div>
+          ${p.mode === 'share' ? html`<div class="xf3 eq"><label class="xf"><span>Оборот проекта, ${sym}</span><input class="in" inputmode="decimal" placeholder="250 000" value=${p.gross} onInput=${function (e) { set('gross', e.target.value); }} /></label>
+              <label class="xf"><span>Мой процент</span><input class="in" inputmode="decimal" placeholder="40" value=${p.pct} onInput=${function (e) { set('pct', e.target.value); }} /></label>
+              <label class="xf"><span>Налог до деления, %</span><input class="in" inputmode="decimal" placeholder="0, для УСН 6" value=${p.tax} onInput=${function (e) { set('tax', e.target.value); }} /></label></div>
+            <div class="calc"><span>Тебе</span><b>${self.money(calc, p.currency)}</b><small>${self.num(p.gross) ? Number(self.num(p.gross)).toLocaleString('ru-RU') + (self.num(p.tax) ? ' минус налог ' + self.num(p.tax) + '%' : '') + ', твои ' + (self.num(p.pct) || 0) + '%' : 'Процент и налог запомнятся для этого клиента'}</small></div>`
+          : html`<label class="xf"><span>Сумма, ${sym}</span><input class="big-in" inputmode="decimal" autofocus placeholder="0" value=${p.amount} onInput=${function (e) { set('amount', e.target.value); }} onKeyDown=${function (e) { if (e.key === 'Enter') self.savePay(p); }} /></label>`}
+          <div class="xf2"><div class="xf"><span>Статус</span><div class="seg2" style=${{ '--i': p.status === 'paid' ? 0 : 1 }}><span class="seg2-pill"></span><button class=${p.status === 'paid' ? 'on' : ''} onClick=${function () { set('status', 'paid'); }}>Пришла</button><button class=${p.status !== 'paid' ? 'on' : ''} onClick=${function () { set('status', 'expected'); }}>Ждем</button></div></div>
+          <label class="xf"><span>Дата</span><input class="in" type="date" value=${p.date} onInput=${function (e) { set('date', e.target.value); }} /></label></div>
+          <label class="xf"><span>За что</span><input class="in" placeholder="Например, запуск АПГРЕЙД" value=${p.note} onInput=${function (e) { set('note', e.target.value); }} /></label>
           <div class="sheet-f"><button class="ghost lq" onClick=${function () { self.setState({ paySheet: null }); }}>Отмена</button><button class="pill-btn lq" onClick=${function () { self.savePay(p); }}>Сохранить</button></div>
         </div></div>`;
     }
@@ -2193,25 +2234,32 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         <header class="head"><div><h1 class="h1">Стратегия</h1><div class="h-date">Пишешь стратегию, копируешь одним текстом и вставляешь в чат отдела</div></div>
           <div class="tools"><button class="pill-btn lq" onClick=${function () { self.setState({ stratSheet: Object.assign({}, blank) }); }}><${Icon} n="plus" s=${16} w=${2.2} />Новая стратегия</button></div></header>
         ${list.length ? html`<div class="strat-grid">${list.map(function (s, k) {
-          return html`<article class="box strat" key=${s.id} style=${{ '--d': (k * 0.05) + 's' }}>
-            <div class="strat-top"><span class="tag">${s.period || 'Месяц'}</span>${s.code ? html`<span class="tag xsoft">${s.code}</span>` : null}${s.starts_on && s.ends_on ? html`<span class="tag xsoft">${self.rangeLabel(new Date(s.starts_on + 'T12:00'), new Date(s.ends_on + 'T12:00'))}</span>` : null}</div>
-            <h2 class="strat-t">${s.title}</h2>
-            ${s.goal ? html`<p class="strat-g">${s.goal}</p>` : null}
-            ${s.doing ? html`<div class="strat-k">Что делаем</div><p class="strat-p">${s.doing}</p>` : null}
-            <div class="strat-f"><button class="pill-btn xsm lq" onClick=${function () { self.copyText(self.stratText(s), 'Скопировано, вставляй в чат отдела'); }}><${Icon} n="copy" s=${15} w=${2} />Копировать</button>
-              <button class="ghost lq" onClick=${function () { self.setState({ stratSheet: Object.assign({}, s) }); }}>Изменить</button>
-              <button class="ghost lq" onClick=${function () { self.delStrat(s); }}>Удалить</button></div>
-          </article>`;
+          return html`<button class="box strat lq s" key=${s.id} style=${{ '--d': (k * 0.05) + 's' }} onClick=${function () { self.setState({ stratView: s.id }); }}>
+            <span class="strat-top"><span class="tag">${s.period || 'Месяц'}</span>${s.code ? html`<span class="tag xsoft">${s.code}</span>` : null}${s.starts_on && s.ends_on ? html`<span class="tag xsoft">${self.rangeLabel(new Date(s.starts_on + 'T12:00'), new Date(s.ends_on + 'T12:00'))}</span>` : null}</span>
+            <span class="strat-t">${s.title}</span>
+            <span class="strat-open">Открыть <${Icon} n="chev" s=${13} w=${2.4} /></span>
+          </button>`;
         })}</div>` : html`<div class="empty" style="min-height:440px"><span class="empty-ic"><${Icon} n="strategy" s=${22} w=${2} /></span><span class="empty-t">Стратегий пока нет</span><span class="empty-s">Создай первую, например на декабрь</span>
           <button class="pill-btn lq" style="margin-top:10px" onClick=${function () { self.setState({ stratSheet: Object.assign({}, blank) }); }}><${Icon} n="plus" s=${16} w=${2.2} />Новая стратегия</button></div>`}
       </div>`;
+    }
+    renderStratView() {
+      var st = this.state, self = this, s = (st.strats || []).find(function (x) { return x.id === st.stratView; });
+      if (!s) return null;
+      var block = function (k, t) { return s[k] ? html`<section class="sv-b"><div class="sv-k">${t}</div><div class="sv-p">${s[k]}</div></section>` : null; };
+      return html`<div class="sheet-wrap bottom" onClick=${function (e) { if (e.target === e.currentTarget) self.setState({ stratView: null }); }}>
+        <div class="sheet bsheet" role="dialog" aria-label=${s.title}><div class="grab"></div>
+          <div class="sheet-h"><div><div class="strat-top" style="margin-bottom:8px"><span class="tag">${s.period || 'Месяц'}</span>${s.code ? html`<span class="tag xsoft">${s.code}</span>` : null}${s.starts_on && s.ends_on ? html`<span class="tag xsoft">${self.rangeLabel(new Date(s.starts_on + 'T12:00'), new Date(s.ends_on + 'T12:00'))}</span>` : null}</div><span class="sheet-t">${s.title}</span></div><button class="rb" aria-label="Закрыть" onClick=${function () { self.setState({ stratView: null }); }}><${Icon} n="x" s=${16} w=${2.2} /></button></div>
+          ${block('goal', 'Цель периода')}${block('doing', 'Что делаем')}${block('avoid', 'Чего не делаем')}${block('check_text', 'Как поймем, что работает')}
+          <div class="sheet-f"><button class="ghost lq" onClick=${function () { self.setState({ stratView: null }); self.delStrat(s); }}>Удалить</button><button class="ghost lq" onClick=${function () { self.setState({ stratView: null, stratSheet: Object.assign({}, s) }); }}>Изменить</button><button class="pill-btn lq" onClick=${function () { self.copyText(self.stratText(s), 'Скопировано, вставляй в чат отдела'); }}><${Icon} n="copy" s=${15} w=${2} />Копировать</button></div>
+        </div></div>`;
     }
     renderStratSheet() {
       var st = this.state, self = this, s = st.stratSheet;
       if (!s) return null;
       var set = function (k, v) { var n = Object.assign({}, s); n[k] = v; self.setState({ stratSheet: n }); };
       var P = ['Месяц', 'Квартал', 'Год', 'Общая'], pi = Math.max(0, P.indexOf(s.period));
-      var area = function (k, label, ph, rows) { return html`<label class="xf"><span>${label}</span><textarea class="in" rows=${rows} placeholder=${ph} value=${s[k] || ''} onInput=${function (e) { set(k, e.target.value); }}></textarea></label>`; };
+      var area = function (k, label, ph, rows) { return html`<label class="xf"><span>${label}</span><textarea class="in auto" rows=${rows} placeholder=${ph} value=${s[k] || ''} onInput=${function (e) { fitArea(e.target); set(k, e.target.value); }}></textarea></label>`; };
       return html`<div class="sheet-wrap bottom" onClick=${function (e) { if (e.target === e.currentTarget) self.setState({ stratSheet: null }); }}>
         <div class="sheet bsheet" role="dialog" aria-label="Стратегия"><div class="grab"></div>
           <div class="sheet-h"><span class="sheet-t">${s.id ? 'Стратегия' : 'Новая стратегия'}</span><button class="rb" aria-label="Закрыть" onClick=${function () { self.setState({ stratSheet: null }); }}><${Icon} n="x" s=${16} w=${2.2} /></button></div>
@@ -2313,6 +2361,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         </main>
         ${this.renderModal()}
         ${this.renderPaySheet()}
+        ${this.renderStratView()}
         ${this.renderStratSheet()}
         ${this.renderGoalSheet()}
         <div class=${'toast' + (st.toast ? ' on' : '')} role="status" aria-live="polite">
