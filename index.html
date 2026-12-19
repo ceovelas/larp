@@ -891,6 +891,40 @@ body{background:var(--bg)}
 :root{--well:rgba(5,9,19,.045)}
 .xg-card{background:rgba(5,9,19,.04)}
 .cal-w{background:transparent}
+
+/* P&L calendar like Liquid */
+.cal-g{gap:8px}
+.cal-d,.cal-w{height:78px;border-radius:16px}
+.cal-d{background:#F3F3F3;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 0 0 1px rgba(0,0,0,.045),0 1px 2px rgba(0,0,0,.04),0 6px 12px -8px rgba(0,0,0,.14);padding:8px 10px 9px}
+.cal-d.off{box-shadow:none;background:transparent}
+.cal-d.fut{opacity:.6}
+.cal-z{display:block;width:12px;height:2px;border-radius:2px;background:rgba(0,0,0,.14)}
+.cal-d.fut .cal-z{opacity:0}
+.cal-d.has,.cal-d.has.bal{background:linear-gradient(180deg,#2b2b2e 0%,#141416 60%,#0b0b0c 100%);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 1px 2px rgba(0,0,0,.25),0 10px 18px -10px rgba(0,0,0,.55)}
+.cal-d.has .cal-n,.cal-d.has.bal .cal-n{color:rgba(255,255,255,.62)}
+.cal-v{display:flex;flex-direction:column;font:800 17px/1 Satoshi,Satoshi,Manrope,sans-serif;letter-spacing:-.03em;color:#fff;margin-top:auto}
+.cal-v small{font:600 10.5px Satoshi,Satoshi,Manrope,sans-serif;letter-spacing:0;color:rgba(255,255,255,.55);margin-top:3px}
+.cal-bar{display:flex;align-items:center;gap:6px;margin-top:6px}
+.cal-bar i{display:block;height:3px;border-radius:3px;background:#fff;flex:none;max-width:calc(100% - 34px)}
+.cal-bar::before{content:"";order:2;flex:1}
+.cal-bar em{order:3;font:700 9.5px Satoshi,sans-serif;font-style:normal;color:rgba(255,255,255,.6)}
+.cal-d.has.bal .cal-bar i{background:#3b82f6}
+.cal-d.has.bal .cal-bar em{color:#7fb0ff}
+.cal-d.now{box-shadow:inset 0 0 0 1.5px #3b82f6,0 6px 12px -8px rgba(0,0,0,.14)}
+.cal-d:not(.off):not(.has):hover{box-shadow:inset 0 0 0 1.5px rgba(59,130,246,.35)}
+.cal-d.has:hover{transform:translateY(-1px)}
+.cal-d{transition:transform .25s var(--spring),box-shadow .2s ease}
+.cal-w{background:#FAFAFA;box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(0,0,0,.05),0 1px 2px rgba(0,0,0,.04),0 6px 12px -8px rgba(0,0,0,.14);padding:8px 11px 9px;gap:0}
+.cal-w.idle{background:transparent;box-shadow:inset 0 0 0 1px rgba(0,0,0,.04)}
+.cal-w span{font:600 11px Satoshi,sans-serif;color:var(--faint)}
+.cal-w b{margin-top:auto;font:800 16px/1 Satoshi,sans-serif;letter-spacing:-.03em;color:var(--ink)}
+.cal-w small{font:600 10.5px Satoshi,sans-serif;color:var(--faint);margin-top:3px}
+.cal-wl{display:block;height:2px;border-radius:2px;background:rgba(0,0,0,.07);margin-top:6px;overflow:hidden}
+.cal-wl i{display:block;height:100%;background:var(--ink);border-radius:2px}
+.cal-w.idle .cal-wl{opacity:0}
+.lg.out{background:#111}
+.lg.bal{background:#111;box-shadow:inset 0 -3px 0 #3b82f6}
+@media (max-width:700px){.cal-d,.cal-w{height:64px;padding:6px 7px}.cal-v{font-size:13px}.cal-v small,.cal-bar em{display:none}}
 </style>
 </head>
 <body>
@@ -2166,20 +2200,20 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       var plist = Object.keys(projs).map(function (k) { return projs[k]; }).filter(function (o) { return o.month || o.bal; }).sort(function (a, b) { return b.bal - a.bal || b.month - a.month; });
       var fd = function (iso) { var d = new Date(iso + 'T12:00'); return d.getDate() + ' ' + MON[d.getMonth()]; };
       var plural = function (n, f) { var a = n % 100, b = n % 10; return n + ' ' + (a > 10 && a < 20 ? f[2] : b === 1 ? f[0] : b > 1 && b < 5 ? f[1] : f[2]); };
-      var byDay = {}, balDay = {}; paid.forEach(function (p) { var d = +p.paid_at.slice(8, 10); byDay[d] = (byDay[d] || 0) + self.usd(p); if (!p.withdrawn_at) balDay[d] = (balDay[d] || 0) + self.usd(p); });
+      var byDay = {}, balDay = {}, cntDay = {}; var kf = function (n) { n = Math.round(n); return '+$' + (n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace('.0', '') + 'k' : n); }; paid.forEach(function (p) { var d = +p.paid_at.slice(8, 10); cntDay[d] = (cntDay[d] || 0) + 1; byDay[d] = (byDay[d] || 0) + self.usd(p); if (!p.withdrawn_at) balDay[d] = (balDay[d] || 0) + self.usd(p); });
       var maxDay = Math.max.apply(null, [1].concat(Object.keys(byDay).map(function (k) { return byDay[k]; })));
       var first = new Date(now.getFullYear(), now.getMonth(), 1), lead = (first.getDay() + 6) % 7, days = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
-      var cells = [], i = 0, wi = 0;
+      var cells = [], i = 0, wi = 0, wks = [], wmax = 1; (function () { var t = 0; for (var d = 1; d <= days; d++) { t += byDay[d] || 0; if ((lead + d) % 7 === 0 || d === days) { wmax = Math.max(wmax, t); t = 0; } } })();
       while (i < lead + days) {
-        var wsum = 0, started = false;
+        var wsum = 0, started = false, wdays = 0;
         for (var c = 0; c < 7; c++, i++) {
           var n = i - lead + 1;
           if (n < 1 || n > days) { cells.push(html`<div class="cal-d off"></div>`); continue; }
-          var v = byDay[n] || 0; wsum += v; if (n <= now.getDate()) started = true;
+          var v = byDay[n] || 0; wsum += v; if (v) wdays++; if (n <= now.getDate()) started = true;
           cells.push(html`<div title=${v ? (balDay[n] ? 'На балансе ' + self.money(balDay[n]) : 'Выведено') : ''} class=${'cal-d' + (v ? (balDay[n] ? ' has bal' : ' has') : '') + (n === now.getDate() ? ' now' : '') + (n > now.getDate() ? ' fut' : '')} style=${{ '--d': (i * 0.012).toFixed(3) + 's', '--a': v ? (0.35 + 0.65 * v / maxDay).toFixed(2) : 0 }}>
-            <span class="cal-n">${n}</span>${v ? html`<span class="cal-v">${self.money(v)}</span>` : null}</div>`);
+            <span class="cal-n">${n}</span>${v ? html`<span class="cal-v">${kf(v)}<small>${plural(cntDay[n], ['запись', 'записи', 'записей'])}</small></span><span class="cal-bar"><i style=${{ width: Math.max(8, Math.round(100 * v / maxDay)) + '%' }}></i><em>${Math.round(100 * v / maxDay) + '%'}</em></span>` : html`<span class="cal-z"></span>`}</div>`);
         }
-        cells.push(html`<div class="cal-w"><span>Неделя ${++wi}</span><b>${started ? self.money(wsum) : ''}</b></div>`);
+        wks.push(wsum); cells.push(html`<div class=${'cal-w' + (started ? '' : ' idle')} data-w=${wsum}><span>Неделя ${++wi}</span><b>${started ? (wsum ? kf(wsum) : '$0') : ''}</b><small>${started ? plural(wdays, ['день', 'дня', 'дней']) : ''}</small><span class="cal-wl"><i style=${{ width: Math.round(100 * wsum / wmax) + '%' }}></i></span></div>`);
       }
       var wk = this.weekISO(), goal = st.goals[wk] || { text: '', steps: [] }, steps = goal.steps || [];
       var pm = monday(now), pe = new Date(pm); pe.setDate(pm.getDate() + 6);
