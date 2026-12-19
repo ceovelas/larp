@@ -982,6 +982,26 @@ main{position:relative;z-index:1}
 .lg.bal{border-radius:4px;background:#fff;box-shadow:0 0 0 1px rgba(15,23,42,.12)}
 .cal-st{white-space:nowrap}.cal-d.has.bal .cal-st{font-weight:600;color:#2563eb}
 .cal-d.has.bal .cal-st{font-size:10px;gap:4px}.cal-d.has.bal .cal-st::before{width:5px;height:5px}
+/* v4.4 centered, no labels, grey for balance */
+.cal-d{position:relative}
+.cal-n{position:absolute;left:10px;top:9px}
+.cal-z{position:absolute;left:50%;bottom:10px;transform:translateX(-50%)}
+.cal-v{margin:auto;align-self:center;text-align:center;font-size:19px}
+.cal-d.has.bal{background:linear-gradient(180deg,#e1e2e5 0%,#d3d5d9 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 0 0 1px rgba(0,0,0,.05),0 1px 2px rgba(0,0,0,.06),0 10px 18px -12px rgba(0,0,0,.28)}
+.cal-d.has.bal .cal-v{color:#111214}
+.cal-d.has.bal .cal-n{color:rgba(0,0,0,.45)}
+.lg.bal{background:linear-gradient(180deg,#e1e2e5,#d3d5d9);box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.cal-w{align-items:center;text-align:center;justify-content:center;gap:3px}
+.cal-w span{position:absolute;left:11px;top:9px}
+.cal-w{position:relative}
+.cal-w b{margin:0}
+.cal-wl{position:absolute;left:14px;right:14px;bottom:10px;margin:0}
+.cal-w small{margin:0}
+.cal-w .cal-wl{position:absolute;left:14px;right:14px;top:auto;bottom:10px;height:2px;margin:0}
+.cal-w > span:first-child{position:absolute;left:11px;top:9px}
+.cal-w,.cal-w.idle{background:rgba(0,0,0,.045);box-shadow:inset 0 0 0 1px rgba(0,0,0,.035)}
+.cal-w b{font-size:18px}
+.cal-w small{display:none}.cal-w b{margin-top:10px}
 </style>
 </head>
 <body>
@@ -2269,7 +2289,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
           if (n < 1 || n > days) { cells.push(html`<div class="cal-d off"></div>`); continue; }
           var v = byDay[n] || 0; wsum += v; if (v) wdays++; if (n <= now.getDate()) started = true;
           var iso = mk + '-' + (n < 10 ? '0' : '') + n; cells.push(html`<div onClick=${(function (d) { return function () { self.setState({ daySheet: d }); }; })(iso)} class=${'cal-d' + (v ? (balDay[n] ? ' has bal' : ' has') : '') + (n <= now.getDate() ? ' tap' : '') + (n === now.getDate() ? ' now' : '') + (n > now.getDate() ? ' fut' : '')} style=${{ '--d': (i * 0.012).toFixed(3) + 's', '--a': v ? (0.35 + 0.65 * v / maxDay).toFixed(2) : 0 }}>
-            <span class="cal-n">${n}</span>${v ? html`<span class="cal-v">${kf(v)}</span><span class="cal-st">${balDay[n] ? (balDay[n] < v ? 'частично' : 'на балансе') : 'выведено'}</span>` : html`<span class="cal-z"></span>`}</div>`);
+            <span class="cal-n">${n}</span>${v ? html`<span class="cal-v">${kf(v)}</span>` : html`<span class="cal-z"></span>`}</div>`);
         }
         wks.push(wsum); cells.push(html`<div class=${'cal-w' + (started ? '' : ' idle')} data-w=${wsum}><span>Неделя ${++wi}</span><b>${started ? (wsum ? kf(wsum) : '$0') : ''}</b><small>${started ? plural(wdays, ['день', 'дня', 'дней']) : ''}</small><span class="cal-wl"><i style=${{ width: Math.round(100 * wsum / wmax) + '%' }}></i></span></div>`);
       }
