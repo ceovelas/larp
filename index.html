@@ -946,6 +946,42 @@ body{background:var(--bg)}
 .dr-st{margin-right:auto;font:600 12.5px Satoshi,sans-serif;color:var(--mute)}
 .dr-st.bal{color:#3b82f6}
 @media (max-width:700px){.cal-v{font-size:13px}.cal-st{display:none}}
+/* v4.3 quality pass */
+.snow{z-index:0}
+main{position:relative;z-index:1}
+.flake{opacity:calc(var(--op) * .7)}
+.mh-v{background:linear-gradient(120deg,#1e3a8a 0%,#2563eb 30%,#3b82f6 50%,#2563eb 70%,#1e3a8a 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text}
+/* empty days: flat, sunken, quiet */
+.cal-d{background:rgba(0,0,0,.035);box-shadow:inset 0 0 0 1px rgba(0,0,0,.03);padding:9px 11px 10px}
+.cal-d.fut{opacity:1;background:rgba(0,0,0,.022)}
+.cal-d.fut .cal-n{color:rgba(0,0,0,.25)}
+.cal-z{width:10px;background:rgba(0,0,0,.12)}
+.cal-n{font:600 12px/1 Satoshi,sans-serif;color:rgba(0,0,0,.42)}
+.cal-d.now{box-shadow:inset 0 0 0 1.5px rgba(37,99,235,.55)}
+/* income tiles: left aligned like Liquid */
+.cal-v{margin:auto 0 0;align-self:flex-start;text-align:left;font:800 19px/1 Satoshi,sans-serif;letter-spacing:-.035em}
+.cal-st{align-self:flex-start;margin-top:4px;font:600 10.5px/1 Satoshi,sans-serif}
+/* withdrawn: deep black */
+.cal-d.has{background:linear-gradient(180deg,#3a3a3c 0%,#18181a 52%,#050505 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -1px 0 rgba(0,0,0,.6),0 1px 2px rgba(0,0,0,.3),0 12px 22px -12px rgba(0,0,0,.6)}
+.cal-d.has .cal-n{color:rgba(255,255,255,.5)}
+.cal-d.has .cal-v{color:#fff}
+.cal-d.has .cal-st{color:rgba(255,255,255,.5)}
+/* on balance: white raised face, no outline */
+.cal-d.has.bal{background:linear-gradient(168deg,#fff 0%,#fcfdff 52%,#f2f5fb 100%);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(15,23,42,.05),0 0 0 1px rgba(15,23,42,.07),0 2px 4px rgba(15,23,42,.06),0 12px 22px -12px rgba(30,40,70,.28)}
+.cal-d.has.bal .cal-n{color:rgba(0,0,0,.42)}
+.cal-d.has.bal .cal-v{color:#0b0b0c}
+.cal-d.has.bal .cal-st{display:inline-flex;align-items:center;gap:5px;color:#2563eb}
+.cal-d.has.bal .cal-st::before{content:"";width:6px;height:6px;border-radius:50%;background:#2563eb}
+.cal-d.has.bal.now,.cal-d.has.now{outline:1.5px solid rgba(37,99,235,.55);outline-offset:2px}
+.cal-d.has:hover{transform:translateY(-2px)}
+/* week tiles */
+.cal-w{background:linear-gradient(168deg,#fff 0%,#fcfdff 52%,#f2f5fb 100%);box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(15,23,42,.06),0 2px 4px rgba(15,23,42,.05),0 10px 20px -12px rgba(30,40,70,.22)}
+.cal-w.idle{background:rgba(0,0,0,.022);box-shadow:inset 0 0 0 1px rgba(0,0,0,.03)}
+.cal-w b{font-size:17px}
+.lg.out{border-radius:4px;background:linear-gradient(180deg,#3a3a3c,#050505)}
+.lg.bal{border-radius:4px;background:#fff;box-shadow:0 0 0 1px rgba(15,23,42,.12)}
+.cal-st{white-space:nowrap}.cal-d.has.bal .cal-st{font-weight:600;color:#2563eb}
+.cal-d.has.bal .cal-st{font-size:10px;gap:4px}.cal-d.has.bal .cal-st::before{width:5px;height:5px}
 </style>
 </head>
 <body>
