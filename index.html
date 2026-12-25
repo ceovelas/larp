@@ -1182,6 +1182,35 @@ main{padding-top:84px!important;padding-left:48px!important}
 .lj-wl.dk{color:var(--ink2)}
 .lj-well .lj-wl{color:#fff}.lj-well .lj-wl.dk{color:var(--ink2)}.lj-well .lj-wr{color:var(--ink2)}.lj-well i{z-index:0}.lj-well span{z-index:1}
 .set-card .pr-in.num{text-align:right;padding-right:30px}.set-card .pr-head span:nth-child(2),.set-card .pr-head span:nth-child(3),.set-card .pr-head span:nth-child(4){text-align:right;padding-right:30px}.set-card .pr-head span:first-child{padding-left:0}
+/* LiquidJournal hover fill + keycaps (values taken from their stylesheet) */
+[data-hf]{--hf-rx:0%;--hf-ry:0%;--hf-at:0% 50%;--hf-o:0}
+.tb-btn.lq::before,.tb-ic.lq::before{display:none!important}
+.tb-btn,.tb-ic{border:1px solid transparent;border-radius:9px;color:#5b6070;transition:color .16s ease-out,box-shadow .16s ease-out,scale .16s ease-out;
+ background:radial-gradient(var(--hf-rx) var(--hf-ry) at var(--hf-at),#000 0%,#0e0e10 30%,#1c1c20 58%,#3b3b41 92%,#2a2a2f calc(100% - 1px),rgba(0,0,0,0) 100%) no-repeat border-box}
+.tb-btn:hover,.tb-ic:hover{background-color:transparent}
+.tb-btn.on{background:radial-gradient(var(--hf-rx) var(--hf-ry) at var(--hf-at),#000 0%,#0e0e10 30%,#1c1c20 58%,#3b3b41 92%,#2a2a2f calc(100% - 1px),rgba(0,0,0,0) 100%) no-repeat border-box;box-shadow:none;color:#0a0a10;font-weight:700}
+.tb-btn.hf-ink,.tb-ic.hf-ink,.tb-btn.on.hf-ink{color:#fff!important}
+.tb-btn.hf-lit,.tb-ic.hf-lit{box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 1px 2px rgba(0,0,0,.25)}
+.tb-btn:active,.tb-ic:active{scale:.975;transition-duration:70ms}
+.tb-ic.on{color:#0a0a10;background-color:transparent;box-shadow:none}
+/* white keycap */
+.key{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:7px;height:36px;min-width:72px;padding:0 14px;border:1px solid transparent;border-radius:12px;color:#111113;font:600 13.5px/1 LarpRub,Manrope,sans-serif;letter-spacing:-.01em;white-space:nowrap;cursor:pointer;user-select:none;
+ background:radial-gradient(var(--hf-rx) var(--hf-ry) at var(--hf-at),#0b3fb8 0%,#1748e0 30%,#1e5bff 58%,#4f82ff 92%,#5b8cff calc(100% - 1px),rgba(91,140,255,0) 100%) no-repeat border-box,linear-gradient(180deg,#fff 0%,#f6f6f7 60%,#ececee 100%) padding-box,linear-gradient(rgba(0,0,0,.06),rgba(0,0,0,.14)) border-box;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(17,17,26,.03),0 2px 0 #cfd0d6,0 3px 2px rgba(17,17,26,.13),0 8px 16px -9px rgba(17,17,26,.22);
+ transition:transform .14s cubic-bezier(.2,.9,.3,1),box-shadow .14s cubic-bezier(.2,.9,.3,1),color .16s ease-out}
+.key:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(17,17,26,.03),0 2px 0 #cfd0d6,0 3px 2px rgba(17,17,26,.13),0 10px 20px -9px rgba(17,17,26,.22)}
+.key.hf-ink{color:#fff}
+.key.hf-lit{box-shadow:0 0 0 .5px #17308a,0 2px 0 #17308a,0 3px 2px rgba(17,17,26,.13),0 8px 16px -9px rgba(17,17,26,.22)}
+.key:active{transform:translateY(2px);box-shadow:inset 0 2px 3px rgba(17,17,26,.1),0 0 0 #cfd0d6,0 1px 1px rgba(17,17,26,.13),0 3px 6px -4px rgba(17,17,26,.22)!important;transition-duration:0s}
+.key.lg{height:44px;padding:0 20px;border-radius:14px;font-size:15px;font-weight:700}
+.key .dl-fc{background:#3A5BF0;color:#fff}
+.key.hf-ink .dl-fc{background:#fff;color:#1e5bff}
+.lj-tool{background:#F1F3F6;box-shadow:inset 0 0 0 1px rgba(16,24,40,.03)}
+.lj-tool .lj-search{background:#fff;box-shadow:inset 0 0 0 1px rgba(16,24,40,.05)}
+.lj-tool .lj-lay{background:#fff;box-shadow:inset 0 0 0 1px rgba(16,24,40,.05)}
+.tb-btn[data-hf],.tb-btn[data-hf]:hover,.tb-btn[data-hf].on,.tb-ic[data-hf],.tb-ic[data-hf]:hover,.tb-ic[data-hf].on{background:radial-gradient(var(--hf-rx) var(--hf-ry) at var(--hf-at),#000 0%,#0e0e10 30%,#1c1c20 58%,#3b3b41 92%,#2a2a2f calc(100% - 1px),rgba(0,0,0,0) 100%) no-repeat border-box;box-shadow:none}
+.tb-btn[data-hf].hf-lit,.tb-ic[data-hf].hf-lit{box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 1px 2px rgba(0,0,0,.25)}
+.tb-btn[data-hf]:hover{color:#0a0a10}
 @font-face{font-family:LarpRub;src:url(data:font/woff2;base64,d09GMgABAAAAAAQ4ABIAAAAACOAAAAPSAASBSAAAAAAAAAAAAAAAAAAAAAAAAAAAG3gcMD9IVkFSOwZgP1NUQVSBAgA8L2oRCAqBBIETMIEGATYCJAMMCwgABCAFhngHIAwHG7AHKK4HbEPES61HqVHUEWOXx+6EXJHBjxt8FCn+xzQaz9Pv969rn3sfYBBAmLBCdrHoWEWnZV1FoP5EVYMuK5KdZ/D7q9kD6Pe1RD0wMsLtHJk2nRTiNcddHniO5b9qvwY7kIpNowT3ZtHEpVEg0VY8jnp+S6pAyJ4AdMSUvt3f+V8omJzw/z782XS7SfZsExrhxI6bduMNlI46ThppYFkBh18rO+3CxAqI0k11x/YV8pQgQYKIzx5Q0LVeEbPDR+va4HNRKxPA56qM8OFza1ghgg8zGC2A3LwsE8EKRVA0NRVt0VZMVwbmCsFTAEQUBfm6dK2WwLSddQsCesUAB+clYDLYDICgL5iKJ+xXBAXBTlARdX2TXoTG5PoAr6/15UsbywwoBcWDHhuvr8al6vyvrI7/v0f7eJkHgXp7Yw3zmYloCyazxGwm968yCh4MzRQhQ4kGPXhgAj0CqbIaVChKXlG+FIpW/iULnf5+eiKpQTUfUFBhMlPBZGaWg6ZalCWtEdde/2+X4wGC8UzEZJa68zvQY4yG/yQSjJGSiqyG1GmQV6SZFvmXtNOhnIZ006N8SfoZUM2HDEVG5EAFmqiwHOwEUAOo5tdmZ5N7er7s9ZXXy0vH3lm3n8HT0yXPuGtsPrXtnHTvJefeiu3S08K2I5efqVVPr7UT2UlGWxyn/3bRdu5+tHXVeXnLkXjt8I/12ZvHUw5j2+7UYP5mGuZvgCBgNlMwG8CWBzxdZzexHx6Wvr+//i+2Y9cHP/7/vv/1+4avVH7Tvp1BdsvM3tdoq4M1bwJ/fRTb8/GmnQ+tv5+ebmvt6jTc7B81Lpoxbc7suynHGNXLxbfXcfTrtbkBb6YF9cPxlvHC1UHH+n/xUOsH+Onswyfwy+P+fMPCyCTxcxxoKiD80rB7XKEkenUYp64aY24C01hpQVC5xN4ZFgIAKsG0+DCVuoMPIYjFdlAMvUVlp7fFWkTDzLigaXHipAnc0iQL/VzqJ2lelBSpdHMPtZnRoWHoLZrmZhEt/XyCttk5R8f4fKBrfj7R0y5d9E0vLhiYWGIOMbSw5CklJqElw6IxFIKkSJIsW5A2DCJIvWEisoJOgyZCc8FojVAxJQWGmIxckCgMBQUJuRyJEtFY2rcqjUgwSkwoEU1MjCZAUMREFOQSCVtXR4/YVk5DQWZY3fhf1IKgKQkMk0mTIF2SdLlaValXLdemHk936FsCdlQexDe1Y3xSdCLEOSOdE+aj9r2zHjGGpSTUh4VPtiKEWCXEBMbOSGki2XmcfRN5x2mxKWiN2Gjw08Dog/o5AAAA) format('woff2');font-weight:200 800;unicode-range:U+20BD}</style>
 </head>
 <body>
@@ -1255,6 +1284,45 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   function Icon(p) {
     return html`<svg width=${p.s || 18} height=${p.s || 18} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=${p.w || 1.9} stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" dangerouslySetInnerHTML=${{ __html: I[p.n] }}></svg>`;
   }
+
+  /* hover fill like LiquidJournal: fill grows from the side the cursor came in */
+  (function () {
+    var anim = new WeakMap();
+    var easeOut = function (t) { return 1 - Math.pow(1 - t, 3); };
+    var easeInOut = function (t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; };
+    function paint(el, p) {
+      var from = el.getAttribute('data-hf-from') || 'l', v = from === 't' || from === 'b';
+      el.style.setProperty('--hf-rx', (v ? 6 + p * 110 : p * 150 + .01) + '%');
+      el.style.setProperty('--hf-ry', (v ? p * 185 + .01 : 55 + p * 110) + '%');
+      el.style.setProperty('--hf-at', from === 'r' ? '100% 50%' : from === 't' ? '50% 0%' : from === 'b' ? '50% 100%' : '0% 50%');
+      el.classList.toggle('hf-ink', p > .34);
+      el.classList.toggle('hf-lit', p > .71);
+      el.style.setProperty('--hf-o', p > .002 ? 1 : 0);
+    }
+    function run(el, to, dur, ease) {
+      var st = anim.get(el) || { p: 0, raf: 0 }; cancelAnimationFrame(st.raf);
+      var from = st.p, t0 = performance.now();
+      var step = function (now) {
+        var k = Math.min(1, (now - t0) / dur); st.p = from + (to - from) * ease(k); paint(el, st.p);
+        if (k < 1) st.raf = requestAnimationFrame(step);
+      };
+      anim.set(el, st); st.raf = requestAnimationFrame(step);
+    }
+    function side(el, e) {
+      var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      var d = { l: x, r: 1 - x, t: y * r.height / r.width, b: (1 - y) * r.height / r.width };
+      return Object.keys(d).sort(function (a, b) { return d[a] - d[b]; })[0];
+    }
+    document.addEventListener('pointerover', function (e) {
+      var el = e.target.closest && e.target.closest('[data-hf]'); if (!el || (e.relatedTarget && el.contains(e.relatedTarget))) return;
+      var st = anim.get(el); if (!st || st.p < .05) el.setAttribute('data-hf-from', side(el, e));
+      run(el, .8, 470, easeOut);
+    });
+    document.addEventListener('pointerout', function (e) {
+      var el = e.target.closest && e.target.closest('[data-hf]'); if (!el || (e.relatedTarget && el.contains(e.relatedTarget))) return;
+      run(el, 0, 370, easeInOut);
+    });
+  })();
 
   var NAV = [['home', 'Главная'], ['tasks', 'Задачи'], ['leads', 'Сделки'], ['clients', 'Клиенты'], ['threads', 'Threads'], ['strategy', 'Стратегия']];
   document.addEventListener('pointerover', function (e) {
@@ -2199,9 +2267,9 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       return html`<header class="topbar" aria-label="Разделы">
         <span class="tb-l"></span>
         <nav class="tb-nav">${NAV.map(function (n) {
-          return html`<button class=${'tb-btn lq' + (st.nav === n[0] ? ' on' : '')} aria-current=${st.nav === n[0] ? 'page' : null} onClick=${function () { self.setState({ nav: n[0], clientId: null, cWeek: 0 }); window.scrollTo(0, 0); }}><${Icon} n=${n[0] === 'leads' ? 'book' : n[0]} s=${16} w=${1.9} /><span>${n[1]}</span></button>`;
+          return html`<button class=${'tb-btn' + (st.nav === n[0] ? ' on' : '')} data-hf aria-current=${st.nav === n[0] ? 'page' : null} onClick=${function () { self.setState({ nav: n[0], clientId: null, cWeek: 0 }); window.scrollTo(0, 0); }}><${Icon} n=${n[0] === 'leads' ? 'book' : n[0]} s=${16} w=${1.9} /><span>${n[1]}</span></button>`;
         })}</nav>
-        <span class="tb-r"><button class=${'tb-ic lq' + (st.nav === 'settings' ? ' on' : '')} aria-label="Настройки" onClick=${function () { self.setState({ nav: 'settings', clientId: null }); window.scrollTo(0, 0); }}><${Icon} n="sliders" s=${17} w=${1.9} /><span class="tb-tip">Настройки</span></button><span class="tb-me">${(st.user && st.user.email || 'A').charAt(0).toUpperCase()}</span></span>
+        <span class="tb-r"><button class=${'tb-ic' + (st.nav === 'settings' ? ' on' : '')} data-hf aria-label="Настройки" onClick=${function () { self.setState({ nav: 'settings', clientId: null }); window.scrollTo(0, 0); }}><${Icon} n="sliders" s=${17} w=${1.9} /><span class="tb-tip">Настройки</span></button><span class="tb-me">${(st.user && st.user.email || 'A').charAt(0).toUpperCase()}</span></span>
       </header>`;
     }
 
@@ -2853,7 +2921,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
           <div><h1 class="h1">Сделки</h1><div class="h-date">Записано сделок: ${all.length}</div></div>
           <div class="lj-seg" style=${{ '--i': view === 'list' ? 0 : view === 'day' ? 1 : 2 }}><span class="lj-seg-pill"></span>${segBtn('list', 'Все', 'book')}${segBtn('day', 'День', 'cal')}${segBtn('week', 'Неделя', 'cal')}</div>
           <div class="lj-acts">
-            <button class="lj-plate" onClick=${function () { self.setState({ quickOpen: true, quick: '' }); }}><${Icon} n="bolt" s=${16} w=${2} />Быстрая запись</button>
+            <button class="key lg" data-hf onClick=${function () { self.setState({ quickOpen: true, quick: '' }); }}><${Icon} n="bolt" s=${16} w=${2} />Быстрая запись</button>
             <button class="lj-metal" onClick=${function () { self.setState({ dealSheet: self.blankDeal(f.project ? { project: f.project } : null) }); }}><${Icon} n="plus" s=${16} w=${2.4} />Записать сделку<i class="lj-arr"><${Icon} n="arrowr" s=${12} w=${2.8} /></i></button>
           </div>
         </header>
@@ -2870,7 +2938,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         </div>
         <div class="lj-tool">
           <div class="dl-fwrap">
-            <button class=${'lj-plate sm' + (fCount ? ' act' : '')} onClick=${function (e) { e.stopPropagation(); self.setState({ dFOpen: !st.dFOpen }); }}><${Icon} n="funnel" s=${15} w=${2} />Фильтры${fCount ? html`<i class="dl-fc">${fCount}</i>` : null}<span class=${'lj-chev' + (st.dFOpen ? ' up' : '')}><${Icon} n="chevd" s=${14} w=${2.4} /></span></button>
+            <button class="key" data-hf onClick=${function (e) { e.stopPropagation(); self.setState({ dFOpen: !st.dFOpen }); }}><${Icon} n="funnel" s=${15} w=${2} />Фильтры${fCount ? html`<i class="dl-fc">${fCount}</i>` : null}<span class=${'lj-chev' + (st.dFOpen ? ' up' : '')}><${Icon} n="chevd" s=${14} w=${2.4} /></span></button>
             ${st.dFOpen ? html`<div class="dl-fpop" onClick=${function (e) { e.stopPropagation(); }}>
               <div class="dl-fg"><span>Проект</span><div class="chips">${self.projList().map(function (p) { return html`<button key=${p} class=${'chip sm' + (f.project === p ? ' on' : '')} onClick=${function () { setF('project', p); }}>${p === 'Мои' ? 'Мои сделки' : p}</button>`; })}</div></div>
               <div class="dl-fg"><span>Статус</span><div class="chips">${Object.keys(M).map(function (k) { return html`<button key=${k} class=${'chip sm' + (f.status === k ? ' on' : '')} onClick=${function () { setF('status', k); }}>${M[k][0]}</button>`; })}</div></div>
@@ -2880,12 +2948,12 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
           </div>
           ${fCount ? html`<div class="dl-active">${[['project', f.project === 'Мои' ? 'Мои сделки' : f.project], ['status', f.status && M[f.status][0]], ['source', f.source]].filter(function (x) { return x[1]; }).map(function (x) { return html`<button key=${x[0]} class="dl-tag" onClick=${function () { setF(x[0], f[x[0]]); }}>${x[1]}<${Icon} n="x" s=${11} w=${2.6} /></button>`; })}</div>` : null}
           <span class="dl-grow"></span>
-          <button class="lj-plate sm" onClick=${function () { if (list.length) self.exportCSV(list); else self.toast('Нечего выгружать', null); }}><${Icon} n="filedown" s=${15} w=${2} />CSV</button>
+          <button class="key" data-hf onClick=${function () { if (list.length) self.exportCSV(list); else self.toast('Нечего выгружать', null); }}><${Icon} n="filedown" s=${15} w=${2} />CSV</button>
           <label class="lj-search"><${Icon} n="search" s=${15} w=${2.2} /><input type="text" placeholder="Поиск по нику, продукту" value=${st.dq || ''} onInput=${function (e) { self.setState({ dq: e.target.value }); }} /></label>
           <div class="lj-lay" style=${{ '--i': lay === 'grid' ? 0 : 1 }}><span class="lj-lay-pill"></span><button class=${lay === 'grid' ? 'on' : ''} aria-label="Карточки" onClick=${function () { self.setState({ dLay: 'grid' }); }}><${Icon} n="grid" s=${15} w=${2} /></button><button class=${lay === 'list' ? 'on' : ''} aria-label="Список" onClick=${function () { self.setState({ dLay: 'list' }); }}><${Icon} n="list" s=${15} w=${2} /></button></div>
         </div>
         ${!all.length ? html`<div class="lj-empty"><b>Сделок пока нет</b><span>Запиши сделку вручную, быстрой строкой или попроси Claude внести ее</span>
-            <div><button class="lj-plate sm" onClick=${function () { self.setState({ dealSheet: self.blankDeal() }); }}>Записать сделку</button><button class="lj-plate sm" onClick=${function () { self.setState({ quickOpen: true, quick: '' }); }}>Быстрая запись</button></div></div>`
+            <div><button class="key" data-hf onClick=${function () { self.setState({ dealSheet: self.blankDeal() }); }}>Записать сделку</button><button class="key" data-hf onClick=${function () { self.setState({ quickOpen: true, quick: '' }); }}>Быстрая запись</button></div></div>`
           : !list.length ? html`<div class="lj-empty"><b>Ничего не нашлось</b><span>Поменяй фильтры или поиск</span></div>`
           : view === 'list' ? body(list)
           : html`<div class="dl-groups">${groups.map(function (g) {
@@ -2992,7 +3060,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
           </nav>
           <div class="set-main">
             ${tab === 'products' ? html`<div class="set-intro">Что продаем по каждому проекту, какой чек и какой у тебя процент. Вычет это то, что снимают до твоего процента, например 6% за Продамус. В сделке выбираешь продукт, и доля считается сама.</div>${self.projList().map(prodCard)}`
-              : html`<section class="set-card"><div class="set-ch"><b>Инструкция для проектов Claude</b><button class="lj-plate sm" onClick=${copy}>Скопировать</button></div><div class="set-intro" style="margin:0 0 14px">Вставь этот текст в инструкции проектов Client Revenue и Marketing. После этого Claude сам вносит сделки сюда.</div><pre class="set-pre">${self.claudeText()}</pre></section>`}
+              : html`<section class="set-card"><div class="set-ch"><b>Инструкция для проектов Claude</b><button class="key" data-hf onClick=${copy}>Скопировать</button></div><div class="set-intro" style="margin:0 0 14px">Вставь этот текст в инструкции проектов Client Revenue и Marketing. После этого Claude сам вносит сделки сюда.</div><pre class="set-pre">${self.claudeText()}</pre></section>`}
           </div>
         </div>
       </div>`;
