@@ -1202,7 +1202,7 @@ main{padding-top:84px!important;padding-left:48px!important}
 .key.hf-ink{color:#fff}
 .key.hf-lit{box-shadow:0 0 0 .5px #17308a,0 2px 0 #17308a,0 3px 2px rgba(17,17,26,.13),0 8px 16px -9px rgba(17,17,26,.22)}
 .key:active{transform:translateY(2px);box-shadow:inset 0 2px 3px rgba(17,17,26,.1),0 0 0 #cfd0d6,0 1px 1px rgba(17,17,26,.13),0 3px 6px -4px rgba(17,17,26,.22)!important;transition-duration:0s}
-.key.lg{height:44px;padding:0 20px;border-radius:14px;font-size:15px;font-weight:700}
+.key.key-lg{height:44px;padding:0 20px;border-radius:14px;font-size:15px;font-weight:700}
 .key .dl-fc{background:#3A5BF0;color:#fff}
 .key.hf-ink .dl-fc{background:#fff;color:#1e5bff}
 .lj-tool{background:#F1F3F6;box-shadow:inset 0 0 0 1px rgba(16,24,40,.03)}
@@ -1211,6 +1211,38 @@ main{padding-top:84px!important;padding-left:48px!important}
 .tb-btn[data-hf],.tb-btn[data-hf]:hover,.tb-btn[data-hf].on,.tb-ic[data-hf],.tb-ic[data-hf]:hover,.tb-ic[data-hf].on{background:radial-gradient(var(--hf-rx) var(--hf-ry) at var(--hf-at),#000 0%,#0e0e10 30%,#1c1c20 58%,#3b3b41 92%,#2a2a2f calc(100% - 1px),rgba(0,0,0,0) 100%) no-repeat border-box;box-shadow:none}
 .tb-btn[data-hf].hf-lit,.tb-ic[data-hf].hf-lit{box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 1px 2px rgba(0,0,0,.25)}
 .tb-btn[data-hf]:hover{color:#0a0a10}
+/* v3: spacing and timing checked against LiquidJournal */
+.lj-head{grid-template-columns:minmax(0,1fr) auto minmax(max-content,1fr)}
+.lj-acts{flex-wrap:nowrap}
+.lj-acts > *,.key,.lj-metal{flex:none}
+.lj-metal,.lj-metal:hover{transform:none;filter:none;transition:scale .16s ease-out}
+.lj-metal:active{scale:.975}
+.lj-seg{display:grid;grid-template-columns:repeat(3,minmax(96px,1fr))}
+.lj-seg button{min-width:0;transition:color .12s ease-out,scale .16s ease-out}
+.lj-seg button:not(.on):hover{color:#0a0a10}
+.lj-seg button:active{scale:.975}
+.lj-seg-pill{transition:none;transform:translateX(calc(var(--i) * 100%))}
+.lj-lay-pill{transition:none}
+.lj-lay button{transition:color .12s ease-out,scale .16s ease-out}
+.lj-lay button:not(.on):hover{color:#0a0a10}
+.lj-lay button:active{scale:.94}
+.lj-chev{transition:transform .22s cubic-bezier(.22,1,.36,1)}
+.dl-fpop{animation:popIn .22s cubic-bezier(.22,1,.36,1) both;transform-origin:top left}
+@keyframes popIn{from{opacity:0;transform:translateY(-4px) scale(.98)}to{opacity:1;transform:none}}
+.lj-table .dl-row{transition:background-color .12s ease-out}
+.lj-dc{transition:box-shadow .16s ease-out,scale .16s ease-out}
+.lj-dc:hover{transform:none;filter:none;box-shadow:0 0 0 .5px rgba(16,24,40,.06),0 2px 4px rgba(16,24,40,.05),0 10px 24px -12px rgba(16,24,40,.18)}
+.lj-dc:active{scale:.985}
+.lj-search{transition:box-shadow .2s ease-out}
+.lj-search:focus-within{box-shadow:inset 0 0 0 1px rgba(16,24,40,.05),0 0 0 3px rgba(58,91,240,.16)}
+@media (max-width:1180px){.lj-head{grid-template-columns:1fr auto;grid-template-areas:'t a' 's s'}.lj-head > div:first-child{grid-area:t}.lj-acts{grid-area:a}.lj-seg{grid-area:s;justify-self:start}}
+
+/* white copy of the label, clipped to the same oval as the fill, so the text turns white exactly where the fill is */
+[data-hf] .hf-top{position:absolute;inset:-1px;display:flex;align-items:center;justify-content:inherit;gap:inherit;padding:inherit;border:1px solid transparent;border-radius:inherit;color:#fff;pointer-events:none;font:inherit;letter-spacing:inherit;white-space:nowrap;clip-path:ellipse(var(--hf-rx) var(--hf-ry) at var(--hf-at))}
+[data-hf] .hf-top .dl-fc{background:#fff;color:#1e5bff}
+.tb-btn[data-hf] .hf-top{font-weight:inherit}
+.tb-btn.hf-ink,.tb-ic.hf-ink,.tb-btn.on.hf-ink,.key.hf-ink{color:inherit!important}
+.tb-btn[data-hf],.tb-ic[data-hf]{position:relative}
 @font-face{font-family:LarpRub;src:url(data:font/woff2;base64,d09GMgABAAAAAAQ4ABIAAAAACOAAAAPSAASBSAAAAAAAAAAAAAAAAAAAAAAAAAAAG3gcMD9IVkFSOwZgP1NUQVSBAgA8L2oRCAqBBIETMIEGATYCJAMMCwgABCAFhngHIAwHG7AHKK4HbEPES61HqVHUEWOXx+6EXJHBjxt8FCn+xzQaz9Pv969rn3sfYBBAmLBCdrHoWEWnZV1FoP5EVYMuK5KdZ/D7q9kD6Pe1RD0wMsLtHJk2nRTiNcddHniO5b9qvwY7kIpNowT3ZtHEpVEg0VY8jnp+S6pAyJ4AdMSUvt3f+V8omJzw/z782XS7SfZsExrhxI6bduMNlI46ThppYFkBh18rO+3CxAqI0k11x/YV8pQgQYKIzx5Q0LVeEbPDR+va4HNRKxPA56qM8OFza1ghgg8zGC2A3LwsE8EKRVA0NRVt0VZMVwbmCsFTAEQUBfm6dK2WwLSddQsCesUAB+clYDLYDICgL5iKJ+xXBAXBTlARdX2TXoTG5PoAr6/15UsbywwoBcWDHhuvr8al6vyvrI7/v0f7eJkHgXp7Yw3zmYloCyazxGwm968yCh4MzRQhQ4kGPXhgAj0CqbIaVChKXlG+FIpW/iULnf5+eiKpQTUfUFBhMlPBZGaWg6ZalCWtEdde/2+X4wGC8UzEZJa68zvQY4yG/yQSjJGSiqyG1GmQV6SZFvmXtNOhnIZ006N8SfoZUM2HDEVG5EAFmqiwHOwEUAOo5tdmZ5N7er7s9ZXXy0vH3lm3n8HT0yXPuGtsPrXtnHTvJefeiu3S08K2I5efqVVPr7UT2UlGWxyn/3bRdu5+tHXVeXnLkXjt8I/12ZvHUw5j2+7UYP5mGuZvgCBgNlMwG8CWBzxdZzexHx6Wvr+//i+2Y9cHP/7/vv/1+4avVH7Tvp1BdsvM3tdoq4M1bwJ/fRTb8/GmnQ+tv5+ebmvt6jTc7B81Lpoxbc7suynHGNXLxbfXcfTrtbkBb6YF9cPxlvHC1UHH+n/xUOsH+Onswyfwy+P+fMPCyCTxcxxoKiD80rB7XKEkenUYp64aY24C01hpQVC5xN4ZFgIAKsG0+DCVuoMPIYjFdlAMvUVlp7fFWkTDzLigaXHipAnc0iQL/VzqJ2lelBSpdHMPtZnRoWHoLZrmZhEt/XyCttk5R8f4fKBrfj7R0y5d9E0vLhiYWGIOMbSw5CklJqElw6IxFIKkSJIsW5A2DCJIvWEisoJOgyZCc8FojVAxJQWGmIxckCgMBQUJuRyJEtFY2rcqjUgwSkwoEU1MjCZAUMREFOQSCVtXR4/YVk5DQWZY3fhf1IKgKQkMk0mTIF2SdLlaValXLdemHk936FsCdlQexDe1Y3xSdCLEOSOdE+aj9r2zHjGGpSTUh4VPtiKEWCXEBMbOSGki2XmcfRN5x2mxKWiN2Gjw08Dog/o5AAAA) format('woff2');font-weight:200 800;unicode-range:U+20BD}</style>
 </head>
 <body>
@@ -1295,7 +1327,6 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       el.style.setProperty('--hf-rx', (v ? 6 + p * 110 : p * 150 + .01) + '%');
       el.style.setProperty('--hf-ry', (v ? p * 185 + .01 : 55 + p * 110) + '%');
       el.style.setProperty('--hf-at', from === 'r' ? '100% 50%' : from === 't' ? '50% 0%' : from === 'b' ? '50% 100%' : '0% 50%');
-      el.classList.toggle('hf-ink', p > .34);
       el.classList.toggle('hf-lit', p > .71);
       el.style.setProperty('--hf-o', p > .002 ? 1 : 0);
     }
@@ -1313,8 +1344,14 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       var d = { l: x, r: 1 - x, t: y * r.height / r.width, b: (1 - y) * r.height / r.width };
       return Object.keys(d).sort(function (a, b) { return d[a] - d[b]; })[0];
     }
+    function layer(el) {
+      var top = el.querySelector(':scope > .hf-top'); if (!top) { top = document.createElement('span'); top.className = 'hf-top'; top.setAttribute('aria-hidden', 'true'); }
+      var clone = el.cloneNode(true); var old = clone.querySelector(':scope > .hf-top'); if (old) old.remove();
+      top.innerHTML = clone.innerHTML; if (top.parentNode !== el) el.appendChild(top);
+    }
     document.addEventListener('pointerover', function (e) {
       var el = e.target.closest && e.target.closest('[data-hf]'); if (!el || (e.relatedTarget && el.contains(e.relatedTarget))) return;
+      layer(el);
       var st = anim.get(el); if (!st || st.p < .05) el.setAttribute('data-hf-from', side(el, e));
       run(el, .8, 470, easeOut);
     });
@@ -1322,6 +1359,26 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       var el = e.target.closest && e.target.closest('[data-hf]'); if (!el || (e.relatedTarget && el.contains(e.relatedTarget))) return;
       run(el, 0, 370, easeInOut);
     });
+  })();
+
+  /* segmented pill like LiquidJournal: stretches toward the target, then settles (about 430ms) */
+  (function () {
+    var last = new WeakMap();
+    function move(box) {
+      var pill = box.querySelector('.lj-seg-pill, .lj-lay-pill'); if (!pill) return;
+      var i = parseFloat(getComputedStyle(box).getPropertyValue('--i')) || 0, prev = last.get(box); last.set(box, i);
+      if (prev === undefined || prev === i || !pill.animate) return;
+      var w = pill.getBoundingClientRect().width, step = box.classList.contains('lj-lay') ? 34 : w;
+      var a = prev * step, b = i * step, lo = Math.min(a, b), span = (Math.abs(b - a) + w) / w, right = b > a;
+      pill.style.transformOrigin = right ? 'left center' : 'right center';
+      var mid = right ? 'translateX(' + a + 'px) scaleX(' + span + ')' : 'translateX(' + b + 'px) scaleX(' + span + ')';
+      if (!right) { pill.style.transformOrigin = 'left center'; mid = 'translateX(' + lo + 'px) scaleX(' + span + ')'; }
+      pill.animate([{ transform: 'translateX(' + a + 'px) scaleX(1)' }, { transform: mid, offset: .36 }, { transform: 'translateX(' + b + 'px) scaleX(1)' }], { duration: 430, easing: 'cubic-bezier(.3,.7,.2,1)' });
+    }
+    new MutationObserver(function (ms) { ms.forEach(function (m) { var t = m.target; if (t.classList && (t.classList.contains('lj-seg') || t.classList.contains('lj-lay'))) move(t); }); })
+      .observe(document.documentElement, { attributes: true, subtree: true, attributeFilter: ['style'] });
+    document.addEventListener('DOMContentLoaded', function () {});
+    setInterval(function () { document.querySelectorAll('.lj-seg,.lj-lay').forEach(function (b) { if (!last.has(b)) last.set(b, parseFloat(getComputedStyle(b).getPropertyValue('--i')) || 0); }); }, 400);
   })();
 
   var NAV = [['home', 'Главная'], ['tasks', 'Задачи'], ['leads', 'Сделки'], ['clients', 'Клиенты'], ['threads', 'Threads'], ['strategy', 'Стратегия']];
@@ -2921,7 +2978,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
           <div><h1 class="h1">Сделки</h1><div class="h-date">Записано сделок: ${all.length}</div></div>
           <div class="lj-seg" style=${{ '--i': view === 'list' ? 0 : view === 'day' ? 1 : 2 }}><span class="lj-seg-pill"></span>${segBtn('list', 'Все', 'book')}${segBtn('day', 'День', 'cal')}${segBtn('week', 'Неделя', 'cal')}</div>
           <div class="lj-acts">
-            <button class="key lg" data-hf onClick=${function () { self.setState({ quickOpen: true, quick: '' }); }}><${Icon} n="bolt" s=${16} w=${2} />Быстрая запись</button>
+            <button class="key key-lg" data-hf onClick=${function () { self.setState({ quickOpen: true, quick: '' }); }}><${Icon} n="bolt" s=${16} w=${2} />Быстрая запись</button>
             <button class="lj-metal" onClick=${function () { self.setState({ dealSheet: self.blankDeal(f.project ? { project: f.project } : null) }); }}><${Icon} n="plus" s=${16} w=${2.4} />Записать сделку<i class="lj-arr"><${Icon} n="arrowr" s=${12} w=${2.8} /></i></button>
           </div>
         </header>
