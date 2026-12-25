@@ -983,6 +983,93 @@ textarea.in.auto{overflow:hidden;resize:none;min-height:70px}
 @media (max-width:1100px){.dl-head,.dl-row{grid-template-columns:80px minmax(70px,1fr) minmax(110px,1.4fr) 0 0 100px 120px}.dl-head span:nth-child(4),.dl-head span:nth-child(5),.dl-row .dl-prod,.dl-row .dl-sum{display:none}}
 @media (max-width:760px){.dl-cards,.cm-cells{grid-template-columns:1fr}.xf3{grid-template-columns:1fr 1fr}.pr-head{display:none}.pr-row{grid-template-columns:1fr 1fr}.dl-search{width:100%}}
 .dl-row.lost > span:not(.dl-st){opacity:.45}
+/* top navigation like LiquidJournal */
+.island{display:none!important}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:40;height:60px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 22px 0 84px;background:rgba(244,245,247,.86);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px)}
+.logo{top:15px!important;left:26px!important;width:32px!important;z-index:41!important}
+.tb-nav{display:flex;align-items:center;gap:4px}
+.tb-btn{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 13px;border:0;border-radius:10px;background:transparent;color:#52525b;font:500 15px Manrope,sans-serif;letter-spacing:-.005em;cursor:pointer;transition:background .2s ease,color .2s ease}
+.tb-btn svg{opacity:.85}
+.tb-btn:hover{background:rgba(17,17,26,.05);color:#0a0a10}
+.tb-btn.on{color:#0a0a10;font-weight:700}
+.tb-btn.on svg{opacity:1}
+.tb-r{display:flex;align-items:center;justify-content:flex-end;gap:10px}
+.tb-ic{position:relative;display:grid;place-items:center;width:38px;height:38px;border:0;border-radius:10px;background:transparent;color:#52525b;cursor:pointer;transition:background .2s}
+.tb-ic:hover{background:rgba(17,17,26,.05);color:#0a0a10}
+.tb-tip{position:absolute;top:calc(100% + 6px);right:0;padding:5px 9px;border-radius:8px;background:#111318;color:#fff;font:600 12px Manrope,sans-serif;white-space:nowrap;opacity:0;transform:translateY(-3px);pointer-events:none;transition:opacity .15s,transform .2s}
+.tb-ic:hover .tb-tip{opacity:1;transform:none}
+.tb-me{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:linear-gradient(180deg,#ff8a3d,#f26a1b);color:#fff;font:700 14px Manrope,sans-serif}
+main{padding-top:84px!important;padding-left:48px!important}
+@media (max-width:1100px){.tb-btn span{display:none}.topbar{grid-template-columns:auto 1fr auto}}
+.set-sub{margin-top:14px;font:800 17px Manrope,sans-serif;letter-spacing:-.01em}
+
+/* journal panel, copied from LiquidJournal */
+.lj-panel{margin:0 -20px;padding:26px 28px 34px;border-radius:14px;background:#EBEBEB;min-height:calc(100vh - 110px)}
+.lj-head{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
+.lj-title h1{margin:0;font:800 23px/1.15 Manrope,sans-serif;letter-spacing:-.02em;color:#0a0a10}
+.lj-title span{display:block;margin-top:3px;font:500 13.5px Manrope,sans-serif;color:#52525b}
+.lj-seg{position:relative;display:inline-flex;padding:4px;border-radius:999px;background:rgba(10,10,16,.06)}
+.lj-seg button{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;height:34px;min-width:104px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:#52525b;font:700 14.5px Manrope,sans-serif;cursor:pointer;transition:color .3s}
+.lj-seg button.on{color:#fff}
+.lj-seg-pill{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px) / 3);border-radius:999px;background:linear-gradient(180deg,#3a3a3c 0%,#151516 55%,#000 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.6),0 1px 2px rgba(0,0,0,.3),0 8px 16px -8px rgba(0,0,0,.45);transform:translateX(calc(var(--i) * 100%));transition:transform .5s cubic-bezier(.32,.72,0,1)}
+.lj-acts{display:flex;justify-content:flex-end;gap:12px}
+.lj-plate{display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 20px;border:0;border-radius:999px;background:linear-gradient(180deg,#fff 0%,#f1f2f5 100%);box-shadow:inset 0 1px 0 #fff,inset 0 -5px 10px rgba(10,20,40,.05),0 0 0 1px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.07),0 8px 16px -10px rgba(20,30,60,.25);color:#0b0b0c;font:700 15.5px Manrope,sans-serif;letter-spacing:-.01em;cursor:pointer;transition:transform .32s cubic-bezier(.22,.61,.36,1),filter .32s}
+.lj-plate:hover{filter:brightness(1.02);transform:translateY(-1px)}
+.lj-plate:active{transform:translateY(0) scale(.98)}
+.lj-plate.sm{height:40px;padding:0 16px;font-size:15px}
+.lj-plate.act{background:linear-gradient(180deg,#3a3a3c 0%,#151516 55%,#000 100%);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 1px 2px rgba(0,0,0,.3),0 8px 16px -8px rgba(0,0,0,.45)}
+.lj-plate.act .dl-fc{background:#fff;color:#000}
+.lj-metal{display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 8px 0 20px;border:0;border-radius:999px;color:#fff;font:700 15.5px Manrope,sans-serif;letter-spacing:-.01em;cursor:pointer;background:radial-gradient(ellipse 70% 55% at 32% -8%,rgba(255,255,255,.26),rgba(255,255,255,0) 70%),radial-gradient(ellipse 50% 60% at 100% 110%,rgba(4,18,72,.32),rgba(4,18,72,0) 70%),linear-gradient(135deg,#0b3fb8 0%,#1748e0 32%,#1e5bff 58%,#4f82ff 86%,#5b8cff 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1px 0 rgba(4,18,72,.35),0 1px 2px rgba(11,63,184,.3),0 8px 16px -8px rgba(11,63,184,.55);transition:transform .32s cubic-bezier(.22,.61,.36,1),filter .32s}
+.lj-metal:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.lj-arr{display:grid;place-items:center;width:28px;height:28px;margin-left:4px;border-radius:50%;background:#fff;color:#1e5bff}
+.lj-sec{margin:42px 0 14px;font:500 13px Manrope,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#71717a}
+.lj-cards{display:grid;grid-template-columns:1.55fr 1fr 1fr 1fr;gap:12px}
+.lj-tile{position:relative;display:flex;flex-direction:column;min-height:132px;padding:18px 20px;border-radius:22px;background:#EEEEEE;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 0 0 1px rgba(0,0,0,.05),0 1px 2px rgba(0,0,0,.05),0 8px 18px -8px rgba(0,0,0,.16)}
+.lj-k{font:700 14px Manrope,sans-serif;color:#52525b}
+.lj-big{margin:14px 0 12px;font:800 34px/1 Manrope,sans-serif;letter-spacing:-.04em;background:linear-gradient(135deg,#1b2a5e 0%,#1e3a8a 60%,#2747a6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lj-well{position:relative;height:24px;margin-top:auto;border-radius:12px;background:#D6D6DA;overflow:hidden}
+.lj-well i{position:absolute;left:0;top:0;bottom:0;border-radius:12px;background:linear-gradient(90deg,#1e3a8a,#3b5bd6);transition:width .8s cubic-bezier(.32,.72,0,1)}
+.lj-well span{position:absolute;right:12px;top:0;line-height:24px;font:700 11.5px Manrope,sans-serif;color:#3f3f46}
+.lj-ringw{display:flex;align-items:center;gap:14px;margin-top:auto}
+.lj-ring{width:62px;height:62px;transform:rotate(-90deg)}
+.lj-ring-bg{fill:none;stroke:#c9c9ce;stroke-width:6;stroke-dasharray:1.6 3.2}
+.lj-ring-fg{fill:none;stroke:#1e3a8a;stroke-width:6;stroke-linecap:round;transition:stroke-dasharray .9s cubic-bezier(.32,.72,0,1)}
+.lj-mid{display:block;font:800 26px/1.05 Manrope,sans-serif;letter-spacing:-.035em;color:#0a0a10}
+.lj-tile > .lj-mid{margin-top:auto}
+.lj-s{display:block;margin-top:4px;font:600 12.5px Manrope,sans-serif;color:#52525b}
+.lj-chip{position:absolute;top:15px;right:16px;height:24px;padding:0 10px;border-radius:999px;background:rgba(10,10,16,.06);font:600 12px/24px Manrope,sans-serif;color:#52525b}
+.lj-rows{display:flex;flex-direction:column;gap:6px;margin-top:auto}
+.lj-rw{display:flex;justify-content:space-between;align-items:center;height:30px;padding:0 12px;border-radius:999px;background:rgba(10,10,16,.06);font:700 13px Manrope,sans-serif;color:#0a0a10}
+.lj-tool{position:relative;z-index:6;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px;padding:10px;border-radius:18px;background:#EDEDED;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 0 0 1px rgba(0,0,0,.04),0 1px 2px rgba(0,0,0,.04),0 6px 14px -8px rgba(0,0,0,.12)}
+.lj-search{display:flex;align-items:center;gap:8px;width:250px;height:36px;padding:0 12px;border-radius:12px;background:rgba(10,10,16,.06);color:#71717a}
+.lj-search input{flex:1;min-width:0;border:0;background:none;outline:none;font:500 14px Manrope,sans-serif;color:#0a0a10}
+.lj-lay{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:rgba(10,10,16,.06)}
+.lj-lay button{display:grid;place-items:center;width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:#52525b;cursor:pointer;transition:background .25s,color .25s}
+.lj-lay button.on{background:#0b0b0c;color:#fff}
+.lj-empty{display:flex;flex-direction:column;align-items:center;gap:6px;padding:110px 20px 90px;text-align:center}
+.lj-empty b{font:600 17px Manrope,sans-serif;color:#0a0a10}
+.lj-empty span{font:500 15px Manrope,sans-serif;color:#52525b}
+.lj-empty div{display:flex;gap:10px;margin-top:16px}
+.lj-table{margin-top:14px;padding:6px 8px;border-radius:22px;background:#EEEEEE;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 0 0 1px rgba(0,0,0,.05),0 1px 2px rgba(0,0,0,.05),0 8px 18px -8px rgba(0,0,0,.16)}
+.lj-table .dl-row{border-top-color:rgba(0,0,0,.06)}
+.lj-table .dl-head{color:#71717a}
+.lj-table .dl-row:hover{background:rgba(255,255,255,.7);border-radius:14px}
+.lj-gh{display:flex;align-items:baseline;justify-content:space-between;margin:22px 6px -4px}
+.lj-gh b{font:800 16px Manrope,sans-serif;color:#0a0a10}
+.lj-gh span{font:600 13px Manrope,sans-serif;color:#52525b}
+.lj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:14px}
+.lj-dc{display:flex;flex-direction:column;align-items:stretch;gap:2px;min-height:150px;padding:16px 18px;border:0;border-radius:22px;background:#EEEEEE;text-align:left;font:inherit;color:#0a0a10;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 0 0 1px rgba(0,0,0,.05),0 1px 2px rgba(0,0,0,.05),0 8px 18px -8px rgba(0,0,0,.16);animation:rowIn .45s var(--spring) both;animation-delay:var(--d);transition:filter .32s,transform .32s cubic-bezier(.22,.61,.36,1)}
+.lj-dc:hover{filter:brightness(1.03);transform:translateY(-2px)}
+.lj-dc.lost{opacity:.55}
+.lj-dc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.lj-dc-p{font:600 13px Manrope,sans-serif;color:#52525b}
+.lj-dc-n{font:800 17px Manrope,sans-serif;letter-spacing:-.02em}
+.lj-dc-h{font:500 12.5px Manrope,sans-serif;color:#71717a;min-height:16px}
+.lj-dc-f{display:flex;justify-content:space-between;align-items:flex-end;margin-top:auto;padding-top:12px}
+.lj-dc-f span{display:flex;flex-direction:column;font:600 13px Manrope,sans-serif;color:#3f3f46}
+.lj-dc-f small{font:500 12px Manrope,sans-serif;color:#71717a}
+.lj-dc-f b{font:800 19px Manrope,sans-serif;letter-spacing:-.03em}
+@media (max-width:1180px){.lj-cards{grid-template-columns:1fr 1fr}.lj-head{grid-template-columns:1fr;justify-items:start}.lj-acts{justify-content:flex-start}}
 </style>
 </head>
 <body>
@@ -1029,7 +1116,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   }
   function save(data) { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {} }
 
-  var I = {
+  var I = { book: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>', cal: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/>', bolt: '<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>', funnel: '<path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/>', grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>', list: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>', sliders: '<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>', filedown: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/>', arrowr: '<path d="M5 12h14M12 5l7 7-7 7"/>', chevd: '<path d="m6 9 6 6 6-6"/>', 
     tasks: '<rect x="3.75" y="3.75" width="7" height="7" rx="2.25"/><rect x="13.25" y="3.75" width="7" height="7" rx="2.25"/><rect x="3.75" y="13.25" width="7" height="7" rx="2.25"/><rect x="13.25" y="13.25" width="7" height="7" rx="2.25"/>',
     leads: '<circle cx="9" cy="8.5" r="3.25"/><path d="M3.5 19c.6-3 2.8-4.75 5.5-4.75s4.9 1.75 5.5 4.75"/><path d="M15.5 5.6a3.25 3.25 0 0 1 0 5.8"/><path d="M17.5 14.6c1.6.6 2.7 2.1 3 4.4"/>',
     clients: '<path d="M3.75 7.75a2 2 0 0 1 2-2h3.6c.5 0 1 .2 1.4.6l1.3 1.4h6.2a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2H5.75a2 2 0 0 1-2-2z"/><path d="M3.75 10.25h16.5"/>',
@@ -1996,18 +2083,14 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     }
 
     renderIsland() {
-      var st = this.state, self = this, idx = NAV.findIndex(function (n) { return n[0] === st.nav; });
-      return html`<nav class="island" aria-label="Разделы">
-        <svg class="island-shape" viewBox="0 0 44 248" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0C0 24 44 16 44 42V206C44 232 0 224 0 248Z" fill="#111318"/></svg>
-        <svg class="island-shape island-h" viewBox="0 0 184 54" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0C22 0 14 54 42 54H142C170 54 162 0 184 0Z" fill="#111318"/></svg>
-        <div class="nav">
-          <div class="nav-ind" style=${{ '--i': idx }}></div>
-          ${NAV.map(function (n) {
-            return html`<button class=${'nav-btn lq' + (st.nav === n[0] ? ' on' : '')} aria-label=${n[1]} aria-current=${st.nav === n[0] ? 'page' : null} onClick=${function () { self.setState({ nav: n[0], clientId: null, cWeek: 0 }); window.scrollTo(0, 0); }}>
-              <${Icon} n=${n[0]} /><span class="nav-label">${n[1]}</span></button>`;
-          })}
-        </div>
-      </nav>`;
+      var st = this.state, self = this;
+      return html`<header class="topbar" aria-label="Разделы">
+        <span class="tb-l"></span>
+        <nav class="tb-nav">${NAV.map(function (n) {
+          return html`<button class=${'tb-btn' + (st.nav === n[0] ? ' on' : '')} aria-current=${st.nav === n[0] ? 'page' : null} onClick=${function () { self.setState({ nav: n[0], clientId: null, cWeek: 0 }); window.scrollTo(0, 0); }}><${Icon} n=${n[0] === 'leads' ? 'book' : n[0]} s=${16} w=${1.9} /><span>${n[1]}</span></button>`;
+        })}</nav>
+        <span class="tb-r"><button class="tb-ic" aria-label="Настройки" onClick=${function () { self.setState({ prodOpen: true }); }}><${Icon} n="sliders" s=${17} w=${1.9} /><span class="tb-tip">Настройки</span></button><span class="tb-me">${(st.user && st.user.email || 'A').charAt(0).toUpperCase()}</span></span>
+      </header>`;
     }
 
     renderTasks() {
@@ -2621,12 +2704,15 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       </button>`;
     }
     renderDeals() {
-      var st = this.state, self = this, M = this.dealMeta(), all = st.deals || [], list = this.dealsFiltered(), view = st.dView || 'list', f = st.dF || {};
+      var st = this.state, self = this, M = this.dealMeta(), all = st.deals || [], list = this.dealsFiltered(), view = st.dView || 'list', f = st.dF || {}, lay = st.dLay || 'list';
       var now = new Date(), mk = dayKey(now).slice(0, 7), MP = ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'];
       var sumRub = function (arr) { return arr.reduce(function (s, d) { return s + self.toRub(self.dShare(d), d.currency); }, 0); };
-      var open = all.filter(function (d) { return d.status === 'lead' || d.status === 'work'; });
+      var leads = all.filter(function (d) { return d.status === 'lead'; }), work = all.filter(function (d) { return d.status === 'work'; });
       var sch = all.filter(function (d) { return d.status === 'scheduled'; }).sort(function (a, b) { return (a.pay_date || '') < (b.pay_date || '') ? -1 : 1; });
       var paidM = all.filter(function (d) { return d.status === 'paid' && self.dDay(d).slice(0, 7) === mk; });
+      var paidAll = all.filter(function (d) { return d.status === 'paid'; }), lost = all.filter(function (d) { return d.status === 'lost'; });
+      var conv = paidAll.length + lost.length ? Math.round(100 * paidAll.length / (paidAll.length + lost.length)) : 0;
+      var paidSum = sumRub(paidM), schSum = sumRub(sch), barK = paidSum + schSum ? paidSum / (paidSum + schSum) : 0;
       var fCount = (f.project ? 1 : 0) + (f.status ? 1 : 0) + (f.source ? 1 : 0);
       var setF = function (k, v) { var n = Object.assign({}, f); n[k] = n[k] === v ? '' : v; self.setState({ dF: n }); };
       var groups = null;
@@ -2634,46 +2720,57 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         groups = []; var idx = {};
         list.forEach(function (d) { var key = view === 'day' ? self.dDay(d) : self.weekISO(new Date(self.dDay(d) + 'T12:00')); if (!idx[key]) { idx[key] = { key: key, items: [] }; groups.push(idx[key]); } idx[key].items.push(d); });
       }
-      var head = html`<div class="dl-head"><span>Дата</span><span>Проект</span><span>Клиент</span><span>Продукт</span><span>Сумма</span><span>Моя доля</span><span>Статус</span></div>`;
-      return html`<div key="deals" class="deals">
-        <header class="head"><div><h1 class="h1">Журнал сделок</h1><div class="h-date">Записано сделок: ${all.length}</div></div>
-          <div class="seg3" style=${{ '--i': view === 'list' ? 0 : view === 'day' ? 1 : 2 }}><span class="seg3-pill"></span>
-            <button class=${view === 'list' ? 'on' : ''} onClick=${function () { self.setState({ dView: 'list' }); }}>Сделки</button>
-            <button class=${view === 'day' ? 'on' : ''} onClick=${function () { self.setState({ dView: 'day' }); }}>День</button>
-            <button class=${view === 'week' ? 'on' : ''} onClick=${function () { self.setState({ dView: 'week' }); }}>Неделя</button></div>
-          <div class="tools">
-            <button class="ghost lq" onClick=${function () { self.setState({ quickOpen: true, quick: '' }); }}>Быстрая запись</button>
-            <button class="pill-btn lq" onClick=${function () { self.setState({ dealSheet: self.blankDeal(f.project ? { project: f.project } : null) }); }}><${Icon} n="plus" s=${16} w=${2.2} />Записать сделку</button>
-          </div></header>
-        <div class="dl-cards">
-          <div class="box dl-card"><span class="dl-k">В работе</span><b class="dl-v">${open.length}</b><span class="dl-s">${open.length ? 'потенциально ' + self.money(sumRub(open), 'RUB') + ' твоих' : 'лиды и переговоры'}</span></div>
-          <div class="box dl-card"><span class="dl-k">Ждем оплату</span><b class="dl-v">${self.money(sumRub(sch), 'RUB')}</b><span class="dl-s">${sch.length ? 'ближайшая ' + self.fDay(sch[0].pay_date) : 'оплат на дату нет'}</span></div>
-          <div class="box dl-card"><span class="dl-k">Оплачено за ${MP[now.getMonth()]}</span><b class="dl-v blue">${self.money(sumRub(paidM), 'RUB')}</b><span class="dl-s">${paidM.length ? (paidM.length) + ' ' + plural(paidM.length, 'сделка', 'сделки', 'сделок') + ', твоя доля' : 'пока нет оплат'}</span></div>
+      var R = 34, C = 2 * Math.PI * R;
+      var body = function (items, k0) {
+        if (lay === 'grid') return html`<div class="lj-grid">${items.map(function (d, k) { var m = M[d.status] || ['', '']; return html`<button class=${'lj-dc' + (d.status === 'lost' ? ' lost' : '')} key=${d.id} style=${{ '--d': Math.min(k, 12) * 0.03 + 's' }} onClick=${function () { self.setState({ dealSheet: Object.assign({}, d, { handle: (d.handle || '').replace(/^@/, '') }) }); }}>
+            <span class="lj-dc-top"><span class="lj-dc-p">${d.project === 'Мои' ? 'Мои' : d.project}</span><i class=${'stp ' + m[1]}>${m[0]}</i></span>
+            <b class="lj-dc-n">${d.name || d.handle || 'Без имени'}</b><span class="lj-dc-h">${d.name && d.handle ? d.handle : ''}</span>
+            <span class="lj-dc-f"><span>${d.product || ''}<small>${self.fDay(self.dDay(d))}</small></span><b>${self.money(self.dShare(d), d.currency)}</b></span></button>`; })}</div>`;
+        return html`<div class="lj-table"><div class="dl-head"><span>Дата</span><span>Проект</span><span>Клиент</span><span>Продукт</span><span>Сумма</span><span>Моя доля</span><span>Статус</span></div>${items.map(function (d, k) { return self.dealRow(d, k); })}</div>`;
+      };
+      var segBtn = function (id, label, ic) { return html`<button class=${view === id ? 'on' : ''} onClick=${function () { self.setState({ dView: id }); }}><${Icon} n=${ic} s=${15} w=${2} />${label}</button>`; };
+      return html`<div key="deals" class="lj-panel">
+        <div class="lj-head">
+          <div class="lj-title"><h1>Журнал сделок</h1><span>Записано сделок: ${all.length}</span></div>
+          <div class="lj-seg" style=${{ '--i': view === 'list' ? 0 : view === 'day' ? 1 : 2 }}><span class="lj-seg-pill"></span>${segBtn('list', 'Сделки', 'book')}${segBtn('day', 'День', 'cal')}${segBtn('week', 'Неделя', 'cal')}</div>
+          <div class="lj-acts">
+            <button class="lj-plate lq" onClick=${function () { self.setState({ quickOpen: true, quick: '' }); }}><${Icon} n="bolt" s=${17} w=${2} />Быстрая запись</button>
+            <button class="lj-metal" onClick=${function () { self.setState({ dealSheet: self.blankDeal(f.project ? { project: f.project } : null) }); }}><${Icon} n="plus" s=${17} w=${2.4} />Записать сделку<i class="lj-arr"><${Icon} n="arrowr" s=${13} w=${2.6} /></i></button>
+          </div>
         </div>
-        <div class="box dl-bar">
+        <div class="lj-sec">Результаты</div>
+        <div class="lj-cards">
+          <div class="lj-tile lj-pnl"><span class="lj-k">Оплачено за ${MP[now.getMonth()]}</span><b class="lj-big">${self.money(paidSum, 'RUB')}</b>
+            <div class="lj-well"><i style=${{ width: Math.round(barK * 100) + '%' }}></i><span>${paidM.length} ${plural(paidM.length, 'оплата', 'оплаты', 'оплат')}</span></div></div>
+          <div class="lj-tile lj-ringc"><span class="lj-k">Конверсия</span>
+            <div class="lj-ringw"><svg viewBox="0 0 80 80" class="lj-ring"><circle cx="40" cy="40" r=${R} class="lj-ring-bg" /><circle cx="40" cy="40" r=${R} class="lj-ring-fg" style=${{ strokeDasharray: (C * conv / 100) + ' ' + C }} /></svg>
+              <div><b class="lj-mid">${conv}%</b><span class="lj-s">${paidAll.length + lost.length} ${plural(paidAll.length + lost.length, 'сделка', 'сделки', 'сделок')}</span></div></div></div>
+          <div class="lj-tile"><span class="lj-k">Ждем оплату</span>${sch.length ? html`<span class="lj-chip">${self.fDay(sch[0].pay_date)}</span>` : null}<b class="lj-mid">${self.money(schSum, 'RUB')}</b><span class="lj-s">${sch.length ? sch.length + ' ' + plural(sch.length, 'оплата', 'оплаты', 'оплат') + ' на дату' : 'оплат на дату нет'}</span></div>
+          <div class="lj-tile"><span class="lj-k">В работе</span><div class="lj-rows"><div class="lj-rw"><span>Лиды</span><b>${leads.length}</b></div><div class="lj-rw"><span>В работе</span><b>${work.length}</b></div></div></div>
+        </div>
+        <div class="lj-tool">
           <div class="dl-fwrap">
-            <button class=${'ghost lq dl-fbtn' + (fCount ? ' on' : '')} onClick=${function (e) { e.stopPropagation(); self.setState({ dFOpen: !st.dFOpen }); }}>Фильтры${fCount ? html`<i class="dl-fc">${fCount}</i>` : null}<${Icon} n="chev" s=${13} w=${2.4} /></button>
+            <button class=${'lj-plate sm lq' + (fCount ? ' act' : '')} onClick=${function (e) { e.stopPropagation(); self.setState({ dFOpen: !st.dFOpen }); }}><${Icon} n="funnel" s=${16} w=${2} />Фильтры${fCount ? html`<i class="dl-fc">${fCount}</i>` : null}<${Icon} n="chevd" s=${14} w=${2.4} /></button>
             ${st.dFOpen ? html`<div class="dl-fpop" onClick=${function (e) { e.stopPropagation(); }}>
-              <div class="dl-fg"><span>Проект</span><div class="chips">${self.projList().map(function (p) { return html`<button key=${p} class=${'chip' + (f.project === p ? ' on' : '')} onClick=${function () { setF('project', p); }}>${p === 'Мои' ? 'Мои сделки' : p}</button>`; })}</div></div>
-              <div class="dl-fg"><span>Статус</span><div class="chips">${Object.keys(M).map(function (k) { return html`<button key=${k} class=${'chip' + (f.status === k ? ' on' : '')} onClick=${function () { setF('status', k); }}>${M[k][0]}</button>`; })}</div></div>
-              <div class="dl-fg"><span>Источник</span><div class="chips">${['Директ', 'Бот', 'Рассылка', 'Threads', 'Рекомендация', 'Другое'].map(function (k) { return html`<button key=${k} class=${'chip' + (f.source === k ? ' on' : '')} onClick=${function () { setF('source', k); }}>${k}</button>`; })}</div></div>
+              <div class="dl-fg"><span>Проект</span><div class="chips">${self.projList().map(function (p) { return html`<button key=${p} class=${'chip sm' + (f.project === p ? ' on' : '')} onClick=${function () { setF('project', p); }}>${p === 'Мои' ? 'Мои сделки' : p}</button>`; })}</div></div>
+              <div class="dl-fg"><span>Статус</span><div class="chips">${Object.keys(M).map(function (k) { return html`<button key=${k} class=${'chip sm' + (f.status === k ? ' on' : '')} onClick=${function () { setF('status', k); }}>${M[k][0]}</button>`; })}</div></div>
+              <div class="dl-fg"><span>Источник</span><div class="chips">${['Директ', 'Бот', 'Рассылка', 'Threads', 'Рекомендация', 'Другое'].map(function (k) { return html`<button key=${k} class=${'chip sm' + (f.source === k ? ' on' : '')} onClick=${function () { setF('source', k); }}>${k}</button>`; })}</div></div>
               <div class="dl-ff">${fCount ? html`<button class="ghost" onClick=${function () { self.setState({ dF: {} }); }}>Сбросить</button>` : html`<span></span>`}<button class="ghost" onClick=${function () { self.setState({ dFOpen: false }); }}>Готово</button></div>
             </div>` : null}
           </div>
-          ${f.project || f.status || f.source ? html`<div class="dl-active">${[['project', f.project === 'Мои' ? 'Мои сделки' : f.project], ['status', f.status && M[f.status][0]], ['source', f.source]].filter(function (x) { return x[1]; }).map(function (x) { return html`<button key=${x[0]} class="dl-tag" onClick=${function () { setF(x[0], f[x[0]]); }}>${x[1]}<${Icon} n="x" s=${11} w=${2.6} /></button>`; })}</div>` : null}
+          ${fCount ? html`<div class="dl-active">${[['project', f.project === 'Мои' ? 'Мои сделки' : f.project], ['status', f.status && M[f.status][0]], ['source', f.source]].filter(function (x) { return x[1]; }).map(function (x) { return html`<button key=${x[0]} class="dl-tag" onClick=${function () { setF(x[0], f[x[0]]); }}>${x[1]}<${Icon} n="x" s=${11} w=${2.6} /></button>`; })}</div>` : null}
           <span class="dl-grow"></span>
-          <button class="ghost lq" onClick=${function () { self.setState({ prodOpen: true }); }}>Продукты</button>
-          <button class="ghost lq" onClick=${function () { if (list.length) self.exportCSV(list); else self.toast('Нечего выгружать', null); }}><${Icon} n="doc" s=${15} w=${2} />CSV</button>
-          <label class="dl-search"><${Icon} n="search" s=${15} w=${2.2} /><input type="text" placeholder="Поиск по нику, продукту" value=${st.dq || ''} onInput=${function (e) { self.setState({ dq: e.target.value }); }} /></label>
+          <button class="lj-plate sm lq" onClick=${function () { if (list.length) self.exportCSV(list); else self.toast('Нечего выгружать', null); }}><${Icon} n="filedown" s=${16} w=${2} />CSV</button>
+          <label class="lj-search"><${Icon} n="search" s=${15} w=${2.2} /><input type="text" placeholder="Поиск по нику, продукту..." value=${st.dq || ''} onInput=${function (e) { self.setState({ dq: e.target.value }); }} /></label>
+          <div class="lj-lay"><button class=${lay === 'grid' ? 'on' : ''} aria-label="Карточки" onClick=${function () { self.setState({ dLay: 'grid' }); }}><${Icon} n="grid" s=${15} w=${2} /></button><button class=${lay === 'list' ? 'on' : ''} aria-label="Список" onClick=${function () { self.setState({ dLay: 'list' }); }}><${Icon} n="list" s=${15} w=${2} /></button></div>
         </div>
-        ${!all.length ? html`<div class="box dl-empty"><span class="empty-t">Сделок пока нет</span><span class="empty-s">Запиши сделку вручную, быстрой строкой или попроси Claude внести ее</span>
-            <div class="dl-eb"><button class="pill-btn lq" onClick=${function () { self.setState({ dealSheet: self.blankDeal() }); }}><${Icon} n="plus" s=${16} w=${2.2} />Записать сделку</button><button class="ghost lq" onClick=${function () { self.setState({ prodOpen: true }); }}>${(st.products || []).length ? 'Продукты' : 'Добавить продукты'}</button></div></div>`
-          : !list.length ? html`<div class="box dl-empty"><span class="empty-t">Ничего не нашлось</span><span class="empty-s">Поменяй фильтры или поиск</span></div>`
-          : view === 'list' ? html`<div class="box dl-table">${head}${list.map(function (d, k) { return self.dealRow(d, k); })}</div>`
+        ${!all.length ? html`<div class="lj-empty"><b>Сделок пока нет</b><span>Запиши сделку вручную, быстрой строкой или попроси Claude внести ее.</span>
+            <div><button class="lj-plate sm lq" onClick=${function () { self.setState({ dealSheet: self.blankDeal() }); }}>Записать сделку</button><button class="lj-plate sm lq" onClick=${function () { self.setState({ quickOpen: true, quick: '' }); }}>Быстрая запись</button></div></div>`
+          : !list.length ? html`<div class="lj-empty"><b>Ничего не нашлось</b><span>Поменяй фильтры или поиск.</span></div>`
+          : view === 'list' ? body(list)
           : html`<div class="dl-groups">${groups.map(function (g) {
               var paid = g.items.filter(function (d) { return d.status === 'paid'; });
-              var title = view === 'day' ? self.fDay(g.key, true) : self.weekRange(g.key);
-              return html`<div class="box dl-table" key=${g.key}><div class="dl-gh"><b>${title}</b><span>${(g.items.length) + ' ' + plural(g.items.length, 'сделка', 'сделки', 'сделок')}${paid.length ? ', оплачено ' + self.money(sumRub(paid), 'RUB') : ''}</span></div>${g.items.map(function (d, k) { return self.dealRow(d, k); })}</div>`;
+              return html`<div key=${g.key}><div class="lj-gh"><b>${view === 'day' ? self.fDay(g.key, true) : self.weekRange(g.key)}</b><span>${g.items.length} ${plural(g.items.length, 'сделка', 'сделки', 'сделок')}${paid.length ? ', оплачено ' + self.money(sumRub(paid), 'RUB') : ''}</span></div>${body(g.items)}</div>`;
             })}</div>`}
       </div>`;
     }
@@ -2738,7 +2835,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       var num = function (v) { return Number(String(v).replace(/\s/g, '').replace(',', '.')) || 0; };
       return html`<div class="sheet-wrap" onClick=${function (e) { if (e.target === e.currentTarget) self.setState({ prodOpen: false }); }}>
         <div class="sheet wide" role="dialog" aria-label="Продукты">
-          <div class="sheet-h"><div><span class="sheet-t">Продукты</span><div class="qk-hint" style="margin:4px 0 0">Что продаем, по какому чеку и какой у тебя процент. В сделке выбираешь продукт, и доля считается сама.</div></div><button class="rb" aria-label="Закрыть" onClick=${function () { self.setState({ prodOpen: false }); }}><${Icon} n="x" s=${16} w=${2.2} /></button></div>
+          <div class="sheet-h"><div><span class="sheet-t">Настройки</span><div class="set-sub">Продукты</div><div class="qk-hint" style="margin:4px 0 0">Что продаем, по какому чеку и какой у тебя процент. В сделке выбираешь продукт, и доля считается сама.</div></div><button class="rb" aria-label="Закрыть" onClick=${function () { self.setState({ prodOpen: false }); }}><${Icon} n="x" s=${16} w=${2.2} /></button></div>
           ${Object.keys(groups).length ? html`<div class="pr-head"><span>Продукт</span><span>Чек</span><span>Мой %</span><span>Вычет %</span><span>Доля</span><span></span></div>` : null}
           ${Object.keys(groups).map(function (g) {
             return html`<div class="pr-g" key=${g}><div class="pr-gt">${g === 'Мои' ? 'Мои продукты' : g}</div>${groups[g].map(function (p) {
