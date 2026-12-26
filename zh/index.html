@@ -1,0 +1,2319 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Китайский</title>
+<meta name="theme-color" content="#F4F5F7"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Китайский"><meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500&family=Noto+Serif+SC:wght@500&family=Long+Cang&display=swap" media="print" onload="this.media='all'">
+<style>
+@font-face{font-family:Manrope;src:url(f/manrope-cyrillic.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Manrope;src:url(f/manrope-latin.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:Onest;src:url(f/onest-latin.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Onest;src:url(f/onest-latin-ext.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:Onest;src:url(f/onest-cyrillic.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0301,U+0400-045F}
+:root{--bg:#F4F5F7;--ink:#111318;--ink2:#565D6B;--line:#E6E9EE;--soft:#ECEEF2;--c:#3A5BF0;--cl:#E8ECFE;--cd:#2A45C4;
+--top:max(env(safe-area-inset-top,0px),calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px)));--bot:max(env(safe-area-inset-bottom,0px),var(--tg-safe-area-inset-bottom,0px));
+--sp:cubic-bezier(.2,1.3,.35,1);--out:cubic-bezier(.16,1,.3,1);
+--zh:"PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;--py:Onest,Manrope,sans-serif}
+@supports (transition-timing-function:linear(0,1)){:root{--sp:linear(0,.124,.372,.62,.815,.943,1.013,1.042,1.045,1.037,1.025,1.014,1.006,1.001,.999,.998,1)}}
+.c1{--c:#0B8F63;--cl:#DDF4EA;--cd:#076B49}.c2{--c:#D9481C;--cl:#FDE9E1;--cd:#A93511}.c3{--c:#7443DB;--cl:#EEE7FD;--cd:#5629B4}.c4{--c:#CF2F6B;--cl:#FCE5EE;--cd:#9F1B4C}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#DFE3EA}
+body{font:600 17px/1.35 Manrope,-apple-system,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+button,input,textarea{font:inherit;color:inherit}button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+input,textarea{-webkit-user-select:text;user-select:text;border:0;outline:0;background:transparent}
+button:focus-visible{outline:3px solid #9DB0FA;outline-offset:3px}
+#app{position:relative;height:100%;max-width:480px;margin:0 auto;background:var(--bg);overflow:hidden}
+.zh{font-family:var(--zh);font-weight:500}.py{font-family:var(--py);font-weight:600;color:var(--c)}
+.p{transition:transform .5s var(--sp),background-color .2s,color .2s,opacity .2s}.p:active{transform:scale(.95);transition-duration:.08s}
+h1,h2,p{margin:0}h1{font-size:32px;font-weight:800;letter-spacing:-.04em;line-height:1.08}h2{font-size:22px;font-weight:800;letter-spacing:-.03em}
+.ic{flex:none;display:block}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:60px;border-radius:20px;background:var(--c);color:#fff;font-size:19px;font-weight:800;letter-spacing:-.01em}
+.btn.w{background:#fff;color:var(--ink)}.btn.s{background:var(--soft);color:var(--ink)}.btn[disabled]{background:#DEE2E9;color:#7A8190}
+.scr{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior:contain}.scr::-webkit-scrollbar{display:none}
+/* главная */
+.hd{position:absolute;left:0;right:0;top:0;z-index:3;background:var(--c);color:#fff;padding:calc(var(--top) + 18px) 22px 20px;border-radius:0 0 34px 34px;transition:background-color .45s;display:flex;align-items:center;gap:14px}
+.hd .t{flex:1;min-width:0}.hd .zh{font-size:21px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:4px;line-height:1.3}
+.rb{width:52px;height:52px;border-radius:18px;display:flex;align-items:center;justify-content:center;flex:none;background:rgba(255,255,255,.18);color:#fff}
+.rb.l{background:#fff;color:var(--ink)}
+.path{position:relative;width:100%}
+.path svg.ln{position:absolute;left:0;top:0;overflow:visible}
+.nd{position:absolute;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#D5DAE3;color:#8A92A1}
+.nd.done{background:var(--c);color:#fff}.nd.cur{background:var(--c);color:#fff;width:108px;height:108px;margin:-54px 0 0 -54px;box-shadow:0 0 0 9px var(--bg),0 0 0 17px var(--cl)}
+.lab{position:absolute;transform:translate(-50%,0);background:#fff;color:var(--c);font-size:18px;font-weight:800;padding:11px 20px;border-radius:16px;white-space:nowrap;animation:bob 1.9s ease-in-out infinite;pointer-events:none}
+.lab:after{content:"";position:absolute;left:50%;bottom:-6px;width:16px;height:16px;margin-left:-8px;background:#fff;transform:rotate(45deg);border-radius:3px}
+.art{position:absolute;width:128px;margin:-76px 0 0 -64px;display:flex;flex-direction:column;align-items:center;gap:4px}.art .zh{font-size:22px;line-height:1.2}
+.pop{position:absolute;z-index:2;left:22px;right:22px;background:var(--c);color:#fff;border-radius:26px;padding:20px;animation:pop .5s var(--sp) backwards}
+.pop:before{content:"";position:absolute;top:-8px;left:var(--ax);width:22px;height:22px;margin-left:-11px;background:var(--c);transform:rotate(45deg);border-radius:5px}
+.sep{text-align:center;padding:10px 22px 0;font-size:24px;font-weight:800;letter-spacing:-.03em;color:#8A92A1}
+/* меню */
+.tabs{position:absolute;left:16px;right:16px;bottom:calc(var(--bot) + 14px);z-index:5;display:flex;gap:10px}
+.gl{background:rgba(255,255,255,.76);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.8),0 0 0 .5px rgba(16,24,40,.07),0 8px 28px rgba(16,24,40,.12)}
+.tabs .gl{flex:1;height:68px;border-radius:26px;padding:6px;display:grid;grid-template-columns:repeat(3,1fr);position:relative}
+.tabs i{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/3);border-radius:20px;background:rgba(17,19,24,.07);transition:transform .55s var(--sp)}
+.tabs .gl button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:13px;font-weight:700;color:#565D6B}.tabs .gl button.on{color:var(--ink)}
+.tabs .add{width:68px;height:68px;border-radius:26px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center}
+.bdg{position:absolute;top:2px;left:calc(50% + 8px);min-width:21px;height:21px;border-radius:9px;background:#D9481C;color:#fff;font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 5px}
+/* общие блоки */
+.pg{padding:calc(var(--top) + 22px) 18px calc(var(--bot) + 112px);display:flex;flex-direction:column;gap:16px;min-height:100%}
+.pg>*{flex-shrink:0}.card{background:#fff;border-radius:26px}
+.row{display:flex;align-items:center;gap:14px;width:100%;text-align:left;min-height:76px;padding:8px 18px;position:relative}.row+.row:before{content:"";position:absolute;left:18px;right:18px;top:0;height:1px;background:var(--line)}
+.row .zh{font-size:29px;line-height:1.15;min-width:64px}
+.big{background:var(--c);color:#fff;border-radius:34px;padding:24px 20px 20px;display:flex;flex-direction:column;gap:18px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{background:#fff;border-radius:26px;padding:18px;display:flex;flex-direction:column;gap:14px;align-items:flex-start;font-size:20px;font-weight:800;letter-spacing:-.02em;text-align:left}
+.chip{height:46px;padding:0 18px;border-radius:16px;background:#fff;font-size:17px;font-weight:700;white-space:nowrap;flex:none}.chip.on{background:var(--ink);color:#fff}
+.fld{background:#fff;border-radius:22px;display:flex;align-items:center;gap:12px;padding:0 18px;height:60px}.fld input{flex:1;min-width:0;font-size:19px;font-family:Onest,Manrope,var(--zh)}
+/* лист */
+.dim{position:absolute;inset:0;background:rgba(17,19,24,.38);z-index:8;animation:fade .3s backwards}
+.sh{position:absolute;left:0;right:0;bottom:0;max-height:calc(100% - var(--top) - 14px);z-index:9;background:var(--bg);border-radius:34px 34px 0 0;display:flex;flex-direction:column;animation:sheet .5s cubic-bezier(.32,.72,0,1) backwards}
+.sh.full{top:calc(var(--top) + 14px)}
+.sh .hh{padding:10px 18px 12px;touch-action:none}.sh .hh:before{content:"";display:block;width:40px;height:5px;border-radius:9px;background:#C6CBD5;margin:0 auto 12px}
+.sh .bd{overflow-y:auto;padding:2px 18px 18px;display:flex;flex-direction:column;gap:14px;scrollbar-width:none;flex:1}.sh .bd>*{flex-shrink:0}
+.sh .ft{padding:10px 18px calc(var(--bot) + 18px)}
+.out{animation:down .28s ease-in forwards!important}.fo{animation:fo .28s forwards!important}
+.ta{width:100%;resize:none;background:#fff;border-radius:24px;padding:18px 20px;font-size:23px;line-height:1.45;font-family:Onest,Manrope,var(--zh)}
+.wd{background:#fff;border-radius:22px;padding:12px 10px 12px 16px;display:flex;align-items:center;gap:12px;animation:up .45s var(--out) backwards}
+.wd input{width:100%;font-size:18px;font-weight:600;padding:3px 0;border-radius:6px}.wd .no::placeholder{color:#B23A14;opacity:1}
+/* занятие */
+.ls{position:absolute;inset:0;z-index:10;background:var(--bg);display:flex;flex-direction:column;padding:calc(var(--top) + 14px) 18px calc(var(--bot) + 20px)}
+.bar{flex:1;height:16px;border-radius:9px;background:#DFE3EA;overflow:hidden}.bar i{display:block;height:100%;border-radius:9px;background:var(--c);transition:width .7s var(--sp)}
+.ex{flex:1;min-height:0;display:flex;flex-direction:column;gap:18px;padding-top:20px;animation:side .5s var(--out) backwards}
+.ex h1{font-size:28px}.mid{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.op{background:#fff;border-radius:22px;min-height:70px;padding:10px 20px;font-size:20px;font-weight:700;text-align:left;box-shadow:inset 0 0 0 2px #fff}
+.op.on{background:var(--cl);box-shadow:inset 0 0 0 3px var(--c)}.op.ok{background:#D8F1E3;color:#0C5F3B;box-shadow:inset 0 0 0 3px #17845A}.op.no{background:#FBE0DC;color:#9E231A;box-shadow:inset 0 0 0 3px #C5382B;animation:wob .38s}
+.op.im{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px 8px 14px;border-radius:28px;text-align:center}
+.op.hz{font-family:var(--zh);font-weight:500;font-size:46px;text-align:center;min-height:124px;border-radius:28px;line-height:1.2;padding:8px}
+.op.off{opacity:.25;pointer-events:none}.op.pr{text-align:center;padding:8px;min-height:66px;font-size:18px;line-height:1.2}.op.pr.zh{font-size:28px;font-weight:500}
+.sp{border-radius:30px;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.slot{min-height:84px;border-bottom:3px solid #D5DAE3;display:flex;flex-wrap:wrap;gap:10px;padding:0 0 14px;align-content:flex-end}
+.tl{height:62px;padding:0 18px;border-radius:18px;background:#fff;font-family:var(--zh);font-weight:500;font-size:28px;animation:pop .35s var(--sp) backwards}.tl.gone{opacity:.2;pointer-events:none}
+.fb{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:22px 18px calc(var(--bot) + 20px);border-radius:34px 34px 0 0;animation:sheet .42s cubic-bezier(.32,.72,0,1) backwards;display:flex;flex-direction:column;gap:14px}
+.fb.ok{background:#D8F1E3;--c:#17845A;color:#0C5F3B}.fb.no{background:#FBE0DC;--c:#C5382B;color:#9E231A}.fb b{font-size:27px;font-weight:800;letter-spacing:-.03em}.fb .x{color:var(--ink);font-size:20px;font-family:Onest,Manrope,var(--zh);line-height:1.35}
+.cv{position:relative;background:#fff;border-radius:32px;overflow:hidden;touch-action:none;flex:none}.cv svg{position:absolute;inset:0;width:100%;height:100%}
+.fin{position:absolute;inset:0;z-index:10;background:var(--c);color:#fff;display:flex;flex-direction:column;padding:calc(var(--top) + 20px) 18px calc(var(--bot) + 20px);animation:fade .3s backwards}
+.fin .st{position:relative;flex:1}.fin .st>*{position:absolute;left:50%;top:50%;animation:burst .95s var(--sp) backwards}
+.fin .hzc{min-width:76px;height:76px;padding:0 14px;border-radius:24px;background:#fff;color:var(--c);display:flex;align-items:center;justify-content:center;font-size:33px}
+.toast{position:absolute;left:18px;right:18px;bottom:calc(var(--bot) + 96px);z-index:12;border-radius:22px;padding:16px 20px;text-align:center;font-weight:700;animation:up .45s var(--out) backwards}
+.up{animation:up .55s var(--out) backwards}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}@keyframes fade{from{opacity:0}}@keyframes fo{to{opacity:0}}@keyframes sheet{from{transform:translateY(100%)}}@keyframes down{to{transform:translateY(100%)}}
+@keyframes side{from{opacity:0;transform:translateX(56px)}}@keyframes pop{from{opacity:0;transform:scale(.7)}}@keyframes bob{50%{margin-top:-7px}}@keyframes draw{from{stroke-dashoffset:var(--l)}}
+@keyframes wob{25%{transform:translateX(-7px)}55%{transform:translateX(6px)}80%{transform:translateX(-3px)}}@keyframes burst{from{opacity:0;transform:translate(-50%,-50%) scale(.1)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
+#ft{transition:min-height .42s cubic-bezier(.32,.72,0,1);flex:none}
+.fl{flex:1;min-height:0;grid-auto-rows:1fr}
+.fl .im{min-height:0}
+</style>
+</head>
+<body><main id="app"></main>
+<script>
+(function (global, factory) {
+  typeof exports === 'object' && typeof module !== 'undefined' ? factory(exports) :
+  typeof define === 'function' && define.amd ? define(['exports'], factory) :
+  (global = typeof globalThis !== 'undefined' ? globalThis : global || self, factory(global.FSRS = {}));
+})(this, (function (exports) { 'use strict';
+
+  class FSRSError extends Error {
+    constructor(message = "FSRS Error") {
+      var _a;
+      super(message);
+      this.name = "FSRSError";
+      (_a = Error.captureStackTrace) == null ? void 0 : _a.call(Error, this, FSRSError);
+    }
+  }
+  class FSRSValidationError extends FSRSError {
+    constructor(message) {
+      var _a;
+      super(message);
+      this.name = "FSRSValidationError";
+      (_a = Error.captureStackTrace) == null ? void 0 : _a.call(Error, this, FSRSValidationError);
+    }
+  }
+
+  var State = /* @__PURE__ */ ((State2) => {
+    State2[State2["New"] = 0] = "New";
+    State2[State2["Learning"] = 1] = "Learning";
+    State2[State2["Review"] = 2] = "Review";
+    State2[State2["Relearning"] = 3] = "Relearning";
+    return State2;
+  })(State || {});
+  var Rating = /* @__PURE__ */ ((Rating2) => {
+    Rating2[Rating2["Manual"] = 0] = "Manual";
+    Rating2[Rating2["Again"] = 1] = "Again";
+    Rating2[Rating2["Hard"] = 2] = "Hard";
+    Rating2[Rating2["Good"] = 3] = "Good";
+    Rating2[Rating2["Easy"] = 4] = "Easy";
+    return Rating2;
+  })(Rating || {});
+
+  var __defProp$6 = Object.defineProperty;
+  var __defProps$2 = Object.defineProperties;
+  var __getOwnPropDescs$2 = Object.getOwnPropertyDescriptors;
+  var __getOwnPropSymbols$2 = Object.getOwnPropertySymbols;
+  var __hasOwnProp$2 = Object.prototype.hasOwnProperty;
+  var __propIsEnum$2 = Object.prototype.propertyIsEnumerable;
+  var __defNormalProp$6 = (obj, key, value) => key in obj ? __defProp$6(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+  var __spreadValues$2 = (a, b) => {
+    for (var prop in b || (b = {}))
+      if (__hasOwnProp$2.call(b, prop))
+        __defNormalProp$6(a, prop, b[prop]);
+    if (__getOwnPropSymbols$2)
+      for (var prop of __getOwnPropSymbols$2(b)) {
+        if (__propIsEnum$2.call(b, prop))
+          __defNormalProp$6(a, prop, b[prop]);
+      }
+    return a;
+  };
+  var __spreadProps$2 = (a, b) => __defProps$2(a, __getOwnPropDescs$2(b));
+  class TypeConvert {
+    static card(card) {
+      return __spreadProps$2(__spreadValues$2({}, card), {
+        state: TypeConvert.state(card.state),
+        due: TypeConvert.time(card.due),
+        last_review: card.last_review ? TypeConvert.time(card.last_review) : void 0
+      });
+    }
+    static rating(value) {
+      if (typeof value === "string") {
+        const firstLetter = value.charAt(0).toUpperCase();
+        const restOfString = value.slice(1).toLowerCase();
+        const ret = Rating[`${firstLetter}${restOfString}`];
+        if (ret === void 0) {
+          throw new FSRSValidationError(`Invalid rating:[${value}]`);
+        }
+        return ret;
+      } else if (typeof value === "number") {
+        return value;
+      }
+      throw new FSRSValidationError(`Invalid rating:[${value}]`);
+    }
+    static state(value) {
+      if (typeof value === "string") {
+        const firstLetter = value.charAt(0).toUpperCase();
+        const restOfString = value.slice(1).toLowerCase();
+        const ret = State[`${firstLetter}${restOfString}`];
+        if (ret === void 0) {
+          throw new FSRSValidationError(`Invalid state:[${value}]`);
+        }
+        return ret;
+      } else if (typeof value === "number") {
+        return value;
+      }
+      throw new FSRSValidationError(`Invalid state:[${value}]`);
+    }
+    static time(value) {
+      if (value instanceof Date) {
+        return value;
+      }
+      const date = new Date(value);
+      if (typeof value === "object" && value !== null && !Number.isNaN(Date.parse(value) || +date)) {
+        return date;
+      } else if (typeof value === "string") {
+        const timestamp = Date.parse(value);
+        if (!Number.isNaN(timestamp)) {
+          return new Date(timestamp);
+        } else {
+          throw new FSRSValidationError(`Invalid date:[${value}]`);
+        }
+      } else if (typeof value === "number") {
+        return new Date(value);
+      }
+      throw new FSRSValidationError(`Invalid date:[${value}]`);
+    }
+    static review_log(log) {
+      return __spreadProps$2(__spreadValues$2({}, log), {
+        due: TypeConvert.time(log.due),
+        rating: TypeConvert.rating(log.rating),
+        state: TypeConvert.state(log.state),
+        review: TypeConvert.time(log.review)
+      });
+    }
+  }
+
+  /* istanbul ignore next -- @preserve */
+  Date.prototype.scheduler = function(t, isDay) {
+    return date_scheduler(this, t, isDay);
+  };
+  /* istanbul ignore next -- @preserve */
+  Date.prototype.diff = function(pre, unit) {
+    return date_diff(this, pre, unit);
+  };
+  /* istanbul ignore next -- @preserve */
+  Date.prototype.format = function() {
+    return formatDate(this);
+  };
+  /* istanbul ignore next -- @preserve */
+  Date.prototype.dueFormat = function(last_review, unit, timeUnit) {
+    return show_diff_message(this, last_review, unit, timeUnit);
+  };
+  function date_scheduler(now, t, isDay) {
+    return new Date(
+      isDay ? TypeConvert.time(now).getTime() + t * 24 * 60 * 60 * 1e3 : TypeConvert.time(now).getTime() + t * 60 * 1e3
+    );
+  }
+  function date_diff(now, pre, unit) {
+    if (!now || !pre) {
+      throw new FSRSValidationError("Invalid date");
+    }
+    const diff = TypeConvert.time(now).getTime() - TypeConvert.time(pre).getTime();
+    let r = 0;
+    switch (unit) {
+      case "days":
+        r = Math.floor(diff / (24 * 60 * 60 * 1e3));
+        break;
+      case "minutes":
+        r = Math.floor(diff / (60 * 1e3));
+        break;
+    }
+    return r;
+  }
+  function formatDate(dateInput) {
+    const date = TypeConvert.time(dateInput);
+    const year = date.getFullYear();
+    const month = date.getMonth() + 1;
+    const day = date.getDate();
+    const hours = date.getHours();
+    const minutes = date.getMinutes();
+    const seconds = date.getSeconds();
+    return `${year}-${padZero(month)}-${padZero(day)} ${padZero(hours)}:${padZero(
+    minutes
+  )}:${padZero(seconds)}`;
+  }
+  function padZero(num) {
+    return num < 10 ? `0${num}` : `${num}`;
+  }
+  const TIMEUNIT = [60, 60, 24, 31, 12];
+  const TIMEUNITFORMAT = ["second", "min", "hour", "day", "month", "year"];
+  function show_diff_message(due, last_review, unit, timeUnit = TIMEUNITFORMAT) {
+    due = TypeConvert.time(due);
+    last_review = TypeConvert.time(last_review);
+    if (timeUnit.length !== TIMEUNITFORMAT.length) {
+      timeUnit = TIMEUNITFORMAT;
+    }
+    let diff = due.getTime() - last_review.getTime();
+    let i = 0;
+    diff /= 1e3;
+    for (i = 0; i < TIMEUNIT.length; i++) {
+      if (diff < TIMEUNIT[i]) {
+        break;
+      } else {
+        diff /= TIMEUNIT[i];
+      }
+    }
+    return `${Math.floor(diff)}${unit ? timeUnit[i] : ""}`;
+  }
+  /* istanbul ignore next -- @preserve */
+  function fixDate(value) {
+    return TypeConvert.time(value);
+  }
+  /* istanbul ignore next -- @preserve */
+  function fixState(value) {
+    return TypeConvert.state(value);
+  }
+  /* istanbul ignore next -- @preserve */
+  function fixRating(value) {
+    return TypeConvert.rating(value);
+  }
+  const Grades = Object.freeze([
+    Rating.Again,
+    Rating.Hard,
+    Rating.Good,
+    Rating.Easy
+  ]);
+  const FUZZ_RANGES = [
+    {
+      start: 2.5,
+      end: 7,
+      factor: 0.15
+    },
+    {
+      start: 7,
+      end: 20,
+      factor: 0.1
+    },
+    {
+      start: 20,
+      end: Infinity,
+      factor: 0.05
+    }
+  ];
+  function get_fuzz_range(interval, elapsed_days, maximum_interval) {
+    let delta = 1;
+    for (const range of FUZZ_RANGES) {
+      delta += range.factor * Math.max(Math.min(interval, range.end) - range.start, 0);
+    }
+    interval = Math.min(interval, maximum_interval);
+    let min_ivl = Math.max(2, Math.round(interval - delta));
+    const max_ivl = Math.min(Math.round(interval + delta), maximum_interval);
+    if (interval > elapsed_days) {
+      min_ivl = Math.max(min_ivl, elapsed_days + 1);
+    }
+    min_ivl = Math.min(min_ivl, max_ivl);
+    return { min_ivl, max_ivl };
+  }
+  function clamp(value, min, max) {
+    return Math.min(Math.max(value, min), max);
+  }
+  function roundTo(num, decimals) {
+    const factor = 10 ** decimals;
+    return Math.round(num * factor) / factor;
+  }
+  function dateDiffInDays(last, cur) {
+    const utc1 = Date.UTC(
+      last.getUTCFullYear(),
+      last.getUTCMonth(),
+      last.getUTCDate()
+    );
+    const utc2 = Date.UTC(
+      cur.getUTCFullYear(),
+      cur.getUTCMonth(),
+      cur.getUTCDate()
+    );
+    return Math.floor(
+      (utc2 - utc1) / 864e5
+      /** 1000 * 60 * 60 * 24*/
+    );
+  }
+
+  const ConvertStepUnitToMinutes = (step) => {
+    const unit = step.slice(-1);
+    const value = parseInt(step.slice(0, -1), 10);
+    if (Number.isNaN(value) || !Number.isFinite(value) || value < 0) {
+      throw new FSRSValidationError(`Invalid step value: ${step}`);
+    }
+    switch (unit) {
+      case "m":
+        return value;
+      case "h":
+        return value * 60;
+      case "d":
+        return value * 1440;
+      default:
+        throw new FSRSValidationError(
+          `Invalid step unit: ${step}, expected m/h/d`
+        );
+    }
+  };
+  const BasicLearningStepsStrategy = (params, state, cur_step) => {
+    const learning_steps = state === State.Relearning || state === State.Review ? params.relearning_steps : params.learning_steps;
+    const steps_length = learning_steps.length;
+    if (steps_length === 0 || cur_step >= steps_length) return {};
+    const firstStep = learning_steps[0];
+    const toMinutes = ConvertStepUnitToMinutes;
+    const getAgainInterval = () => {
+      return toMinutes(firstStep);
+    };
+    const getHardInterval = () => {
+      if (steps_length === 1) return Math.round(toMinutes(firstStep) * 1.5);
+      const nextStep = learning_steps[1];
+      return Math.round((toMinutes(firstStep) + toMinutes(nextStep)) / 2);
+    };
+    const getStepInfo = (index) => {
+      if (index < 0 || index >= steps_length) {
+        return null;
+      } else {
+        return learning_steps[index];
+      }
+    };
+    const getGoodMinutes = (step) => {
+      return toMinutes(step);
+    };
+    const result = {};
+    const step_info = getStepInfo(Math.max(0, cur_step));
+    if (state === State.Review) {
+      result[Rating.Again] = {
+        scheduled_minutes: toMinutes(step_info),
+        next_step: 0
+      };
+      return result;
+    } else {
+      result[Rating.Again] = {
+        scheduled_minutes: getAgainInterval(),
+        next_step: 0
+      };
+      result[Rating.Hard] = {
+        scheduled_minutes: getHardInterval(),
+        next_step: cur_step
+      };
+      const next_info = getStepInfo(cur_step + 1);
+      if (next_info) {
+        const nextMin = getGoodMinutes(next_info);
+        if (nextMin) {
+          result[Rating.Good] = {
+            scheduled_minutes: Math.round(nextMin),
+            next_step: cur_step + 1
+          };
+        }
+      }
+    }
+    return result;
+  };
+
+  function DefaultInitSeedStrategy() {
+    const time = this.review_time.getTime();
+    const reps = this.current.reps;
+    const mul = this.current.difficulty * this.current.stability;
+    return `${time}_${reps}_${mul}`;
+  }
+  function GenSeedStrategyWithCardId(card_id_field) {
+    return function() {
+      var _a;
+      const card_id = (_a = Reflect.get(this.current, card_id_field)) != null ? _a : 0;
+      const reps = this.current.reps;
+      return String(card_id + reps || 0);
+    };
+  }
+
+  var StrategyMode = /* @__PURE__ */ ((StrategyMode2) => {
+    StrategyMode2["SCHEDULER"] = "Scheduler";
+    StrategyMode2["LEARNING_STEPS"] = "LearningSteps";
+    StrategyMode2["SEED"] = "Seed";
+    return StrategyMode2;
+  })(StrategyMode || {});
+
+  var __defProp$5 = Object.defineProperty;
+  var __defNormalProp$5 = (obj, key, value) => key in obj ? __defProp$5(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+  var __publicField$5 = (obj, key, value) => __defNormalProp$5(obj, typeof key !== "symbol" ? key + "" : key, value);
+  class AbstractScheduler {
+    // init
+    constructor(card, now, algorithm, strategies) {
+      __publicField$5(this, "last");
+      __publicField$5(this, "current");
+      __publicField$5(this, "review_time");
+      __publicField$5(this, "next", /* @__PURE__ */ new Map());
+      __publicField$5(this, "algorithm");
+      __publicField$5(this, "strategies");
+      __publicField$5(this, "elapsed_days", 0);
+      this.algorithm = algorithm;
+      this.last = TypeConvert.card(card);
+      this.current = TypeConvert.card(card);
+      this.review_time = TypeConvert.time(now);
+      this.strategies = strategies;
+      this.init();
+    }
+    checkGrade(grade) {
+      if (!Number.isFinite(grade) || grade < 1 || grade > 4) {
+        throw new FSRSValidationError(`Invalid grade "${grade}",expected 1-4`);
+      }
+    }
+    init() {
+      const { state, last_review } = this.current;
+      let interval = 0;
+      if (state !== State.New && last_review) {
+        interval = dateDiffInDays(last_review, this.review_time);
+      }
+      this.current.last_review = this.review_time;
+      this.elapsed_days = interval;
+      this.current.elapsed_days = interval;
+      this.current.reps += 1;
+      let seed_strategy = DefaultInitSeedStrategy;
+      if (this.strategies) {
+        const custom_strategy = this.strategies.get(StrategyMode.SEED);
+        if (custom_strategy) {
+          seed_strategy = custom_strategy;
+        }
+      }
+      this.algorithm.seed = seed_strategy.call(this);
+    }
+    preview() {
+      return {
+        [Rating.Again]: this.review(Rating.Again),
+        [Rating.Hard]: this.review(Rating.Hard),
+        [Rating.Good]: this.review(Rating.Good),
+        [Rating.Easy]: this.review(Rating.Easy),
+        [Symbol.iterator]: this.previewIterator.bind(this)
+      };
+    }
+    *previewIterator() {
+      for (const grade of Grades) {
+        yield this.review(grade);
+      }
+    }
+    review(grade) {
+      const { state } = this.last;
+      let item;
+      this.checkGrade(grade);
+      switch (state) {
+        case State.New:
+          item = this.newState(grade);
+          break;
+        case State.Learning:
+        case State.Relearning:
+          item = this.learningState(grade);
+          break;
+        case State.Review:
+          item = this.reviewState(grade);
+          break;
+      }
+      return item;
+    }
+    buildLog(rating) {
+      const { last_review, due, elapsed_days } = this.last;
+      return {
+        rating,
+        state: this.current.state,
+        due: last_review || due,
+        stability: this.current.stability,
+        difficulty: this.current.difficulty,
+        elapsed_days: this.elapsed_days,
+        last_elapsed_days: elapsed_days,
+        scheduled_days: this.current.scheduled_days,
+        learning_steps: this.current.learning_steps,
+        review: this.review_time
+      };
+    }
+  }
+
+  var __defProp$4 = Object.defineProperty;
+  var __defNormalProp$4 = (obj, key, value) => key in obj ? __defProp$4(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+  var __publicField$4 = (obj, key, value) => __defNormalProp$4(obj, typeof key !== "symbol" ? key + "" : key, value);
+  class Alea {
+    constructor(seed) {
+      __publicField$4(this, "c");
+      __publicField$4(this, "s0");
+      __publicField$4(this, "s1");
+      __publicField$4(this, "s2");
+      const mash = Mash();
+      this.c = 1;
+      this.s0 = mash(" ");
+      this.s1 = mash(" ");
+      this.s2 = mash(" ");
+      if (seed == null) seed = Date.now();
+      this.s0 -= mash(seed);
+      if (this.s0 < 0) this.s0 += 1;
+      this.s1 -= mash(seed);
+      if (this.s1 < 0) this.s1 += 1;
+      this.s2 -= mash(seed);
+      if (this.s2 < 0) this.s2 += 1;
+    }
+    next() {
+      const t = 2091639 * this.s0 + this.c * 23283064365386963e-26;
+      this.s0 = this.s1;
+      this.s1 = this.s2;
+      this.c = t | 0;
+      this.s2 = t - this.c;
+      return this.s2;
+    }
+    set state(state) {
+      this.c = state.c;
+      this.s0 = state.s0;
+      this.s1 = state.s1;
+      this.s2 = state.s2;
+    }
+    get state() {
+      return {
+        c: this.c,
+        s0: this.s0,
+        s1: this.s1,
+        s2: this.s2
+      };
+    }
+  }
+  function Mash() {
+    let n = 4022871197;
+    return function mash(data) {
+      data = String(data);
+      for (let i = 0; i < data.length; i++) {
+        n += data.charCodeAt(i);
+        let h = 0.02519603282416938 * n;
+        n = h >>> 0;
+        h -= n;
+        h *= n;
+        n = h >>> 0;
+        h -= n;
+        n += h * 4294967296;
+      }
+      return (n >>> 0) * 23283064365386963e-26;
+    };
+  }
+  function alea(seed) {
+    const xg = new Alea(seed);
+    const prng = () => xg.next();
+    prng.int32 = () => xg.next() * 4294967296 | 0;
+    prng.double = () => prng() + (prng() * 2097152 | 0) * 11102230246251565e-32;
+    prng.state = () => xg.state;
+    prng.importState = (state) => {
+      xg.state = state;
+      return prng;
+    };
+    return prng;
+  }
+
+  const version="5.4.2";
+
+  const default_request_retention = 0.9;
+  const default_maximum_interval = 36500;
+  const default_enable_fuzz = false;
+  const default_enable_short_term = true;
+  const default_learning_steps = Object.freeze([
+    "1m",
+    "10m"
+  ]);
+  const default_relearning_steps = Object.freeze([
+    "10m"
+  ]);
+  const FSRSVersion = `v${version} using FSRS-6.0`;
+  const S_MIN = 1e-3;
+  const S_MAX = 36500;
+  const INIT_S_MAX = 100;
+  const FSRS5_DEFAULT_DECAY = 0.5;
+  const FSRS6_DEFAULT_DECAY = 0.1542;
+  const default_w = Object.freeze([
+    0.212,
+    1.2931,
+    2.3065,
+    8.2956,
+    6.4133,
+    0.8334,
+    3.0194,
+    1e-3,
+    1.8722,
+    0.1666,
+    0.796,
+    1.4835,
+    0.0614,
+    0.2629,
+    1.6483,
+    0.6014,
+    1.8729,
+    0.5425,
+    0.0912,
+    0.0658,
+    FSRS6_DEFAULT_DECAY
+  ]);
+  const W17_W18_Ceiling = 2;
+  const CLAMP_PARAMETERS = (w17_w18_ceiling, enable_short_term = default_enable_short_term) => [
+    [S_MIN, INIT_S_MAX],
+    [S_MIN, INIT_S_MAX],
+    [S_MIN, INIT_S_MAX],
+    [S_MIN, INIT_S_MAX],
+    [1, 10],
+    [1e-3, 4],
+    [1e-3, 4],
+    [1e-3, 0.75],
+    [0, 4.5],
+    [0, 0.8],
+    [1e-3, 3.5],
+    [1e-3, 5],
+    [1e-3, 0.25],
+    [1e-3, 0.9],
+    [0, 4],
+    [0, 1],
+    [1, 6],
+    [0, w17_w18_ceiling],
+    [0, w17_w18_ceiling],
+    [
+      enable_short_term ? 0.01 : 0,
+      0.8
+    ],
+    [0.1, 0.8]
+  ];
+
+  const clipParameters = (parameters, numRelearningSteps, enableShortTerm = default_enable_short_term) => {
+    const clip = CLAMP_PARAMETERS(W17_W18_Ceiling, enableShortTerm).slice(
+      0,
+      parameters.length
+    );
+    if (Math.max(0, numRelearningSteps) > 1) {
+      const w11 = clamp(parameters[11] || 0, clip[11][0], clip[11][1]);
+      const w13 = clamp(parameters[13] || 0, clip[13][0], clip[13][1]);
+      const w14 = clamp(parameters[14] || 0, clip[14][0], clip[14][1]);
+      const value = -(Math.log(w11) + Math.log(Math.pow(2, w13) - 1) + w14 * 0.3) / numRelearningSteps;
+      const w17_w18_ceiling = clamp(
+        roundTo(Math.sqrt(Math.max(value, 0)), 8),
+        0.01,
+        W17_W18_Ceiling
+      );
+      if (clip[17]) clip[17] = [clip[17][0], w17_w18_ceiling];
+      if (clip[18]) clip[18] = [clip[18][0], w17_w18_ceiling];
+    }
+    return clip.map(
+      ([min, max], index) => clamp(parameters[index] || 0, min, max)
+    );
+  };
+  const checkParameters = (parameters) => {
+    const invalid = parameters.find((param) => !Number.isFinite(param));
+    if (invalid !== void 0) {
+      throw new FSRSValidationError(
+        `Non-finite or NaN value in parameters ${parameters}`
+      );
+    } else if (![17, 19, 21].includes(parameters.length)) {
+      throw new FSRSValidationError(
+        `Invalid parameter length: ${parameters.length}. Must be 17, 19 or 21 for FSRSv4, 5 and 6 respectively.`
+      );
+    }
+    return parameters;
+  };
+  const migrateParameters = (parameters, numRelearningSteps = 0, enableShortTerm = default_enable_short_term) => {
+    if (parameters === void 0) {
+      return [...default_w];
+    }
+    switch (parameters.length) {
+      case 21:
+        return clipParameters(
+          Array.from(parameters),
+          numRelearningSteps,
+          enableShortTerm
+        );
+      case 19:
+        console.debug("[FSRS-6]auto fill w from 19 to 21 length");
+        return clipParameters(
+          Array.from(parameters),
+          numRelearningSteps,
+          enableShortTerm
+        ).concat([0, FSRS5_DEFAULT_DECAY]);
+      case 17: {
+        const w = clipParameters(
+          Array.from(parameters),
+          numRelearningSteps,
+          enableShortTerm
+        );
+        w[4] = +(w[5] * 2 + w[4]).toFixed(8);
+        w[5] = +(Math.log(w[5] * 3 + 1) / 3).toFixed(8);
+        w[6] = +(w[6] + 0.5).toFixed(8);
+        console.debug("[FSRS-6]auto fill w from 17 to 21 length");
+        return w.concat([0, 0, 0, FSRS5_DEFAULT_DECAY]);
+      }
+      default:
+        console.warn("[FSRS]Invalid parameters length, using default parameters");
+        return [...default_w];
+    }
+  };
+  const generatorParameters = (props) => {
+    var _a, _b;
+    const learning_steps = Array.isArray(props == null ? void 0 : props.learning_steps) ? props.learning_steps : default_learning_steps;
+    const relearning_steps = Array.isArray(props == null ? void 0 : props.relearning_steps) ? props.relearning_steps : default_relearning_steps;
+    const enable_short_term = (_a = props == null ? void 0 : props.enable_short_term) != null ? _a : default_enable_short_term;
+    const w = migrateParameters(
+      props == null ? void 0 : props.w,
+      relearning_steps.length,
+      enable_short_term
+    );
+    return {
+      request_retention: (props == null ? void 0 : props.request_retention) || default_request_retention,
+      maximum_interval: (props == null ? void 0 : props.maximum_interval) || default_maximum_interval,
+      w,
+      enable_fuzz: (_b = props == null ? void 0 : props.enable_fuzz) != null ? _b : default_enable_fuzz,
+      enable_short_term,
+      learning_steps,
+      relearning_steps
+    };
+  };
+  function createEmptyCard(now, afterHandler) {
+    const emptyCard = {
+      due: now ? TypeConvert.time(now) : /* @__PURE__ */ new Date(),
+      stability: 0,
+      difficulty: 0,
+      elapsed_days: 0,
+      scheduled_days: 0,
+      reps: 0,
+      lapses: 0,
+      learning_steps: 0,
+      state: State.New,
+      last_review: void 0
+    };
+    if (afterHandler && typeof afterHandler === "function") {
+      return afterHandler(emptyCard);
+    } else {
+      return emptyCard;
+    }
+  }
+
+  var __defProp$3 = Object.defineProperty;
+  var __defNormalProp$3 = (obj, key, value) => key in obj ? __defProp$3(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+  var __publicField$3 = (obj, key, value) => __defNormalProp$3(obj, typeof key !== "symbol" ? key + "" : key, value);
+  const computeDecayFactor = (decayOrParams) => {
+    const decay = typeof decayOrParams === "number" ? -decayOrParams : -decayOrParams[20];
+    const factor = Math.exp(Math.pow(decay, -1) * Math.log(0.9)) - 1;
+    return { decay, factor: roundTo(factor, 8) };
+  };
+  function forgetting_curve(decayOrParams, elapsed_days, stability) {
+    const { decay, factor } = computeDecayFactor(decayOrParams);
+    return roundTo(Math.pow(1 + factor * elapsed_days / stability, decay), 8);
+  }
+  class FSRSAlgorithm {
+    constructor(params) {
+      __publicField$3(this, "param");
+      __publicField$3(this, "intervalModifier");
+      __publicField$3(this, "_seed");
+      __publicField$3(this, "prepare_parameters", (params) => {
+        const generated = generatorParameters(params);
+        generated.w = clipParameters(
+          Array.from(generated.w),
+          generated.relearning_steps.length,
+          generated.enable_short_term
+        );
+        return generated;
+      });
+      /**
+       * The formula used is :
+       * $$R(t,S) = (1 + \text{FACTOR} \times \frac{t}{9 \cdot S})^{\text{DECAY}}$$
+       * @param {number} elapsed_days t days since the last review
+       * @param {number} stability Stability (interval when R=90%)
+       * @return {number} r Retrievability (probability of recall)
+       */
+      __publicField$3(this, "forgetting_curve");
+      this.param = new Proxy(
+        this.prepare_parameters(params),
+        this.params_handler_proxy()
+      );
+      this.intervalModifier = this.calculate_interval_modifier(
+        this.param.request_retention
+      );
+      this.forgetting_curve = forgetting_curve.bind(this, this.param.w);
+    }
+    get interval_modifier() {
+      return this.intervalModifier;
+    }
+    set seed(seed) {
+      this._seed = seed;
+    }
+    /**
+     * @see https://github.com/open-spaced-repetition/fsrs4anki/wiki/The-Algorithm#fsrs-5
+     *
+     * The formula used is: $$I(r,s) = (r^{\frac{1}{DECAY}} - 1) / FACTOR \times s$$
+     * @param request_retention 0<request_retention<=1,Requested retention rate
+     * @throws {Error} Requested retention rate should be in the range (0,1]
+     */
+    calculate_interval_modifier(request_retention) {
+      if (request_retention <= 0 || request_retention > 1) {
+        throw new FSRSValidationError(
+          "Requested retention rate should be in the range (0,1]"
+        );
+      }
+      const { decay, factor } = computeDecayFactor(this.param.w);
+      return roundTo((Math.pow(request_retention, 1 / decay) - 1) / factor, 8);
+    }
+    /**
+     * Get the parameters of the algorithm.
+     */
+    get parameters() {
+      return this.param;
+    }
+    /**
+     * Set the parameters of the algorithm.
+     * @param params Partial<FSRSParameters>
+     */
+    set parameters(params) {
+      this.update_parameters(params);
+    }
+    params_handler_proxy() {
+      const _this = this;
+      return {
+        set: function(target, prop, value) {
+          if (prop === "request_retention" && Number.isFinite(value)) {
+            _this.intervalModifier = _this.calculate_interval_modifier(
+              Number(value)
+            );
+          } else if (prop === "w") {
+            value = migrateParameters(
+              value,
+              target.relearning_steps.length,
+              target.enable_short_term
+            );
+            value = clipParameters(
+              Array.from(value),
+              target.relearning_steps.length,
+              target.enable_short_term
+            );
+            _this.forgetting_curve = forgetting_curve.bind(this, value);
+            _this.intervalModifier = _this.calculate_interval_modifier(
+              Number(target.request_retention)
+            );
+          }
+          Reflect.set(target, prop, value);
+          return true;
+        }
+      };
+    }
+    update_parameters(params) {
+      const _params = this.prepare_parameters(params);
+      for (const key in _params) {
+        const paramKey = key;
+        this.param[paramKey] = _params[paramKey];
+      }
+    }
+    /**
+       * The formula used is :
+       * $$ S_0(G) = w_{G-1}$$
+       * $$S_0 = \max \lbrace S_0,0.1\rbrace $$
+    
+       * @param g Grade (rating at Anki) [1.again,2.hard,3.good,4.easy]
+       * @return Stability (interval when R=90%)
+       */
+    init_stability(g) {
+      return Math.max(this.param.w[g - 1], 0.1);
+    }
+    /**
+     * The formula used is :
+     * $$D_0(G) = w_4 - e^{(G-1) \cdot w_5} + 1 $$
+     * $$D_0 = \min \lbrace \max \lbrace D_0(G),1 \rbrace,10 \rbrace$$
+     * where the $$D_0(1)=w_4$$ when the first rating is good.
+     *
+     * @param {Grade} g Grade (rating at Anki) [1.again,2.hard,3.good,4.easy]
+     * @return {number} Difficulty $$D \in [1,10]$$
+     */
+    init_difficulty(g) {
+      const w = this.param.w;
+      const d = w[4] - Math.exp((g - 1) * w[5]) + 1;
+      return roundTo(d, 8);
+    }
+    /**
+     * If fuzzing is disabled or ivl is less than 2.5, it returns the original interval.
+     * @param {number} ivl - The interval to be fuzzed.
+     * @param {number} elapsed_days t days since the last review
+     * @return {number} - The fuzzed interval.
+     **/
+    apply_fuzz(ivl, elapsed_days) {
+      if (!this.param.enable_fuzz || ivl < 2.5) return Math.round(ivl);
+      const generator = alea(this._seed);
+      const fuzz_factor = generator();
+      const { min_ivl, max_ivl } = get_fuzz_range(
+        ivl,
+        elapsed_days,
+        this.param.maximum_interval
+      );
+      return Math.floor(fuzz_factor * (max_ivl - min_ivl + 1) + min_ivl);
+    }
+    /**
+     *   @see The formula used is : {@link FSRSAlgorithm.calculate_interval_modifier}
+     *   @param {number} s - Stability (interval when R=90%)
+     *   @param {number} elapsed_days t days since the last review
+     */
+    next_interval(s, elapsed_days) {
+      const newInterval = Math.min(
+        Math.max(1, Math.round(s * this.intervalModifier)),
+        this.param.maximum_interval
+      );
+      return this.apply_fuzz(newInterval, elapsed_days);
+    }
+    /**
+     * @see https://github.com/open-spaced-repetition/fsrs4anki/issues/697
+     */
+    linear_damping(delta_d, old_d) {
+      return roundTo(delta_d * (10 - old_d) / 9, 8);
+    }
+    /**
+     * The formula used is :
+     * $$\text{delta}_d = -w_6 \cdot (g - 3)$$
+     * $$\text{next}_d = D + \text{linear damping}(\text{delta}_d , D)$$
+     * $$D^\prime(D,R) = w_7 \cdot D_0(4) +(1 - w_7) \cdot \text{next}_d$$
+     * @param {number} d Difficulty $$D \in [1,10]$$
+     * @param {Grade} g Grade (rating at Anki) [1.again,2.hard,3.good,4.easy]
+     * @return {number} $$\text{next}_D$$
+     */
+    next_difficulty(d, g) {
+      const delta_d = -this.param.w[6] * (g - 3);
+      const next_d = d + this.linear_damping(delta_d, d);
+      return clamp(
+        this.mean_reversion(this.init_difficulty(Rating.Easy), next_d),
+        1,
+        10
+      );
+    }
+    /**
+     * The formula used is :
+     * $$w_7 \cdot \text{init} +(1 - w_7) \cdot \text{current}$$
+     * @param {number} init $$w_2 : D_0(3) = w_2 + (R-2) \cdot w_3= w_2$$
+     * @param {number} current $$D - w_6 \cdot (R - 2)$$
+     * @return {number} difficulty
+     */
+    mean_reversion(init, current) {
+      const w = this.param.w;
+      return roundTo(w[7] * init + (1 - w[7]) * current, 8);
+    }
+    /**
+     * The formula used is :
+     * $$S^\prime_r(D,S,R,G) = S\cdot(e^{w_8}\cdot (11-D)\cdot S^{-w_9}\cdot(e^{w_{10}\cdot(1-R)}-1)\cdot w_{15}(\text{if} G=2) \cdot w_{16}(\text{if} G=4)+1)$$
+     * @param {number} d Difficulty D \in [1,10]
+     * @param {number} s Stability (interval when R=90%)
+     * @param {number} r Retrievability (probability of recall)
+     * @param {Grade} g Grade (Rating[0.again,1.hard,2.good,3.easy])
+     * @return {number} S^\prime_r new stability after recall
+     */
+    next_recall_stability(d, s, r, g) {
+      const w = this.param.w;
+      const hard_penalty = Rating.Hard === g ? w[15] : 1;
+      const easy_bound = Rating.Easy === g ? w[16] : 1;
+      return roundTo(
+        clamp(
+          s * (1 + Math.exp(w[8]) * (11 - d) * Math.pow(s, -w[9]) * (Math.exp((1 - r) * w[10]) - 1) * hard_penalty * easy_bound),
+          S_MIN,
+          36500
+        ),
+        8
+      );
+    }
+    /**
+     * The formula used is :
+     * $$S^\prime_f(D,S,R) = w_{11}\cdot D^{-w_{12}}\cdot ((S+1)^{w_{13}}-1) \cdot e^{w_{14}\cdot(1-R)}$$
+     * enable_short_term = true : $$S^\prime_f \in \min \lbrace \max \lbrace S^\prime_f,0.01\rbrace, \frac{S}{e^{w_{17} \cdot w_{18}}} \rbrace$$
+     * enable_short_term = false : $$S^\prime_f \in \min \lbrace \max \lbrace S^\prime_f,0.01\rbrace, S \rbrace$$
+     * @param {number} d Difficulty D \in [1,10]
+     * @param {number} s Stability (interval when R=90%)
+     * @param {number} r Retrievability (probability of recall)
+     * @return {number} S^\prime_f new stability after forgetting
+     */
+    next_forget_stability(d, s, r) {
+      const w = this.param.w;
+      return roundTo(
+        clamp(
+          w[11] * Math.pow(d, -w[12]) * (Math.pow(s + 1, w[13]) - 1) * Math.exp((1 - r) * w[14]),
+          S_MIN,
+          36500
+        ),
+        8
+      );
+    }
+    /**
+     * The formula used is :
+     * $$S^\prime_s(S,G) = S \cdot e^{w_{17} \cdot (G-3+w_{18})}$$
+     * @param {number} s Stability (interval when R=90%)
+     * @param {Grade} g Grade (Rating[0.again,1.hard,2.good,3.easy])
+     */
+    next_short_term_stability(s, g) {
+      const w = this.param.w;
+      const sinc = Math.pow(s, -w[19]) * Math.exp(w[17] * (g - 3 + w[18]));
+      const maskedSinc = g >= Rating.Hard ? Math.max(sinc, 1) : sinc;
+      return roundTo(clamp(s * maskedSinc, S_MIN, 36500), 8);
+    }
+    /**
+     * Calculates the next state of memory based on the current state, time elapsed, and grade.
+     *
+     * @param memory_state - The current state of memory, which can be null.
+     * @param t - The time elapsed since the last review.
+     * @param {Rating} g Grade (Rating[0.Manual,1.Again,2.Hard,3.Good,4.Easy])
+     * @param r - Optional retrievability value. If not provided, it will be calculated.
+     * @returns The next state of memory with updated difficulty and stability.
+     */
+    next_state(memory_state, t, g, r) {
+      const { difficulty: d, stability: s } = memory_state != null ? memory_state : {
+        difficulty: 0,
+        stability: 0
+      };
+      if (t < 0) {
+        throw new FSRSValidationError(`Invalid delta_t "${t}"`);
+      }
+      if (g < 0 || g > 4) {
+        throw new FSRSValidationError(`Invalid grade "${g}"`);
+      }
+      if (d === 0 && s === 0) {
+        return {
+          difficulty: clamp(this.init_difficulty(g), 1, 10),
+          stability: this.init_stability(g)
+        };
+      }
+      if (g === 0) {
+        return {
+          difficulty: d,
+          stability: s
+        };
+      }
+      if (d < 1 || s < S_MIN) {
+        throw new FSRSValidationError(
+          `Invalid memory state { difficulty: ${d}, stability: ${s} }`
+        );
+      }
+      const w = this.param.w;
+      r = typeof r === "number" ? r : this.forgetting_curve(t, s);
+      let new_s;
+      if (t === 0 && this.param.enable_short_term) {
+        new_s = this.next_short_term_stability(s, g);
+      } else if (g === 1) {
+        const s_after_fail = this.next_forget_stability(d, s, r);
+        let [w_17, w_18] = [0, 0];
+        if (this.param.enable_short_term) {
+          w_17 = w[17];
+          w_18 = w[18];
+        }
+        const next_s_min = s / Math.exp(w_17 * w_18);
+        new_s = clamp(roundTo(next_s_min, 8), S_MIN, s_after_fail);
+      } else {
+        new_s = this.next_recall_stability(d, s, r, g);
+      }
+      const new_d = this.next_difficulty(d, g);
+      return { difficulty: new_d, stability: new_s };
+    }
+  }
+
+  var __defProp$2 = Object.defineProperty;
+  var __defNormalProp$2 = (obj, key, value) => key in obj ? __defProp$2(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+  var __publicField$2 = (obj, key, value) => __defNormalProp$2(obj, key + "" , value);
+  class BasicScheduler extends AbstractScheduler {
+    constructor(card, now, algorithm, strategies) {
+      super(card, now, algorithm, strategies);
+      __publicField$2(this, "learningStepsStrategy");
+      let learningStepStrategy = BasicLearningStepsStrategy;
+      if (this.strategies) {
+        const custom_strategy = this.strategies.get(StrategyMode.LEARNING_STEPS);
+        if (custom_strategy) {
+          learningStepStrategy = custom_strategy;
+        }
+      }
+      this.learningStepsStrategy = learningStepStrategy;
+    }
+    getLearningInfo(card, grade) {
+      var _a, _b, _c, _d;
+      const parameters = this.algorithm.parameters;
+      card.learning_steps = card.learning_steps || 0;
+      const steps_strategy = this.learningStepsStrategy(
+        parameters,
+        card.state,
+        card.learning_steps
+      );
+      const scheduled_minutes = Math.max(
+        0,
+        (_b = (_a = steps_strategy[grade]) == null ? void 0 : _a.scheduled_minutes) != null ? _b : 0
+      );
+      const next_steps = Math.max(0, (_d = (_c = steps_strategy[grade]) == null ? void 0 : _c.next_step) != null ? _d : 0);
+      return {
+        scheduled_minutes,
+        next_steps
+      };
+    }
+    /**
+     * @description This function applies the learning steps based on the current card's state and grade.
+     */
+    applyLearningSteps(nextCard, grade, to_state) {
+      const { scheduled_minutes, next_steps } = this.getLearningInfo(
+        this.current,
+        grade
+      );
+      if (scheduled_minutes > 0 && scheduled_minutes < 1440) {
+        nextCard.learning_steps = next_steps;
+        nextCard.scheduled_days = 0;
+        nextCard.state = to_state;
+        nextCard.due = date_scheduler(
+          this.review_time,
+          Math.round(scheduled_minutes),
+          false
+          /** true:days false: minute */
+        );
+      } else {
+        nextCard.state = State.Review;
+        if (scheduled_minutes >= 1440) {
+          nextCard.learning_steps = next_steps;
+          nextCard.due = date_scheduler(
+            this.review_time,
+            Math.round(scheduled_minutes),
+            false
+            /** true:days false: minute */
+          );
+          nextCard.scheduled_days = Math.floor(scheduled_minutes / 1440);
+        } else {
+          nextCard.learning_steps = 0;
+          const interval = this.algorithm.next_interval(
+            nextCard.stability,
+            this.elapsed_days
+          );
+          nextCard.scheduled_days = interval;
+          nextCard.due = date_scheduler(this.review_time, interval, true);
+        }
+      }
+    }
+    newState(grade) {
+      const exist = this.next.get(grade);
+      if (exist) {
+        return exist;
+      }
+      const next = this.next_ds(this.elapsed_days, grade);
+      this.applyLearningSteps(next, grade, State.Learning);
+      const item = {
+        card: next,
+        log: this.buildLog(grade)
+      };
+      this.next.set(grade, item);
+      return item;
+    }
+    learningState(grade) {
+      const exist = this.next.get(grade);
+      if (exist) {
+        return exist;
+      }
+      const next = this.next_ds(this.elapsed_days, grade);
+      this.applyLearningSteps(
+        next,
+        grade,
+        this.last.state
+        /** Learning or Relearning */
+      );
+      const item = {
+        card: next,
+        log: this.buildLog(grade)
+      };
+      this.next.set(grade, item);
+      return item;
+    }
+    reviewState(grade) {
+      const exist = this.next.get(grade);
+      if (exist) {
+        return exist;
+      }
+      const interval = this.elapsed_days;
+      const retrievability = this.algorithm.forgetting_curve(
+        interval,
+        this.current.stability
+      );
+      const next_again = this.next_ds(interval, Rating.Again, retrievability);
+      const next_hard = this.next_ds(interval, Rating.Hard, retrievability);
+      const next_good = this.next_ds(interval, Rating.Good, retrievability);
+      const next_easy = this.next_ds(interval, Rating.Easy, retrievability);
+      this.next_interval(next_hard, next_good, next_easy, interval);
+      this.next_state(next_hard, next_good, next_easy);
+      this.applyLearningSteps(next_again, Rating.Again, State.Relearning);
+      next_again.lapses += 1;
+      const item_again = {
+        card: next_again,
+        log: this.buildLog(Rating.Again)
+      };
+      const item_hard = {
+        card: next_hard,
+        log: super.buildLog(Rating.Hard)
+      };
+      const item_good = {
+        card: next_good,
+        log: super.buildLog(Rating.Good)
+      };
+      const item_easy = {
+        card: next_easy,
+        log: super.buildLog(Rating.Easy)
+      };
+      this.next.set(Rating.Again, item_again);
+      this.next.set(Rating.Hard, item_hard);
+      this.next.set(Rating.Good, item_good);
+      this.next.set(Rating.Easy, item_easy);
+      return this.next.get(grade);
+    }
+    /**
+     * Review next_ds
+     */
+    next_ds(t, g, r) {
+      const next_state = this.algorithm.next_state(
+        {
+          difficulty: this.current.difficulty,
+          stability: this.current.stability
+        },
+        t,
+        g,
+        r
+      );
+      const card = TypeConvert.card(this.current);
+      card.difficulty = next_state.difficulty;
+      card.stability = next_state.stability;
+      return card;
+    }
+    /**
+     * Review next_interval
+     */
+    next_interval(next_hard, next_good, next_easy, interval) {
+      let hard_interval, good_interval;
+      hard_interval = this.algorithm.next_interval(next_hard.stability, interval);
+      good_interval = this.algorithm.next_interval(next_good.stability, interval);
+      hard_interval = Math.min(hard_interval, good_interval);
+      good_interval = Math.max(good_interval, hard_interval + 1);
+      const easy_interval = Math.max(
+        this.algorithm.next_interval(next_easy.stability, interval),
+        good_interval + 1
+      );
+      next_hard.scheduled_days = hard_interval;
+      next_hard.due = date_scheduler(this.review_time, hard_interval, true);
+      next_good.scheduled_days = good_interval;
+      next_good.due = date_scheduler(this.review_time, good_interval, true);
+      next_easy.scheduled_days = easy_interval;
+      next_easy.due = date_scheduler(this.review_time, easy_interval, true);
+    }
+    /**
+     * Review next_state
+     */
+    next_state(next_hard, next_good, next_easy) {
+      next_hard.state = State.Review;
+      next_hard.learning_steps = 0;
+      next_good.state = State.Review;
+      next_good.learning_steps = 0;
+      next_easy.state = State.Review;
+      next_easy.learning_steps = 0;
+    }
+  }
+
+  class LongTermScheduler extends AbstractScheduler {
+    newState(grade) {
+      const exist = this.next.get(grade);
+      if (exist) {
+        return exist;
+      }
+      this.current.scheduled_days = 0;
+      this.current.elapsed_days = 0;
+      const first_interval = 0;
+      const next_again = this.next_ds(first_interval, Rating.Again);
+      const next_hard = this.next_ds(first_interval, Rating.Hard);
+      const next_good = this.next_ds(first_interval, Rating.Good);
+      const next_easy = this.next_ds(first_interval, Rating.Easy);
+      this.next_interval(
+        next_again,
+        next_hard,
+        next_good,
+        next_easy,
+        first_interval
+      );
+      this.next_state(next_again, next_hard, next_good, next_easy);
+      this.update_next(next_again, next_hard, next_good, next_easy);
+      return this.next.get(grade);
+    }
+    next_ds(t, g, r) {
+      const next_state = this.algorithm.next_state(
+        {
+          difficulty: this.current.difficulty,
+          stability: this.current.stability
+        },
+        t,
+        g,
+        r
+      );
+      const card = TypeConvert.card(this.current);
+      card.difficulty = next_state.difficulty;
+      card.stability = next_state.stability;
+      return card;
+    }
+    /**
+     * @see https://github.com/open-spaced-repetition/ts-fsrs/issues/98#issuecomment-2241923194
+     */
+    learningState(grade) {
+      return this.reviewState(grade);
+    }
+    reviewState(grade) {
+      const exist = this.next.get(grade);
+      if (exist) {
+        return exist;
+      }
+      const interval = this.elapsed_days;
+      const retrievability = this.algorithm.forgetting_curve(
+        interval,
+        this.current.stability
+      );
+      const next_again = this.next_ds(interval, Rating.Again, retrievability);
+      const next_hard = this.next_ds(interval, Rating.Hard, retrievability);
+      const next_good = this.next_ds(interval, Rating.Good, retrievability);
+      const next_easy = this.next_ds(interval, Rating.Easy, retrievability);
+      this.next_interval(next_again, next_hard, next_good, next_easy, interval);
+      this.next_state(next_again, next_hard, next_good, next_easy);
+      next_again.lapses += 1;
+      this.update_next(next_again, next_hard, next_good, next_easy);
+      return this.next.get(grade);
+    }
+    /**
+     * Review/New next_interval
+     */
+    next_interval(next_again, next_hard, next_good, next_easy, interval) {
+      let again_interval, hard_interval, good_interval, easy_interval;
+      again_interval = this.algorithm.next_interval(
+        next_again.stability,
+        interval
+      );
+      hard_interval = this.algorithm.next_interval(next_hard.stability, interval);
+      good_interval = this.algorithm.next_interval(next_good.stability, interval);
+      easy_interval = this.algorithm.next_interval(next_easy.stability, interval);
+      again_interval = Math.min(again_interval, hard_interval);
+      hard_interval = Math.max(hard_interval, again_interval + 1);
+      good_interval = Math.max(good_interval, hard_interval + 1);
+      easy_interval = Math.max(easy_interval, good_interval + 1);
+      next_again.scheduled_days = again_interval;
+      next_again.due = date_scheduler(this.review_time, again_interval, true);
+      next_hard.scheduled_days = hard_interval;
+      next_hard.due = date_scheduler(this.review_time, hard_interval, true);
+      next_good.scheduled_days = good_interval;
+      next_good.due = date_scheduler(this.review_time, good_interval, true);
+      next_easy.scheduled_days = easy_interval;
+      next_easy.due = date_scheduler(this.review_time, easy_interval, true);
+    }
+    /**
+     * Review/New next_state
+     */
+    next_state(next_again, next_hard, next_good, next_easy) {
+      next_again.state = State.Review;
+      next_again.learning_steps = 0;
+      next_hard.state = State.Review;
+      next_hard.learning_steps = 0;
+      next_good.state = State.Review;
+      next_good.learning_steps = 0;
+      next_easy.state = State.Review;
+      next_easy.learning_steps = 0;
+    }
+    update_next(next_again, next_hard, next_good, next_easy) {
+      const item_again = {
+        card: next_again,
+        log: this.buildLog(Rating.Again)
+      };
+      const item_hard = {
+        card: next_hard,
+        log: super.buildLog(Rating.Hard)
+      };
+      const item_good = {
+        card: next_good,
+        log: super.buildLog(Rating.Good)
+      };
+      const item_easy = {
+        card: next_easy,
+        log: super.buildLog(Rating.Easy)
+      };
+      this.next.set(Rating.Again, item_again);
+      this.next.set(Rating.Hard, item_hard);
+      this.next.set(Rating.Good, item_good);
+      this.next.set(Rating.Easy, item_easy);
+    }
+  }
+
+  var __defProp$1 = Object.defineProperty;
+  var __defProps$1 = Object.defineProperties;
+  var __getOwnPropDescs$1 = Object.getOwnPropertyDescriptors;
+  var __getOwnPropSymbols$1 = Object.getOwnPropertySymbols;
+  var __hasOwnProp$1 = Object.prototype.hasOwnProperty;
+  var __propIsEnum$1 = Object.prototype.propertyIsEnumerable;
+  var __defNormalProp$1 = (obj, key, value) => key in obj ? __defProp$1(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+  var __spreadValues$1 = (a, b) => {
+    for (var prop in b || (b = {}))
+      if (__hasOwnProp$1.call(b, prop))
+        __defNormalProp$1(a, prop, b[prop]);
+    if (__getOwnPropSymbols$1)
+      for (var prop of __getOwnPropSymbols$1(b)) {
+        if (__propIsEnum$1.call(b, prop))
+          __defNormalProp$1(a, prop, b[prop]);
+      }
+    return a;
+  };
+  var __spreadProps$1 = (a, b) => __defProps$1(a, __getOwnPropDescs$1(b));
+  var __publicField$1 = (obj, key, value) => __defNormalProp$1(obj, key + "" , value);
+  class Reschedule {
+    /**
+     * Creates an instance of the `Reschedule` class.
+     * @param fsrs - An instance of the FSRS class used for scheduling.
+     */
+    constructor(fsrs) {
+      __publicField$1(this, "fsrs");
+      this.fsrs = fsrs;
+    }
+    /**
+     * Replays a review for a card and determines the next review date based on the given rating.
+     * @param card - The card being reviewed.
+     * @param reviewed - The date the card was reviewed.
+     * @param rating - The grade given to the card during the review.
+     * @returns A `RecordLogItem` containing the updated card and review log.
+     */
+    replay(card, reviewed, rating) {
+      return this.fsrs.next(card, reviewed, rating);
+    }
+    /**
+     * Processes a manual review for a card, allowing for custom state, stability, difficulty, and due date.
+     * @param card - The card being reviewed.
+     * @param state - The state of the card after the review.
+     * @param reviewed - The date the card was reviewed.
+     * @param elapsed_days - The number of days since the last review.
+     * @param stability - (Optional) The stability of the card.
+     * @param difficulty - (Optional) The difficulty of the card.
+     * @param due - (Optional) The due date for the next review.
+     * @returns A `RecordLogItem` containing the updated card and review log.
+     * @throws Will throw an error if the state or due date is not provided when required.
+     */
+    handleManualRating(card, state, reviewed, elapsed_days, stability, difficulty, due) {
+      if (typeof state === "undefined") {
+        throw new FSRSValidationError(
+          "reschedule: state is required for manual rating"
+        );
+      }
+      let log;
+      let next_card;
+      if (state === State.New) {
+        log = {
+          rating: Rating.Manual,
+          state,
+          due: due != null ? due : reviewed,
+          stability: card.stability,
+          difficulty: card.difficulty,
+          elapsed_days,
+          last_elapsed_days: card.elapsed_days,
+          scheduled_days: card.scheduled_days,
+          learning_steps: card.learning_steps,
+          review: reviewed
+        };
+        next_card = createEmptyCard(reviewed);
+        next_card.last_review = reviewed;
+      } else {
+        if (typeof due === "undefined") {
+          throw new FSRSValidationError(
+            "reschedule: due is required for manual rating"
+          );
+        }
+        const scheduled_days = date_diff(due, reviewed, "days");
+        log = {
+          rating: Rating.Manual,
+          state: card.state,
+          due: card.last_review || card.due,
+          stability: card.stability,
+          difficulty: card.difficulty,
+          elapsed_days,
+          last_elapsed_days: card.elapsed_days,
+          scheduled_days: card.scheduled_days,
+          learning_steps: card.learning_steps,
+          review: reviewed
+        };
+        next_card = __spreadProps$1(__spreadValues$1({}, card), {
+          state,
+          due,
+          last_review: reviewed,
+          stability: stability || card.stability,
+          difficulty: difficulty || card.difficulty,
+          elapsed_days,
+          scheduled_days,
+          reps: card.reps + 1
+        });
+      }
+      return { card: next_card, log };
+    }
+    /**
+     * Reschedules a card based on its review history.
+     *
+     * @param current_card - The card to be rescheduled.
+     * @param reviews - An array of review history objects.
+     * @returns An array of record log items representing the rescheduling process.
+     */
+    reschedule(current_card, reviews) {
+      const collections = [];
+      let cur_card = createEmptyCard(current_card.due);
+      for (const review of reviews) {
+        let item;
+        review.review = TypeConvert.time(review.review);
+        if (review.rating === Rating.Manual) {
+          let interval = 0;
+          if (cur_card.state !== State.New && cur_card.last_review) {
+            interval = date_diff(review.review, cur_card.last_review, "days");
+          }
+          item = this.handleManualRating(
+            cur_card,
+            review.state,
+            review.review,
+            interval,
+            review.stability,
+            review.difficulty,
+            review.due ? TypeConvert.time(review.due) : void 0
+          );
+        } else {
+          item = this.replay(cur_card, review.review, review.rating);
+        }
+        collections.push(item);
+        cur_card = item.card;
+      }
+      return collections;
+    }
+    calculateManualRecord(current_card, now, record_log_item, update_memory) {
+      if (!record_log_item) {
+        return null;
+      }
+      const { card: reschedule_card, log } = record_log_item;
+      const cur_card = TypeConvert.card(current_card);
+      if (cur_card.due.getTime() === reschedule_card.due.getTime()) {
+        return null;
+      }
+      cur_card.scheduled_days = date_diff(
+        reschedule_card.due,
+        cur_card.due,
+        "days"
+      );
+      return this.handleManualRating(
+        cur_card,
+        reschedule_card.state,
+        TypeConvert.time(now),
+        log.elapsed_days,
+        update_memory ? reschedule_card.stability : void 0,
+        update_memory ? reschedule_card.difficulty : void 0,
+        reschedule_card.due
+      );
+    }
+  }
+
+  var __defProp = Object.defineProperty;
+  var __defProps = Object.defineProperties;
+  var __getOwnPropDescs = Object.getOwnPropertyDescriptors;
+  var __getOwnPropSymbols = Object.getOwnPropertySymbols;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __propIsEnum = Object.prototype.propertyIsEnumerable;
+  var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+  var __spreadValues = (a, b) => {
+    for (var prop in b || (b = {}))
+      if (__hasOwnProp.call(b, prop))
+        __defNormalProp(a, prop, b[prop]);
+    if (__getOwnPropSymbols)
+      for (var prop of __getOwnPropSymbols(b)) {
+        if (__propIsEnum.call(b, prop))
+          __defNormalProp(a, prop, b[prop]);
+      }
+    return a;
+  };
+  var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
+  var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
+  function applyAfterHandler(value, afterHandler) {
+    return typeof afterHandler === "function" ? afterHandler(value) : value;
+  }
+  class FSRS extends FSRSAlgorithm {
+    constructor(param) {
+      super(param);
+      __publicField(this, "strategyHandler", /* @__PURE__ */ new Map());
+      __publicField(this, "Scheduler");
+      const { enable_short_term } = this.parameters;
+      this.Scheduler = enable_short_term ? BasicScheduler : LongTermScheduler;
+    }
+    params_handler_proxy() {
+      const _this = this;
+      return {
+        set: function(target, prop, value) {
+          if (prop === "request_retention" && Number.isFinite(value)) {
+            _this.intervalModifier = _this.calculate_interval_modifier(
+              Number(value)
+            );
+          } else if (prop === "enable_short_term") {
+            _this.Scheduler = value === true ? BasicScheduler : LongTermScheduler;
+          } else if (prop === "w") {
+            value = migrateParameters(
+              value,
+              target.relearning_steps.length,
+              target.enable_short_term
+            );
+            value = clipParameters(
+              Array.from(value),
+              target.relearning_steps.length,
+              target.enable_short_term
+            );
+            _this.forgetting_curve = forgetting_curve.bind(this, value);
+            _this.intervalModifier = _this.calculate_interval_modifier(
+              Number(target.request_retention)
+            );
+          }
+          Reflect.set(target, prop, value);
+          return true;
+        }
+      };
+    }
+    useStrategy(mode, handler) {
+      this.strategyHandler.set(mode, handler);
+      return this;
+    }
+    clearStrategy(mode) {
+      if (mode) {
+        this.strategyHandler.delete(mode);
+      } else {
+        this.strategyHandler.clear();
+      }
+      return this;
+    }
+    getScheduler(card, now) {
+      const schedulerStrategy = this.strategyHandler.get(
+        StrategyMode.SCHEDULER
+      );
+      const Scheduler = schedulerStrategy || this.Scheduler;
+      const instance = new Scheduler(card, now, this, this.strategyHandler);
+      return instance;
+    }
+    /**
+     * Display the collection of cards and logs for the four scenarios after scheduling the card at the current time.
+     * @param card Card to be processed
+     * @param now Current time or scheduled time
+     * @param afterHandler Convert the result to another type. (Optional)
+     * @example
+     * ```typescript
+     * const card: Card = createEmptyCard(new Date());
+     * const f = fsrs();
+     * const recordLog = f.repeat(card, new Date());
+     * ```
+     * @example
+     * ```typescript
+     * interface RevLogUnchecked
+     *   extends Omit<ReviewLog, "due" | "review" | "state" | "rating"> {
+     *   cid: string;
+     *   due: Date | number;
+     *   state: StateType;
+     *   review: Date | number;
+     *   rating: RatingType;
+     * }
+     *
+     * interface RepeatRecordLog {
+     *   card: CardUnChecked; //see method: createEmptyCard
+     *   log: RevLogUnchecked;
+     * }
+     *
+     * function repeatAfterHandler(recordLog: RecordLog) {
+     *     const record: { [key in Grade]: RepeatRecordLog } = {} as {
+     *       [key in Grade]: RepeatRecordLog;
+     *     };
+     *     for (const grade of Grades) {
+     *       record[grade] = {
+     *         card: {
+     *           ...(recordLog[grade].card as Card & { cid: string }),
+     *           due: recordLog[grade].card.due.getTime(),
+     *           state: State[recordLog[grade].card.state] as StateType,
+     *           last_review: recordLog[grade].card.last_review
+     *             ? recordLog[grade].card.last_review!.getTime()
+     *             : null,
+     *         },
+     *         log: {
+     *           ...recordLog[grade].log,
+     *           cid: (recordLog[grade].card as Card & { cid: string }).cid,
+     *           due: recordLog[grade].log.due.getTime(),
+     *           review: recordLog[grade].log.review.getTime(),
+     *           state: State[recordLog[grade].log.state] as StateType,
+     *           rating: Rating[recordLog[grade].log.rating] as RatingType,
+     *         },
+     *       };
+     *     }
+     *     return record;
+     * }
+     * const card: Card = createEmptyCard(new Date(), cardAfterHandler); //see method:  createEmptyCard
+     * const f = fsrs();
+     * const recordLog = f.repeat(card, new Date(), repeatAfterHandler);
+     * ```
+     */
+    repeat(card, now, afterHandler) {
+      const instance = this.getScheduler(card, now);
+      const recordLog = instance.preview();
+      return applyAfterHandler(recordLog, afterHandler);
+    }
+    /**
+     * Display the collection of cards and logs for the card scheduled at the current time, after applying a specific grade rating.
+     * @param card Card to be processed
+     * @param now Current time or scheduled time
+     * @param grade Rating of the review (Again, Hard, Good, Easy)
+     * @param afterHandler Convert the result to another type. (Optional)
+     * @example
+     * ```typescript
+     * const card: Card = createEmptyCard(new Date());
+     * const f = fsrs();
+     * const recordLogItem = f.next(card, new Date(), Rating.Again);
+     * ```
+     * @example
+     * ```typescript
+     * interface RevLogUnchecked
+     *   extends Omit<ReviewLog, "due" | "review" | "state" | "rating"> {
+     *   cid: string;
+     *   due: Date | number;
+     *   state: StateType;
+     *   review: Date | number;
+     *   rating: RatingType;
+     * }
+     *
+     * interface NextRecordLog {
+     *   card: CardUnChecked; //see method: createEmptyCard
+     *   log: RevLogUnchecked;
+     * }
+     *
+    function nextAfterHandler(recordLogItem: RecordLogItem) {
+      const recordItem = {
+        card: {
+          ...(recordLogItem.card as Card & { cid: string }),
+          due: recordLogItem.card.due.getTime(),
+          state: State[recordLogItem.card.state] as StateType,
+          last_review: recordLogItem.card.last_review
+            ? recordLogItem.card.last_review!.getTime()
+            : null,
+        },
+        log: {
+          ...recordLogItem.log,
+          cid: (recordLogItem.card as Card & { cid: string }).cid,
+          due: recordLogItem.log.due.getTime(),
+          review: recordLogItem.log.review.getTime(),
+          state: State[recordLogItem.log.state] as StateType,
+          rating: Rating[recordLogItem.log.rating] as RatingType,
+        },
+      };
+      return recordItem
+    }
+     * const card: Card = createEmptyCard(new Date(), cardAfterHandler); //see method:  createEmptyCard
+     * const f = fsrs();
+     * const recordLogItem = f.repeat(card, new Date(), Rating.Again, nextAfterHandler);
+     * ```
+     */
+    next(card, now, grade, afterHandler) {
+      const instance = this.getScheduler(card, now);
+      const g = TypeConvert.rating(grade);
+      if (g === Rating.Manual) {
+        throw new FSRSValidationError("Cannot review a manual rating");
+      }
+      const recordLogItem = instance.review(g);
+      return applyAfterHandler(recordLogItem, afterHandler);
+    }
+    /**
+     * Get the retrievability of the card
+     * @param card  Card to be processed
+     * @param now  Current time or scheduled time
+     * @param format  default:true , Convert the result to another type. (Optional)
+     * @returns  The retrievability of the card,if format is true, the result is a string, otherwise it is a number
+     */
+    get_retrievability(card, now, format = true) {
+      const processedCard = TypeConvert.card(card);
+      now = now ? TypeConvert.time(now) : /* @__PURE__ */ new Date();
+      const t = processedCard.state !== State.New ? Math.max(date_diff(now, processedCard.last_review, "days"), 0) : 0;
+      const r = processedCard.state !== State.New ? this.forgetting_curve(t, +processedCard.stability.toFixed(8)) : 0;
+      return format ? `${(r * 100).toFixed(2)}%` : r;
+    }
+    /**
+     *
+     * @param card Card to be processed
+     * @param log last review log
+     * @param afterHandler Convert the result to another type. (Optional)
+     * @example
+     * ```typescript
+     * const now = new Date();
+     * const f = fsrs();
+     * const emptyCardFormAfterHandler = createEmptyCard(now);
+     * const repeatFormAfterHandler = f.repeat(emptyCardFormAfterHandler, now);
+     * const { card, log } = repeatFormAfterHandler[Rating.Hard];
+     * const rollbackFromAfterHandler = f.rollback(card, log);
+     * ```
+     *
+     * @example
+     * ```typescript
+     * const now = new Date();
+     * const f = fsrs();
+     * const emptyCardFormAfterHandler = createEmptyCard(now, cardAfterHandler);  //see method: createEmptyCard
+     * const repeatFormAfterHandler = f.repeat(emptyCardFormAfterHandler, now, repeatAfterHandler); //see method: fsrs.repeat()
+     * const { card, log } = repeatFormAfterHandler[Rating.Hard];
+     * const rollbackFromAfterHandler = f.rollback(card, log, cardAfterHandler);
+     * ```
+     */
+    rollback(card, log, afterHandler) {
+      const processedCard = TypeConvert.card(card);
+      const processedLog = TypeConvert.review_log(log);
+      if (processedLog.rating === Rating.Manual) {
+        throw new FSRSValidationError("Cannot rollback a manual rating");
+      }
+      let last_due;
+      let last_review;
+      let last_lapses;
+      switch (processedLog.state) {
+        case State.New:
+          last_due = processedLog.due;
+          last_review = void 0;
+          last_lapses = 0;
+          break;
+        case State.Learning:
+        case State.Relearning:
+        case State.Review:
+          last_due = processedLog.review;
+          last_review = processedLog.due;
+          last_lapses = processedCard.lapses - (processedLog.rating === Rating.Again && processedLog.state === State.Review ? 1 : 0);
+          break;
+      }
+      const prevCard = __spreadProps(__spreadValues({}, processedCard), {
+        due: last_due,
+        stability: processedLog.stability,
+        difficulty: processedLog.difficulty,
+        elapsed_days: processedLog.last_elapsed_days,
+        scheduled_days: processedLog.scheduled_days,
+        reps: Math.max(0, processedCard.reps - 1),
+        lapses: Math.max(0, last_lapses),
+        learning_steps: processedLog.learning_steps,
+        state: processedLog.state,
+        last_review
+      });
+      return applyAfterHandler(prevCard, afterHandler);
+    }
+    /**
+     *
+     * @param card Card to be processed
+     * @param now Current time or scheduled time
+     * @param reset_count Should the review count information(reps,lapses) be reset. (Optional)
+     * @param afterHandler Convert the result to another type. (Optional)
+     * @example
+     * ```typescript
+     * const now = new Date();
+     * const f = fsrs();
+     * const emptyCard = createEmptyCard(now);
+     * const scheduling_cards = f.repeat(emptyCard, now);
+     * const { card, log } = scheduling_cards[Rating.Hard];
+     * const forgetCard = f.forget(card, new Date(), true);
+     * ```
+     *
+     * @example
+     * ```typescript
+     * interface RepeatRecordLog {
+     *   card: CardUnChecked; //see method: createEmptyCard
+     *   log: RevLogUnchecked; //see method: fsrs.repeat()
+     * }
+     *
+     * function forgetAfterHandler(recordLogItem: RecordLogItem): RepeatRecordLog {
+     *     return {
+     *       card: {
+     *         ...(recordLogItem.card as Card & { cid: string }),
+     *         due: recordLogItem.card.due.getTime(),
+     *         state: State[recordLogItem.card.state] as StateType,
+     *         last_review: recordLogItem.card.last_review
+     *           ? recordLogItem.card.last_review!.getTime()
+     *           : null,
+     *       },
+     *       log: {
+     *         ...recordLogItem.log,
+     *         cid: (recordLogItem.card as Card & { cid: string }).cid,
+     *         due: recordLogItem.log.due.getTime(),
+     *         review: recordLogItem.log.review.getTime(),
+     *         state: State[recordLogItem.log.state] as StateType,
+     *         rating: Rating[recordLogItem.log.rating] as RatingType,
+     *       },
+     *     };
+     * }
+     * const now = new Date();
+     * const f = fsrs();
+     * const emptyCardFormAfterHandler = createEmptyCard(now, cardAfterHandler); //see method:  createEmptyCard
+     * const repeatFormAfterHandler = f.repeat(emptyCardFormAfterHandler, now, repeatAfterHandler); //see method: fsrs.repeat()
+     * const { card } = repeatFormAfterHandler[Rating.Hard];
+     * const forgetFromAfterHandler = f.forget(card, date_scheduler(now, 1, true), false, forgetAfterHandler);
+     * ```
+     */
+    forget(card, now, reset_count = false, afterHandler) {
+      const processedCard = TypeConvert.card(card);
+      now = TypeConvert.time(now);
+      const scheduled_days = processedCard.state === State.New ? 0 : date_diff(now, processedCard.due, "days");
+      const forget_log = {
+        rating: Rating.Manual,
+        state: processedCard.state,
+        due: processedCard.due,
+        stability: processedCard.stability,
+        difficulty: processedCard.difficulty,
+        elapsed_days: 0,
+        last_elapsed_days: processedCard.elapsed_days,
+        scheduled_days,
+        learning_steps: processedCard.learning_steps,
+        review: now
+      };
+      const forget_card = __spreadProps(__spreadValues({}, processedCard), {
+        due: now,
+        stability: 0,
+        difficulty: 0,
+        elapsed_days: 0,
+        scheduled_days: 0,
+        reps: reset_count ? 0 : processedCard.reps,
+        lapses: reset_count ? 0 : processedCard.lapses,
+        learning_steps: 0,
+        state: State.New,
+        last_review: processedCard.last_review
+      });
+      const recordLogItem = { card: forget_card, log: forget_log };
+      return applyAfterHandler(recordLogItem, afterHandler);
+    }
+    /**
+     * Reschedules the current card and returns the rescheduled collections and reschedule item.
+     *
+     * @template T - The type of the record log item.
+     * @param {CardInput | Card} current_card - The current card to be rescheduled.
+     * @param {Array<FSRSHistory>} reviews - The array of FSRSHistory objects representing the reviews.
+     * @param {Partial<RescheduleOptions<T>>} options - The optional reschedule options.
+     * @returns {IReschedule<T>} - The rescheduled collections and reschedule item.
+     *
+     * @example
+     * ```typescript
+     * const f = fsrs()
+     * const grades: Grade[] = [Rating.Good, Rating.Good, Rating.Good, Rating.Good]
+     * const reviews_at = [
+     *   new Date(2024, 8, 13),
+     *   new Date(2024, 8, 13),
+     *   new Date(2024, 8, 17),
+     *   new Date(2024, 8, 28),
+     * ]
+     *
+     * const reviews: FSRSHistory[] = []
+     * for (let i = 0; i < grades.length; i++) {
+     *   reviews.push({
+     *     rating: grades[i],
+     *     review: reviews_at[i],
+     *   })
+     * }
+     *
+     * const results_short = scheduler.reschedule(
+     *   createEmptyCard(),
+     *   reviews,
+     *   {
+     *     skipManual: false,
+     *   }
+     * )
+     * console.log(results_short)
+     * ```
+     */
+    reschedule(current_card, reviews = [], options = {}) {
+      const {
+        recordLogHandler,
+        reviewsOrderBy,
+        skipManual = true,
+        now = /* @__PURE__ */ new Date(),
+        update_memory_state: updateMemoryState = false
+      } = options;
+      if (reviewsOrderBy && typeof reviewsOrderBy === "function") {
+        reviews.sort(reviewsOrderBy);
+      }
+      if (skipManual) {
+        reviews = reviews.filter((review) => review.rating !== Rating.Manual);
+      }
+      const rescheduleSvc = new Reschedule(this);
+      const collections = rescheduleSvc.reschedule(
+        options.first_card || createEmptyCard(),
+        reviews
+      );
+      const len = collections.length;
+      const cur_card = TypeConvert.card(current_card);
+      const manual_item = rescheduleSvc.calculateManualRecord(
+        cur_card,
+        now,
+        len ? collections[len - 1] : void 0,
+        updateMemoryState
+      );
+      return {
+        collections: typeof recordLogHandler === "function" ? collections.map(recordLogHandler) : collections,
+        reschedule_item: manual_item ? applyAfterHandler(manual_item, recordLogHandler) : null
+      };
+    }
+  }
+  const fsrs = (params) => {
+    return new FSRS(params || {});
+  };
+
+  exports.AbstractScheduler = AbstractScheduler;
+  exports.BasicLearningStepsStrategy = BasicLearningStepsStrategy;
+  exports.CLAMP_PARAMETERS = CLAMP_PARAMETERS;
+  exports.ConvertStepUnitToMinutes = ConvertStepUnitToMinutes;
+  exports.DefaultInitSeedStrategy = DefaultInitSeedStrategy;
+  exports.FSRS = FSRS;
+  exports.FSRS5_DEFAULT_DECAY = FSRS5_DEFAULT_DECAY;
+  exports.FSRS6_DEFAULT_DECAY = FSRS6_DEFAULT_DECAY;
+  exports.FSRSAlgorithm = FSRSAlgorithm;
+  exports.FSRSVersion = FSRSVersion;
+  exports.GenSeedStrategyWithCardId = GenSeedStrategyWithCardId;
+  exports.Grades = Grades;
+  exports.INIT_S_MAX = INIT_S_MAX;
+  exports.Rating = Rating;
+  exports.S_MAX = S_MAX;
+  exports.S_MIN = S_MIN;
+  exports.State = State;
+  exports.StrategyMode = StrategyMode;
+  exports.TypeConvert = TypeConvert;
+  exports.W17_W18_Ceiling = W17_W18_Ceiling;
+  exports.checkParameters = checkParameters;
+  exports.clamp = clamp;
+  exports.clipParameters = clipParameters;
+  exports.computeDecayFactor = computeDecayFactor;
+  exports.createEmptyCard = createEmptyCard;
+  exports.dateDiffInDays = dateDiffInDays;
+  exports.date_diff = date_diff;
+  exports.date_scheduler = date_scheduler;
+  exports.default_enable_fuzz = default_enable_fuzz;
+  exports.default_enable_short_term = default_enable_short_term;
+  exports.default_learning_steps = default_learning_steps;
+  exports.default_maximum_interval = default_maximum_interval;
+  exports.default_relearning_steps = default_relearning_steps;
+  exports.default_request_retention = default_request_retention;
+  exports.default_w = default_w;
+  exports.fixDate = fixDate;
+  exports.fixRating = fixRating;
+  exports.fixState = fixState;
+  exports.forgetting_curve = forgetting_curve;
+  exports.formatDate = formatDate;
+  exports.fsrs = fsrs;
+  exports.generatorParameters = generatorParameters;
+  exports.get_fuzz_range = get_fuzz_range;
+  exports.migrateParameters = migrateParameters;
+  exports.roundTo = roundTo;
+  exports.show_diff_message = show_diff_message;
+
+}));
+
+
+</script>
+<script>
+'use strict';
+const $=(s,r=document)=>r.querySelector(s),app=$('#app'),TG=()=>window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData?Telegram.WebApp:null;
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const flat=s=>s.normalize('NFD').replace(/[\u0300-\u0307\u0309-\u036f]/g,'').replace(/u\u0308/g,'v').toLowerCase().replace(/[\s',]/g,'');
+const HZ=/[\u3400-\u9fff]/,shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6),hx=w=>[...w].map(c=>c.codePointAt(0).toString(16)).join('-');
+const plural=(n,a,b,c)=>{const m=n%10,h=n%100;return n+' '+(m===1&&h!==11?a:m>1&&m<5&&(h<12||h>14)?b:c)},slov=n=>plural(n,'слово','слова','слов');
+/* значки */
+const P={x:'M6 6l12 12M18 6L6 18',back:'M15 5l-7 7 7 7',check:'M5 12.5l4.6 4.6L19 7.5',plus:'M12 5v14M5 12h14',path:'M7 5.5a2 2 0 1 0 .01 0M17 18.5a2 2 0 1 0 .01 0M9.5 6.2H15a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h5.5',loop:'M5 12a7 7 0 0 1 12-4.9L19 9M19 12a7 7 0 0 1-12 4.9L5 15M19 5v4h-4M5 19v-4h4',words:'M5 6.8A2.3 2.3 0 0 1 7.3 4.5H19v12.6H7.3A2.3 2.3 0 0 0 5 19.4zM5 19.4h14M9 8.5h6',snd:'M4.5 9.7v4.6h3.2l4.3 3.7V6L7.7 9.7zM15.2 9.2a4 4 0 0 1 0 5.6M17.8 6.8a7.4 7.4 0 0 1 0 10.4',pen:'M4.5 19.5l1.2-4.6L16.2 4.4l3.4 3.4L9.1 18.3z',list:'M9 7h10M9 12h10M9 17h10M5 7h.01M5 12h.01M5 17h.01',search:'M11 5a6 6 0 1 0 .01 0M15.6 15.6L20 20',eye:'M3.5 12S6.5 6.5 12 6.5 20.5 12 20.5 12 17.5 17.5 12 17.5 3.5 12 3.5 12zM12 9.6a2.4 2.4 0 1 0 .01 0',puz:'M5 8.5h3.6a2.2 2.2 0 1 1 4.3 0H16.5v3.6a2.2 2.2 0 1 1 0 4.3V19.5H5z',cup:'M8 5h8v5a4 4 0 0 1-8 0zM8 6.5H5.2v1A3 3 0 0 0 8 10.500M16 6.500h2.800v1A3 3 0 0 1 16 10.500M12 14v3.500M8.500 19.500h7',bin:'M5.500 7.500h13M10 4.500h4M7 7.500l.8 12h8.400l.8-12',slow:'M12 4.500a7.500 7.500 0 1 0 .01 0M12 8v4l2.700 1.700'};
+const ic=(n,s=26,w=2.2)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+let W=[],WM=new Map(),IC={},SEN=[],AU='|';
+const pic=(n,s)=>IC[n]?`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 32 32" aria-hidden="true">${IC[n]}</svg>`:'';
+/* звук и вибрация */
+const hap=(t)=>{const h=TG()&&TG().HapticFeedback;if(!h)return;try{t==='ok'||t==='no'?h.notificationOccurred(t==='ok'?'success':'error'):t==='sel'?h.selectionChanged():h.impactOccurred(t||'light')}catch(e){}};
+let au=new Audio(),AC=null,seq=0;
+function pinSyl(p){const T='āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ',B='aeiouv';return (p.toLowerCase().match(/[a-zāáǎàēéěèīíǐìōóǒòūúǔùüǖǘǚǜ]+/g)||[]).flatMap(chunk=>split(chunk)).map(s=>{let t=5,o='';for(const c of s){const i=T.indexOf(c);if(i>=0){t=i%4+1;o+=B[i>>2]}else o+=c==='ü'?'v':c}return o+t})}
+const SY=/^(zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])?(iang|iong|uang|ueng|ang|eng|ing|ong|iao|ian|uai|uan|van|ai|ei|ao|ou|an|en|in|un|vn|er|ia|ie|iu|ua|uo|ui|ue|ve|a|o|e|i|u|v)(?![aeiouv])/,SY2=/^(zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])?(iang|iong|uang|ueng|ang|eng|ing|ong|iao|ian|uai|uan|van|ai|ei|ao|ou|an|en|in|un|vn|er|ia|ie|iu|ua|uo|ui|ue|ve|a|o|e|i|u|v)/;
+function split(ch){const base=[...ch].map(c=>flat(c)||c).join(''),out=[];let i=0;while(i<base.length){let m=base.slice(i).match(SY)||base.slice(i).match(SY2);let n=m?m[0].length:1;
+  if(m&&/[ng]$/.test(m[0])&&/^[aeiouv]/.test(base.slice(i+n)))n--;out.push(ch.slice(i,i+n));i+=n}return out}
+function playUrl(u,r){return new Promise(res=>{au.pause();au.muted=false;au.src=u;au.playbackRate=r||1;au.onended=()=>res(1);au.onerror=()=>res(0);const p=au.play();if(p)p.catch(()=>res(0))})}
+async function say(w,p,r){const my=++seq;if(AU.includes('|'+w+'|')){if(await playUrl('a/'+hx(w)+'.mp3',r))return}
+  if(my!==seq)return;for(const s of pinSyl(p||'')){if(my!==seq)return;if(!await playUrl('a/s/'+s.replace(/5$/,'5')+'.mp3',r)&&/5$/.test(s))await playUrl('a/s/'+s.replace('5','1')+'.mp3',r)}}
+function ding(ok){try{AC=AC||new (window.AudioContext||webkitAudioContext)();const n=AC.currentTime;(ok?[660,990]:[240,190]).forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,n+i*.09);g.gain.linearRampToValueAtTime(.13,n+i*.09+.012);g.gain.exponentialRampToValueAtTime(.001,n+i*.09+.28);o.connect(g).connect(AC.destination);o.start(n+i*.09);o.stop(n+i*.09+.3)})}catch(e){}}
+/* данные */
+const KEY='zh1';let S={l:[],w:[]};try{S=JSON.parse(localStorage.getItem(KEY))||S}catch(e){}
+const LS=()=>S.l.filter(x=>!x.x).sort((a,b)=>b.d-a.d),WS=l=>S.w.filter(x=>!x.x&&(!l||x.l===l)),lesson=i=>S.l.find(x=>x.i===i);
+let tSave;function save(...o){const n=Date.now();o.forEach(x=>x.u=n);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Память телефона заполнена')}clearTimeout(tSave);tSave=setTimeout(cloudPush,1500)}
+function merge(R){let ch=false;for(const k of['l','w']){const m=new Map(S[k].map(x=>[x.i,x]));for(const r of(R&&R[k])||[]){const m0=m.get(r.i);if(!m0){S[k].push(r);ch=true}else if((r.u||0)>(m0.u||0)){Object.keys(m0).forEach(q=>delete m0[q]);Object.assign(m0,r);ch=true}}}return ch}
+const CS=()=>TG()&&TG().isVersionAtLeast&&TG().isVersionAtLeast('6.9')?TG().CloudStorage:null,cs=(m,...a)=>new Promise(r=>{try{CS()[m](...a,(e,v)=>r(e?null:v))}catch(e){r(null)}});
+async function cloudPull(){if(!CS())return;const m=await cs('getItem','zh_n');const n=+String(m||'').split('.')[0];if(!n)return;const ks=[...Array(n)].map((_,i)=>'zh_'+i);let s='';for(let i=0;i<n;i+=50){const v=await cs('getItems',ks.slice(i,i+50));if(!v)return;ks.slice(i,i+50).forEach(k=>s+=v[k]||'')}try{if(merge(JSON.parse(s))){localStorage.setItem(KEY,JSON.stringify(S));return true}}catch(e){}}
+let pushing=false;async function cloudPush(){if(!CS()||pushing)return;pushing=true;await cloudPull();const s=JSON.stringify(S),n=Math.ceil(s.length/1300);if(n<1000){let ok=true;for(let i=0;i<n&&ok;i++)ok=await cs('setItem','zh_'+i,s.slice(i*1300,i*1300+1300))!==null;if(ok)await cs('setItem','zh_n',n+'.'+Date.now())}pushing=false}
+const F=FSRS.fsrs({request_retention:.9,enable_fuzz:true,enable_short_term:false}),now=()=>new Date();
+function grade(w,ok){const c=w.c||FSRS.createEmptyCard();if(ok&&w.c&&new Date(w.c.due)>now())return;const r=F.next(c,now(),ok?3:1).card;w.c=JSON.parse(JSON.stringify(r));save(w)}
+const due=()=>WS().filter(w=>w.c&&new Date(w.c.due)<=now()).sort((a,b)=>new Date(a.c.due)-new Date(b.c.due));
+/* словарь */
+const ALT={长:[['zhǎng','расти, старший']],行:[['háng','ряд, отрасль']],得:[['děi','надо, придется'],['dé','получать']],还:[['huán','возвращать']],了:[['liǎo','закончить, мочь']],地:[['dì','земля, место']],好:[['hào','любить, увлекаться']],只:[['zhī','штука (для животных)']],种:[['zhòng','сажать']],教:[['jiào','учение']],都:[['dū','столица']],着:[['zháo','касаться, попасть']],发:[['fà','волосы']],差:[['chāi','командировка']],干:[['gān','сухой']],为:[['wéi','являться, делать']],数:[['shǔ','считать'],['shù','число']],乐:[['yuè','музыка'],['lè','радость']],重:[['zhòng','тяжелый'],['chóng','снова']],空:[['kōng','пустой'],['kòng','свободное время']],大:[['dài','врач (в слове 大夫)']],谁:[['shéi','кто']]};
+const shard={};async function ced(w){const n=w.codePointAt(0)%64;if(!shard[n])shard[n]=fetch('c/'+n+'.json').then(r=>r.json()).catch(()=>{delete shard[n];return{}});return(await shard[n])[w]}
+async function look(w){const b=WM.get(w),o=[];if(b)o.push({w,p:b[1],r:b[2],k:b[4],e:b[2]?'':b[5]});for(const a of ALT[w]||[])if(!o.some(x=>x.p===a[0]))o.push({w,p:a[0],r:a[1],k:''});
+  if(!o.length)for(const[p,e]of await ced(w)||[])o.push({w,p,r:'',e,k:''});return o}
+async function cut(s){const out=[];let i=0;while(i<s.length){let n=1;for(let k=Math.min(6,s.length-i);k>1;k--){const t=s.slice(i,i+k);if(WM.has(t)||await ced(t)){n=k;break}}out.push(s.slice(i,i+n));i+=n}return out}
+async function parse(txt){const out=[],add=async(w,p,r)=>{if(out.some(x=>x.w===w))return;const o=await look(w);const d=o[0]||{w,p:'',r:'',k:''};const e={...d,alts:o.length>1?o:null};if(p){e.p=p;e.alts=null}if(r)e.r=r;out.push(e)};
+  for(const ln of txt.split(/[\n;；]+/)){if(!HZ.test(ln))continue;const runs=ln.match(/[\u3400-\u9fff]+/g),rest=ln.replace(/[\u3400-\u9fff]+/g,' ');const rus=(rest.match(/[а-яА-ЯёЁ][а-яА-ЯёЁ ,()\-]*/)||[''])[0].trim().replace(/^[\s\-]+|[\s,\-]+$/g,'').replace(/ё/g,'е'),pin=(rest.match(/[a-zāáǎàēéěèīíǐìōóǒòūúǔùüǖǘǚǜ' ]*[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ][a-zāáǎàēéěèīíǐìōóǒòūúǔùüǖǘǚǜ' ]*/i)||[''])[0].trim();
+    if(runs.length===1&&(rus||pin))await add(runs[0],pin,rus);else for(const r of runs)if(r.length<2||WM.has(r)||await ced(r))await add(r);else for(const c of await cut(r))await add(c)}
+  return out}
+function find(q){const f=flat(q),ru=/[а-я]/i.test(q),s=q.trim().toLowerCase().replace(/ё/g,'е');if(!f)return[];return W.map(d=>{let z=0;if(ru){const p=d[2].toLowerCase().split(/[ ,()]+/);z=d[2].toLowerCase()===s?4:p[0]===s?3:p.includes(s)?2:p.some(x=>x.startsWith(s))?1:0}else{const k=flat(d[1]);z=k===f?4:k.startsWith(f)?1:0}return[z,d]}).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]||a[1][3]-b[1][3]).slice(0,30).map(x=>x[1])}
+const SETS=[['Еда','cooked-rice','米饭 面条儿 饺子 鸡蛋 面包 肉 鱼 菜'],['Напитки','hot-beverage','水 茶 咖啡 牛奶 奶茶 啤酒 酒 绿茶'],['Семья','house-with-garden','爸爸 妈妈 哥哥 姐姐 弟弟 妹妹 爷爷 奶奶'],['Животные','panda','猫 狗 鸟 鱼 马 牛 羊 大熊猫'],['Дорога','automobile','飞机 火车 地铁 公交车 出租车 船 自行车 汽车'],['Город','cityscape','学校 医院 超市 银行 公园 饭店 酒店 机场'],['Погода','sun','太阳 雨 雪 风 春天 夏天 秋天 冬天'],['Вещи','backpack','手机 电脑 书 笔 伞 手表 书包 衣服'],['Действия','person-running','吃 喝 看 听 说 写 买 睡觉'],['Первые слова','waving-hand','你好 谢谢 再见 我 你 他 是 不']];
+/* уроки */
+const STG=(l)=>{const n=WS(l.i).length,g=Math.max(1,Math.ceil(n/7)),a=[];for(let i=0;i<g;i++)a.push({k:'new',g:i,of:g,t:g>1?'Новые слова '+(i+1):'Новые слова',c:'eye'});return a.concat([{k:'ear',t:'На слух',c:'snd'},{k:'mix',t:'Перевод',c:'puz'},{k:'pen',t:'Письмо',c:'pen'},{k:'all',t:'Проверка',c:'cup'}])};
+const sid=s=>s.k==='new'?'n'+s.g:s.k,curS=l=>{const a=STG(l);const i=a.findIndex(s=>!(l.s||[]).includes(sid(s)));return i<0?a.length:i};
+const col=l=>(S.l.filter(x=>x.d<l.d).length)%5;
+let view='path',popup=null,pos={};
+function render(){const y=pos[view]||0;app.innerHTML=(view==='path'?vPath():view==='rep'?vRep():vWords())+tabs();const s=$('.scr');if(s){s.scrollTop=y;s.onscroll=()=>{pos[view]=s.scrollTop;if(view==='path')headSync()}}if(view==='path')headSync(true)}
+function tabs(){const i={path:0,rep:1,words:2}[view],d=due().length;return`<nav class="tabs" aria-label="Разделы"><div class="gl"><i style="transform:translateX(${i*100}%)"></i>${[['path','path','Уроки'],['rep','loop','Повтор'],['words','words','Слова']].map(([k,c,t],n)=>`<button data-a="tab:${k}" class="${n===i?'on':''}">${ic(c,26)}${t}${k==='rep'&&d?`<span class="bdg">${d>99?99:d}</span>`:''}</button>`).join('')}</div><button class="add p" data-a="add" aria-label="Добавить слова">${ic('plus',30,2.6)}</button></nav>`}
+const GAP=136;let SEC=[];
+function vPath(){const L=LS();if(!L.length)return`<div class="scr"><div class="pg" style="justify-content:center;gap:22px"><div class="up" style="display:flex;justify-content:center;gap:16px;align-items:flex-end;padding-bottom:6px">${pic('teacup-without-handle',92)}${pic('panda',138)}${pic('books',92)}</div><h1 class="up" style="text-align:center">Какие слова<br>были на уроке?</h1><button class="btn p up" data-a="add">Добавить слова</button><button class="btn w p up" data-a="sets">Взять готовый набор</button></div></div>`;
+  const w=Math.min(480,innerWidth||430),top=150;let y=0,h='',first=true;SEC=[];const hh=118;
+  L.forEach((l,li)=>{const st=STG(l),cur=curS(l),ws=WS(l.i),pics=ws.filter(x=>x.k&&IC[x.k]);if(!ws.length&&0)return;const y0=y;if(!first){h+=`<div class="sep" style="position:absolute;left:0;right:0;top:${y+22}px">${esc(l.t)}</div>`;y+=128}
+    const pt=st.map((s,i)=>[w/2+Math.sin(i*1.05+(li%2?Math.PI:0)+.35)*w*.2,y+top-60+i*GAP]);let d='';pt.forEach((p,i)=>{if(!i)d='M'+p;else{const q=pt[i-1],m=(q[1]+p[1])/2;d+=`C${q[0]} ${m} ${p[0]} ${m} ${p}`}});
+    const seg=(n)=>{let o='';for(let i=0;i<=n&&i<pt.length;i++){const p=pt[i];if(!i)o='M'+p;else{const q=pt[i-1],m=(q[1]+p[1])/2;o+=`C${q[0]} ${m} ${p[0]} ${m} ${p}`}}return o};
+    const H=pt[pt.length-1][1]+92;
+    h+=`<div class="c${col(l)}"><svg class="ln" width="${w}" height="1" aria-hidden="true"><path d="${d}" fill="none" stroke="#E0E4EB" stroke-width="20" stroke-linecap="round"/>${cur?`<path d="${seg(Math.min(cur,st.length-1))}" fill="none" stroke="var(--cl)" stroke-width="20" stroke-linecap="round"/>`:''}</svg>`;
+    let pi=0;pt.forEach((p,i)=>{const done=i<cur,on=i===cur;const left=p[0]>w/2,ax=left?w*.17:w*.83;if(i%2===(li%2)&&pics.length&&pi<pics.length){const q=pics[pi++];h+=`<button class="art p" data-a="say:${q.i}" style="left:${ax}px;top:${p[1]+GAP/2-6}px">${pic(q.k,92)}<span class="zh">${esc(q.w)}</span></button>`}
+      h+=`<button class="nd p ${done?'done':on?'cur':''}" data-a="node:${l.i}:${i}:${Math.round(p[0])}:${Math.round(p[1])}" style="left:${p[0]}px;top:${p[1]}px" aria-label="${st[i].t}">${ic(done?'check':st[i].c,on?46:40,2.3)}</button>`;
+      if(on&&li===curL(L))h+=`<div class="lab" style="left:${p[0]}px;top:${p[1]-122}px">${esc(st[i].t)}</div>`});
+    h+='</div>';SEC.push([y0,l]);y=H;first=false});
+  return`<div class="scr" data-a="nopop"><div class="path" id="pt" style="margin-top:calc(var(--top) + ${hh+48}px);height:${y+170}px">${h}</div></div><header class="hd c${col(L[0])}" id="hd"></header>`}
+const curL=L=>{const i=L.findIndex(l=>curS(l)<STG(l).length);return i};
+let hdL=null;function headSync(f){const s=$('.scr'),h=$('#hd');if(!h||!s)return;let l=SEC[0]&&SEC[0][1];for(const[y,x]of SEC)if(s.scrollTop>y-60)l=x;if(!l||(!f&&hdL===l.i))return;hdL=l.i;h.className='hd c'+col(l);h.innerHTML=`<div class="t"><h1>${esc(l.t)}</h1><div class="zh">${WS(l.i).map(x=>esc(x.w)).join('&ensp;')}</div></div><button class="rb p" data-a="les:${l.i}" aria-label="Слова урока">${ic('list',28,2.4)}</button>`}
+function vRep(){const d=due(),all=WS().filter(w=>w.c),n=Math.min(d.length,20);const shown=(d.length?d:all).slice(0,5);
+  return`<div class="scr"><div class="pg"><h1 class="up">Повтор</h1><section class="big up">${WS().length?`<div style="display:flex;gap:8px;flex-wrap:wrap">${(shown.length?shown:WS().slice(0,5)).map(w=>`<span class="zh" style="background:#fff;color:var(--c);border-radius:20px;height:70px;min-width:70px;padding:0 14px;display:flex;align-items:center;justify-content:center;font-size:30px">${esc(w.w)}</span>`).join('')}</div>`:`<div style="align-self:center">${pic('owl',120)}</div>`}<h1>${!WS().length?'Сначала добавь слова':!all.length?'Пройди первый урок':d.length?'Пора вспомнить '+slov(d.length):'Все держится'}</h1>${!WS().length?`<button class="btn w p" data-a="add">Добавить</button>`:all.length?`<button class="btn w p" data-a="rep:all">${d.length?'Повторить':'Погонять все равно'}</button>`:`<button class="btn w p" data-a="tab:path">К уроку</button>`}</section>
+  <div class="g2">${[['pen','Письмо','pencil'],['ear','На слух','headphone'],['pairs','Пары','puzzle-piece'],['say','Фразы','speaking-head']].map(([k,t,c],i)=>`<button class="tile p up" style="animation-delay:${.06*i+.06}s" data-a="rep:${k}">${pic(c,76)}${t}</button>`).join('')}</div></div></div>`}
+let q='';function vWords(){return`<div class="scr"><div class="pg"><h1 class="up">Слова</h1><label class="fld up">${ic('search',24)}<input id="q" placeholder="Найти" value="${esc(q)}" autocomplete="off" autocapitalize="off" aria-label="Найти слово"></label><div id="wl" style="display:flex;flex-direction:column;gap:16px">${wl()}</div></div></div>`}
+function rowW(w){return`<button class="row" data-a="word:${w.i}"><span class="zh">${esc(w.w)}</span><span style="flex:1;min-width:0"><span class="py" style="font-size:18px">${esc(w.p)}</span><br>${esc(w.r)||'<span style="color:#B23A14">без перевода</span>'}</span>${w.k?pic(w.k,42):''}</button>`}
+function wl(){const f=flat(q),m=w=>!q||w.w.includes(q)||flat(w.p).startsWith(f)||w.r.toLowerCase().includes(q.toLowerCase());const o=LS().map(l=>{const a=WS(l.i).filter(m);return a.length?`<section class="c${col(l)}"><button class="p" data-a="les:${l.i}" style="font-size:20px;font-weight:800;letter-spacing:-.02em;padding:6px 4px 10px;display:flex;align-items:center;gap:8px;color:var(--c)">${esc(l.t)}</button><div class="card">${a.map(rowW).join('')}</div></section>`:''}).join('');return o||`<p style="text-align:center;color:var(--ink2);padding:40px 0;font-size:19px">${WS().length?'Такого слова нет':'Тут появятся слова с твоих уроков'}</p>`}
+/* листы */
+let sh=null;function sheet(html,o={}){closeSheet(true);const c=document.createElement('div');c.innerHTML=`<div class="dim" data-a="close"></div><div class="sh ${o.full?'full':''} ${o.c||''}" role="dialog">${html}</div>`;app.append(c);sh=c;drag($('.sh',c));back(()=>closeSheet())}
+function closeSheet(now){if(!sh)return;const c=sh;sh=null;back(null);if(now)return c.remove();document.activeElement&&document.activeElement.blur();$('.dim',c).classList.add('fo');$('.sh',c).classList.add('out');setTimeout(()=>c.remove(),290)}
+function drag(el){const h=$('.hh',el);if(!h)return;let y0,on=false,t0;h.onpointerdown=e=>{if(e.target.closest('button,input'))return;on=true;y0=e.clientY;t0=e.timeStamp;h.setPointerCapture(e.pointerId);el.style.animation='none';el.style.transition='none'};h.onpointermove=e=>{if(on)el.style.transform=`translateY(${Math.max((e.clientY-y0)*.2,e.clientY-y0)}px)`};h.onpointerup=h.onpointercancel=e=>{if(!on)return;on=false;const d=e.clientY-y0,v=d/Math.max(1,e.timeStamp-t0);if(d>el.offsetHeight*.25||v>.5){el.style.transition='transform .22s ease-in';el.style.transform='translateY(100%)';const c=sh;sh=null;back(null);$('.dim',c).classList.add('fo');setTimeout(()=>c.remove(),240)}else{el.style.transition='transform .45s var(--out)';el.style.transform=''}}}
+let bk=null;function back(f){const b=TG()&&TG().BackButton;if(!b)return;try{if(bk)b.offClick(bk);bk=f;if(f){b.onClick(f);b.show()}else b.hide()}catch(e){}}
+let tt;function toast(t){const o=$('.toast');o&&o.remove();const d=document.createElement('div');d.className='toast gl';d.textContent=t;app.append(d);clearTimeout(tt);tt=setTimeout(()=>d.remove(),2200)}
+const HH=(t,b='')=>`<div class="hh"><div style="display:flex;align-items:center;gap:12px"><h1 style="flex:1;font-size:28px">${t}</h1>${b}<button class="rb l p" data-a="close" aria-label="Закрыть">${ic('x',26,2.5)}</button></div></div>`;
+/* добавление */
+let A={items:[],to:'new',txt:''};
+function openAdd(to){A={items:[],to:to||'new',txt:'',sug:[]};sheet(HH('Слова с урока')+`<div class="bd"><textarea class="ta" id="ta" rows="3" placeholder="水 咖啡 朋友&#10;или shui, или вода" autocapitalize="off" autocomplete="off" spellcheck="false" aria-label="Слова"></textarea><div id="ar" style="display:flex;flex-direction:column;gap:10px"></div></div><div class="ft" id="af"></div>`,{full:1});drawAdd();setTimeout(()=>{const t=$('#ta');t&&t.focus()},480)}
+let pn=0;async function onType(v){A.txt=v;const my=++pn;if(HZ.test(v)){const r=await parse(v);if(my!==pn)return;const old=A.items;A.sug=[];A.items=[...old.filter(x=>x.m&&!r.some(y=>y.w===x.w)),...r.filter(y=>!(A.rm||[]).includes(y.w)).map(y=>{const o=old.find(x=>x.w===y.w);return o?{...y,p:o.pk?o.p:y.p,r:o.ed||o.pk?o.r:y.r,k:o.pk?o.k:y.k,ed:o.ed,pk:o.pk,m:o.m}:y})]}else A.sug=v.trim()?find(v):[];drawAdd()}
+function drawAdd(){const r=$('#ar'),f=$('#af');if(!r)return;const has=w=>WS().some(x=>x.w===w);
+  r.innerHTML=(A.sug||[]).map((d,i)=>`<button class="wd p" style="text-align:left;min-height:76px" data-a="sug:${i}"><span class="zh" style="font-size:32px;min-width:52px">${d[0]}</span><span style="flex:1"><span class="py" style="font-size:19px">${d[1]}</span><br>${esc(d[2]||d[5])}</span>${d[4]?pic(d[4],44):''}<span class="rb" style="width:44px;height:44px;background:var(--cl);color:var(--cd)">${ic(A.items.some(x=>x.w===d[0])?'check':'plus',24,2.6)}</span></button>`).join('')
+  +(A.sug&&A.sug.length?'':A.items.map((x,i)=>`<div class="wd" style="animation-delay:${Math.min(i,8)*.03}s">${x.k?pic(x.k,46):''}<span class="zh" style="font-size:32px;min-width:44px">${esc(x.w)}</span><span style="flex:1;min-width:0">${x.alts?`<span style="display:flex;gap:6px;flex-wrap:wrap">${x.alts.map((a,n)=>`<button class="p py" data-a="alt:${i}:${n}" style="font-size:17px;padding:6px 11px;border-radius:11px;${a.p===x.p&&(a.r===x.r||x.ed)?'background:var(--c);color:#fff':'background:var(--cl)'}">${esc(a.p)}</button>`).join('')}</span>`:x.p?`<span class="py" style="font-size:18px">${esc(x.p)}</span>`:''}<input data-ed="${i}" class="${x.r?'':'no'}" value="${esc(x.r)}" placeholder="${x.e?esc(x.e)+', впиши по-русски':'Впиши перевод'}" aria-label="Перевод ${esc(x.w)}">${has(x.w)?'<span style="font-size:15px;color:var(--ink2)">уже есть в словах</span>':''}</span><button class="p" data-a="rm:${i}" aria-label="Убрать" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#8A92A1">${ic('x',22,2.4)}</button></div>`).join(''))
+  +(!A.items.length&&!(A.sug||[]).length?(A.txt.trim()?`<p style="color:var(--ink2);padding:6px 4px">Не нашел. Попробуй иероглифами</p>`:setsH()):'');
+  const L=LS(),n=A.items.filter(x=>!has(x.w)).length;f.innerHTML=A.items.length?`${L.length?`<div style="display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -18px 12px;padding:0 18px">${[['new','Новый урок'],...L.slice(0,6).map(l=>[l.i,l.t])].map(([k,t])=>`<button class="chip p ${A.to===k?'on':''}" data-a="to:${k}">${esc(t)}</button>`).join('')}</div>`:''}<button class="btn p" data-a="saveadd" ${n?'':'disabled'}>${n?'Добавить '+slov(n):'Все уже есть'}</button>`:''}
+const setsH=()=>`<div style="font-size:20px;font-weight:800;letter-spacing:-.02em;margin:8px 4px 2px">Готовые наборы</div><div class="g2">${SETS.map((s,i)=>`<button class="tile p" style="padding:14px 16px;flex-direction:row;align-items:center;font-size:18px" data-a="set:${i}">${pic(s[1],44)}${s[0]}</button>`).join('')}</div>`;
+function commit(){const n=Date.now();let l=lesson(A.to);if(!l){const k=S.l.length?Math.max(0,...S.l.map(x=>+((/^Урок (\d+)$/.exec(x.t)||[])[1]||0)))+1:1;l={i:'l'+uid(),t:A.name||'Урок '+k,d:n,s:[]};S.l.push(l)}else l.s=[];const nw=A.items.filter(x=>!WS().some(y=>y.w===x.w)).map((x,j)=>({i:'w'+uid()+j,w:x.w,p:x.p,r:x.r.trim(),k:x.k||'',l:l.i,a:n+j}));S.w.push(...nw);save(l,...nw);hap('ok');closeSheet();view='path';pos.path=0;render()}
+/* карточка слова */
+const strokeC={};function strokes(c){return strokeC[c]=strokeC[c]||fetch('s/'+c.codePointAt(0).toString(16)+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>fetch('https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0.1/'+encodeURIComponent(c)+'.json').then(r=>r.json()).then(d=>[d.strokes,d.medians])).catch(()=>{delete strokeC[c];return null})}
+const grid=`<path d="M512 40V984M40 512H984" stroke="#CFD5E0" stroke-width="5" stroke-dasharray="18 22" fill="none"/>`;let gid=0;
+function anim(d){const g='g'+(++gid);let t=.25;return`<g transform="translate(0 900) scale(1 -1)"><g fill="#E6E9EF">${d[0].map(s=>`<path d="${s}"/>`).join('')}</g>${d[0].map((s,i)=>`<clipPath id="${g}${i}"><path d="${s}"/></clipPath>`).join('')}${d[1].map((m,i)=>{let L=140;for(let k=1;k<m.length;k++)L+=Math.hypot(m[k][0]-m[k-1][0],m[k][1]-m[k-1][1]);const T=Math.max(.28,L/1150);const o=`<polyline clip-path="url(#${g}${i})" points="${m.join(' ')}" fill="none" stroke="var(--ink)" stroke-width="200" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${L} ${L+500}" style="--l:${L}px;animation:draw ${T}s cubic-bezier(.45,0,.3,1) ${t}s backwards"/>`;t+=T+.14;return o}).join('')}</g>`}
+async function drawInto(el,w){if(!el)return;const cs=[...w].filter(c=>HZ.test(c));const ds=await Promise.all(cs.map(strokes));if(!el.isConnected)return;const n=cs.length,sz=Math.min(200,(el.offsetWidth-(n-1)*10)/n);el.innerHTML=cs.map((c,i)=>ds[i]?`<button class="cv p" data-a="wr:${esc(w)}:${i}" style="width:${sz}px;height:${sz}px;border-radius:26px" aria-label="Писать ${c}"><svg viewBox="0 0 1024 1024">${grid}${anim(ds[i])}</svg></button>`:`<span class="cv zh" style="width:${sz}px;height:${sz}px;border-radius:26px;display:flex;align-items:center;justify-content:center;font-size:${sz*.7}px">${c}</span>`).join('')}
+function openWord(i){const w=S.w.find(x=>x.i===i);if(!w)return;const l=lesson(w.l)||{d:0};sheet(HH(`<span class="zh" style="font-size:40px;letter-spacing:0">${esc(w.w)}</span>`)+`<div class="bd"><div id="dr" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;min-height:120px"></div><div class="card" style="padding:18px 20px;display:flex;align-items:center;gap:14px"><div style="flex:1;min-width:0"><input id="wp" class="py" style="font-size:28px;width:100%" value="${esc(w.p)}" aria-label="Пиньинь"><input id="wr" style="font-size:21px;font-weight:700;width:100%" value="${esc(w.r)}" placeholder="Впиши перевод" aria-label="Перевод"></div>${w.k?pic(w.k,64):''}</div><div style="display:flex;gap:10px"><button class="btn p" data-a="say:${w.i}">${ic('snd',28)}Слушать</button><button class="btn w p" data-a="slow:${w.i}">${pic('turtle',34)}Медленно</button></div>
+  <div class="card" style="padding:16px 12px"><div style="display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:6px">${[['var(--zh)','Телефон',400],["'Noto Serif SC','Songti SC',serif",'Книга',500],["'Long Cang','Xingkai SC',cursive",'От руки',400]].map(([f,t,k])=>`<div><div lang="zh-CN" style="font-family:${f};font-weight:${k};font-size:${w.w.length>2?30:46}px;line-height:1.35">${esc(w.w)}</div><span style="font-size:15px;color:var(--ink2)">${t}</span></div>`).join('')}</div></div><button class="btn s p" style="color:#B92F24" data-a="del:${w.i}">Удалить слово</button></div>`,{c:'c'+col(l)});drawInto($('#dr'),w.w);say(w.w,w.p);const f=()=>{w.p=$('#wp').value.trim();w.r=$('#wr').value.trim();save(w)};$('#wp').onchange=f;$('#wr').onchange=f}
+function openLesson(i){const l=lesson(i);if(!l)return;sheet(HH(`<input id="lt" value="${esc(l.t)}" aria-label="Название урока" style="width:100%">`)+`<div class="bd"><div class="card">${WS(i).map(rowW).join('')||'<p style="padding:20px">Слов пока нет</p>'}</div><button class="btn p" data-a="addto:${i}">${ic('plus',26,2.5)}Добавить слова</button><button class="btn s p" style="color:#B92F24" data-a="dell:${i}">Удалить урок</button></div>`,{c:'c'+col(l)});$('#lt').onchange=e=>{l.t=e.target.value.trim()||l.t;save(l);const s=sh;render();if(s){app.append(s);sh=s}}}
+/* занятие */
+let X=null;const base=()=>W.filter(d=>d[3]<2&&d[2]&&d[2].length<22).map(d=>({w:d[0],p:d[1],r:d[2],k:d[4]}));
+function others(w,n,f){const p=[],ad=a=>{for(const x of shuf(a)){if(p.length>=n)break;if(x.w!==w.w&&x.r&&x.r!==w.r&&!p.some(y=>y.w===x.w||y.r===x.r)&&(!f||f(x)))p.push(x)}};const mine=WS(),k=flat(w.p);if(!f){ad(W.filter(d=>d[3]<4&&flat(d[1])===k).map(d=>({w:d[0],p:d[1],r:d[2],k:d[4]})).slice(0,2))}ad(mine);ad(base());return p.slice(0,n)}
+const TN={a:'āáǎà',e:'ēéěè',i:'īíǐì',o:'ōóǒò',u:'ūúǔù','ü':'ǖǘǚǜ'};
+function tones(p){const out=new Set([p]);const ix=[...p].map((c,i)=>Object.values(TN).some(t=>t.includes(c))?i:-1).filter(i=>i>=0);if(!ix.length)return null;let g=0;while(out.size<4&&g++<60){const a=[...p];for(const i of ix)if(ix.length<2||Math.random()<.6){const t=Object.values(TN).find(t=>t.includes(a[i]));a[i]=t[Math.random()*4|0]}out.add(a.join(''))}return shuf([...out])}
+const E={intro:w=>({t:'intro',w}),
+ mean:w=>({t:'opt',h:'Что это значит?',w,show:'zh',o:shuf([w,...others(w,3)]).map(x=>({v:x.w,h:esc(x.r)}))}),
+ pic:w=>{if(!w.k)return E.rev(w);const o=others(w,3,x=>x.k&&x.k!==w.k&&IC[x.k]);return o.length<3?E.rev(w):{t:'opt',h:`Где «${esc(w.r.split(/[,(]/)[0].trim())}»?`,w,im:1,o:shuf([w,...o]).map(x=>({v:x.w,h:`${pic(x.k,104)}<span class="zh" style="font-size:28px;line-height:1.15">${esc(x.w)}</span>`,s:[x.w,x.p]}))}},
+ rev:w=>({t:'opt',h:w.k?`Как будет «${esc(w.r.split('(')[0].trim())}»?`:'Как это по-китайски?',w,g:1,o:shuf([w,...others(w,3)]).map(x=>({v:x.w,h:esc(x.w),s:[x.w,x.p]}))}),
+ ear:w=>({t:'opt',h:'Что ты услышал?',w,g:1,spk:1,o:shuf([w,...others(w,3).slice(0,3)]).map(x=>({v:x.w,h:esc(x.w)}))}),
+ earm:w=>({t:'opt',h:'Что ты услышал?',w,spk:1,o:shuf([w,...others(w,3)]).map(x=>({v:x.w,h:esc(x.r)}))}),
+ read:w=>{const t=tones(w.p);return t?{t:'opt',h:'Как читается?',w,show:'zh',nos:1,o:t.map(p=>({v:p===w.p?w.w:p,h:`<span class="py" style="font-size:23px;color:inherit">${esc(p)}</span>`}))}:E.mean(w)},
+ spell:w=>{const c=[...w.w];if(c.length<2)return E.rev(w);const ex=shuf(others(w,6).flatMap(x=>[...x.w]).filter(x=>HZ.test(x)&&!c.includes(x))).slice(0,3);return{t:'build',h:'Собери слово',w,ru:w.r,a:c,b:shuf([...c,...ex]),py:w.p}},
+ pin:w=>({t:'type',h:'Напиши пиньинем',w}),
+ write:w=>({t:'write',h:'Напиши',w}),
+ pairs:ws=>({t:'pairs',h:'Найди пары',ws}),
+ phr:(s)=>({t:'build',h:'Собери фразу',ru:s[1],a:s[0],py:s[2],sen:1,b:shuf([...s[0],...shuf(SEN.flatMap(x=>x[0]).filter(x=>!s[0].includes(x))).filter((x,i,a)=>a.indexOf(x)===i).slice(0,Math.min(3,Math.max(1,7-s[0].length)))])})};
+const phrases=(ws,n)=>{const k=new Set(WS().map(w=>w.w)),t=new Set(ws.map(w=>w.w));return shuf(SEN.filter(s=>s[0].some(x=>t.has(x)))).sort((a,b)=>b[0].filter(x=>k.has(x)).length/b[0].length-a[0].filter(x=>k.has(x)).length/a[0].length).slice(0,n)};
+const pairsOf=ws=>{const a=[];for(const w of shuf(ws))if(a.length<5&&w.r&&!a.some(x=>x.r===w.r))a.push(w);for(const b of shuf(base()))if(a.length<4&&!a.some(x=>x.w===b.w||x.r===b.r))a.push(b);return a};
+const mapE=(ws,fs)=>ws.map((w,i)=>E[w.r?fs[i%fs.length]:'read'](w));
+function plan(k,ws,g,of){ws=ws.filter(w=>w.p);const s=shuf(ws);if(k==='new'){const n=Math.ceil(ws.length/of),a=ws.slice(g*n,g*n+n),o=[];for(let i=0;i<a.length;i+=3){const c=a.slice(i,i+3);c.forEach(w=>o.push(E.intro(w)));o.push(...mapE(shuf(c),['pic','mean','rev']))}if(a.length)o.push(E.pairs(pairsOf(a)));o.push(...mapE(shuf(a),['mean','ear','rev']));return o}
+ if(k==='ear')return[...mapE(s,['ear','earm']),...mapE(shuf(ws),['read']).slice(0,8),...mapE(shuf(ws),['earm','ear']).slice(0,4)];
+ if(k==='mix')return[...mapE(s,['rev','spell','pic']),E.pairs(pairsOf(ws)),...phrases(ws,4).map(E.phr),...mapE(shuf(ws),['spell','rev']).slice(0,5)];
+ if(k==='pen')return s.map(E.write);
+ if(k==='all')return[...mapE(s,['pin','rev','ear','read','spell']),...phrases(ws,2).map(E.phr),...shuf(ws).slice(0,3).map(E.write)];
+ if(k==='pairs')return[0,1,2,3].map(()=>E.pairs(pairsOf(ws)));if(k==='say')return phrases(ws,10).map(E.phr);
+ return mapE(s,['rev','ear','read','spell','mean','pin'])}
+function start(ex,o){if(!ex.length)return toast('Тут пока нечего учить');closeSheet(true);X={q:ex,n:ex.length,i:0,ok:0,miss:new Set(),seen:new Set(),again:0,...o};const d=document.createElement('div');d.id='ls';d.className='c'+(o.col||0);app.append(d);au.load&&0;back(quit);show()}
+function quit(){const fol=X&&X.les&&!X.q[X.i];const d=$('#ls');if(d){d.remove()}X=null;seq++;au.pause();back(null);render();if(fol)follow()}
+function follow(){const s=$('.scr'),c=$('.nd.cur');if(!s||!c)return;const r=c.getBoundingClientRect(),m=app.offsetHeight*.45;s.scrollBy({top:r.top-m,behavior:'smooth'})}
+function show(){const e=X.q[X.i],d=$('#ls');if(!e)return finish();X.fb=false;X.sel=null;X.put=[];X.left=null;X.done=0;
+ d.innerHTML=`<div class="ls"><div style="display:flex;align-items:center;gap:14px"><button class="rb l p" style="width:48px;height:48px" data-a="quit" aria-label="Выйти">${ic('x',26,2.5)}</button><div class="bar"><i style="width:${X.pw||0}%"></i></div></div><div class="ex" id="ex"></div><div id="ft" style="padding-top:14px"></div></div>`;
+ requestAnimationFrame(()=>{const b=$('.bar i');X.pw=Math.max(4,X.i/X.q.length*100);if(b)b.style.width=X.pw+'%'});body(e);if(e.w&&(e.t==='intro'||e.spk||(e.t==='opt'&&e.show&&!e.nos)))setTimeout(()=>X&&X.q[X.i]===e&&say(e.w.w,e.w.p),320)}
+const spk=(s,k='sayx')=>`<button class="sp p" data-a="${k}" aria-label="Слушать" style="width:${s}px;height:${s}px;border-radius:${s*.34}px">${ic('snd',s*.5,2)}</button>`;
+function body(e){const b=$('#ex'),w=e.w,fs=w?Math.min(120,300/[...w.w].length):0;if(e.t==='intro'){b.innerHTML=`<div class="mid" style="gap:16px">${w.k?`<div style="animation:pop .6s var(--sp) backwards">${pic(w.k,150)}</div>`:''}<div id="dr" style="display:flex;gap:10px;justify-content:center;width:100%;min-height:${w.k?150:190}px"></div><div style="text-align:center"><div class="py" style="font-size:36px;font-weight:700">${esc(w.p)}</div><div style="font-size:27px;font-weight:800;letter-spacing:-.03em">${esc(w.r)||'без перевода'}</div></div>${spk(68)}</div>`;const el=$('#dr');drawInto(el,w.w).then(()=>{if(w.k)el.querySelectorAll('.cv').forEach(c=>{const s=Math.min(150,c.offsetWidth);c.style.width=c.style.height=s+'px'})});foot(true,'Дальше')}
+ if(e.t==='opt'){const gl=e.g||e.im;b.innerHTML=`<h1>${e.h}</h1>${e.show?`<div class="mid"><button class="zh p" data-a="${e.nos?'':'sayx'}" style="font-size:${fs}px;line-height:1.15">${esc(w.w)}</button></div>`:e.spk?`<div class="mid" style="flex-direction:row;gap:14px">${spk(116)}<button class="rb l p" data-a="slowx" aria-label="Медленно" style="width:68px;height:68px;border-radius:24px">${pic('turtle',44)}</button></div>`:e.im?'':`<div class="mid">${w.k?`<div style="animation:pop .5s var(--sp) backwards">${pic(w.k,150)}</div>`:`<div style="font-size:${w.r.length>14?34:48}px;font-weight:800;letter-spacing:-.045em;text-align:center;line-height:1.1">${esc(w.r.split('(')[0].trim())}</div>`}</div>`}<div class="${e.im?'fl':''}" style="display:grid;gap:12px;grid-template-columns:repeat(${gl?2:1},minmax(0,1fr))">${e.o.map((o,i)=>`<button class="op p ${e.im?'im':e.g?'hz':''}" data-a="pick:${i}" ${e.g&&o.v.length>2?`style="font-size:${o.v.length>3?28:36}px"`:''}>${o.h}</button>`).join('')}</div>`;foot(false,'Проверить')}
+ if(e.t==='pairs'){const L=shuf(e.ws),R=shuf(e.ws);b.innerHTML=`<h1>${e.h}</h1><div class="fl" style="display:grid;gap:12px;grid-template-columns:1fr 1fr;max-height:${e.ws.length*112}px;margin:auto 0;width:100%">${L.map((x,i)=>`<button class="op pr zh p" data-a="pair:l:${e.ws.indexOf(x)}">${esc(x.w)}</button><button class="op pr p" data-a="pair:r:${e.ws.indexOf(R[i])}">${esc(R[i].r.split(/[,(]/)[0])}</button>`).join('')}</div>`;$('#ft').innerHTML=''}
+ if(e.t==='build'){b.innerHTML=`<h1>${e.h}</h1><div style="font-size:24px;font-weight:700">${esc(e.ru)}</div><div style="flex:.6"></div><div class="slot" id="sl"></div><div style="flex:.4"></div><div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center" id="bk">${e.b.map((x,i)=>`<button class="tl p" style="animation-delay:${i*.03}s" data-a="tile:${i}">${esc(x)}</button>`).join('')}</div>`;foot(false,'Проверить')}
+ if(e.t==='type'){b.innerHTML=`<h1>${e.h}</h1><div class="mid" style="flex:none;padding:10px 0"><div class="zh" style="font-size:${fs}px;line-height:1.15">${esc(w.w)}</div><div style="font-size:21px">${esc(w.r)}</div></div><label class="fld" style="height:70px"><input id="ti" style="font-size:25px" placeholder="без тонов" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Пиньинь"></label>`;foot(false,'Проверить');const t=$('#ti');t.oninput=()=>{X.sel=t.value.trim()||null;foot(!!X.sel,'Проверить')};t.onkeydown=k=>{if(k.key==='Enter'&&X.sel)act('check')};setTimeout(()=>t.focus(),350)}
+ if(e.t==='write')writeEx(e)}
+function foot(on,t){const f=$('#ft');if(!f)return;const b=$('button',f);if(b&&b.textContent===t){b.disabled=!on;return}f.innerHTML=`<button class="btn p" data-a="check" ${on?'':'disabled'}>${t}</button>`}
+function verdict(ok,txt,e=X.q[X.i]){X.fb=true;ding(ok);hap(ok?'ok':'no');const ws=e.w?[e.w]:[];ws.forEach(w=>{if(!w.i)return;if(!ok)X.miss.add(w.i);X.seen.add(w.i)});if(ok)X.ok++;else if(X.again<12){X.again++;const c=e.w&&E[e.k]?e:{...e};if(c.o)c.o=shuf(c.o);if(c.b)c.b=shuf(c.b);X.q.splice(Math.min(X.q.length,X.i+4),0,c)}
+ const d=document.createElement('div');d.className='fb '+(ok?'ok':'no');d.innerHTML=`<b>${ok?['Верно','Точно','Есть','Отлично'][Math.random()*4|0]:'Правильно вот так'}</b><div class="x">${txt}</div><button class="btn p" data-a="next">Дальше</button>`;$('.ls').append(d);const ft=$('#ft');ft.style.minHeight=ft.offsetHeight+'px';ft.offsetHeight;ft.style.minHeight=(d.offsetHeight-parseFloat(getComputedStyle($('.ls')).paddingBottom)+12)+'px';document.activeElement&&document.activeElement.blur()}
+const line=w=>`<span class="zh">${esc(w.w)}</span> <span class="py" style="color:inherit">${esc(w.p)}</span>${w.r?', '+esc(w.r):''}`;
+function check(){const e=X.q[X.i];if(!e||X.fb)return;if(e.t==='intro')return next();if(e.t==='opt'&&X.sel!=null){const ok=e.o[X.sel].v===e.w.w;document.querySelectorAll('.op').forEach((b,i)=>{if(e.o[i].v===e.w.w)b.classList.add('ok');else if(i===X.sel)b.classList.add('no');b.classList.remove('on')});let t=line(e.w);if(!ok&&!e.nos){const o=[...WS(),...base(),...W.map(d=>({w:d[0],p:d[1],r:d[2]}))].find(x=>x.w===e.o[X.sel].v);if(o)t+=`<br><span style="color:#565D6B;font-size:18px">А ${line(o)}</span>`}verdict(ok,t);say(e.w.w,e.w.p)}
+ if(e.t==='build'&&X.put.length){const a=X.put.map(i=>e.b[i]).join(''),ok=a===e.a.join('');verdict(ok,`<span class="zh" style="font-size:25px">${esc(e.a.join(''))}</span><br>${esc(e.py)}`);e.w?say(e.w.w,e.w.p):say(e.a.join(''),e.py)}
+ if(e.t==='type'&&X.sel){const n=s=>flat(s.replace(/[1-5]/g,'').replace(/ü/g,'v').replace(/u:/g,'v')),ok=n(X.sel)===n(e.w.p);verdict(ok,line(e.w));say(e.w.w,e.w.p)}}
+function next(){X.i++;show()}
+function finish(){const ws=[...X.seen].map(i=>S.w.find(w=>w.i===i)).filter(Boolean);ws.forEach(w=>grade(w,!X.miss.has(w.i)));if(X.les){const l=lesson(X.les);if(l){l.s=[...new Set([...(l.s||[]),X.sid])];save(l)}}hap('ok');ding(true);setTimeout(()=>ding(true),170);
+ const sh=(X.ws||ws).slice(0,7),n=sh.length,R=n<4?100:134;$('#ls').innerHTML=`<div class="fin"><div class="st">${sh.map((w,i)=>{const a=i/n*Math.PI*2-Math.PI/2,x=n<2?0:Math.cos(a)*R,y=n<2?0:Math.sin(a)*R*1.5;return`<button data-a="sayw:${esc(w.w)}:${esc(w.p)}" style="transform:translate(calc(-50% + ${x}px),calc(-50% + ${y}px));animation-delay:${.08*i+.1}s">${w.k&&i%2===0?pic(w.k,96):`<span class="hzc zh">${esc(w.w)}</span>`}</button>`}).join('')}</div><h1 class="up" style="font-size:42px;text-align:center;margin-bottom:26px">${X.les?esc(X.title)+',<br>готово':'Готово'}</h1><button class="btn w p up" data-a="quit">Дальше</button></div>`}
+/* письмо, проверка каждой черты */
+const D=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),len=p=>{let L=0;for(let i=1;i<p.length;i++)L+=D(p[i-1],p[i]);return L};
+function rs(p,n){let L=len(p);if(!L)return Array(n).fill(p[0]);const st=L/(n-1),o=[p[0]];let ac=0,a=p[0],i=1;while(o.length<n&&i<p.length){const s=D(a,p[i]);if(ac+s>=st&&s>0){const t=(st-ac)/s;a=[a[0]+(p[i][0]-a[0])*t,a[1]+(p[i][1]-a[1])*t];o.push(a);ac=0}else{ac+=s;a=p[i];i++}}while(o.length<n)o.push(p[p.length-1]);return o}
+const sc=(u,m)=>{const a=rs(u,24),b=rs(m,24);let s=0;for(let i=0;i<24;i++)s+=D(a[i],b[i]);return s/24};
+function chk(M,k,p){const m=M[k];if(p.length<2)return'short';const s=sc(p,m),r=len(p)/Math.max(1,len(m)),rv=sc(p.slice().reverse(),m);if(s<135&&D(p[0],m[0])<240&&D(p[p.length-1],m[m.length-1])<240&&r>.4&&r<2.2&&!(rv<s*.7))return'';if(rv<120)return'rev';for(let j=k+1;j<M.length;j++){const q=sc(p,M[j]);if(q<95&&q<s*.7)return'ord'}return r<.4?'short':'shape'}
+async function writeEx(e){const w=e.w,cs=[...w.w].filter(c=>HZ.test(c)),b=$('#ex'),free=e.free;let n=e.at||0,bad=0;b.innerHTML=`<h1>${e.h} «${esc(w.r.split(/[,(]/)[0]||w.w)}»</h1><div style="display:flex;align-items:center;gap:14px"><span class="py" style="font-size:28px;font-weight:700">${esc(w.p)}</span>${spk(52)}<span style="flex:1"></span><button class="chip p" data-a="hint">Подсказать</button></div><div class="mid"><div class="cv" id="cv" ></div><div id="ms" role="status" style="font-size:20px;font-weight:700;min-height:28px;text-align:center"></div></div>`;$('#ft').innerHTML='';const ws=Math.round(Math.min(app.offsetWidth-36,Math.max(240,$('.mid',b).offsetHeight-170)));$('#cv').style.width=$('#cv').style.height=ws+'px';
+ const go=async()=>{const c=cs[n],d=await strokes(c);if(!X||X.q[X.i]!==e)return;if(!d){$('#ms').textContent='Черты не загрузились, нет сети';foot(true,'Дальше');e.t='intro';return}let k=0,miss=0,hint=false,pts=null;const N=d[0].length,cv=$('#cv'),lvl=(w.c&&w.c.reps>2)||X.kind==='all';
+  cv.innerHTML=`<svg viewBox="0 0 1024 1024">${grid}<g transform="translate(0 900) scale(1 -1)">${lvl?'':`<g fill="#E9ECF1">${d[0].map(s=>`<path d="${s}"/>`).join('')}</g>`}<path id="hn" fill="var(--c)" opacity=".34"/><g id="dn" fill="var(--ink)"></g><path id="ik" fill="none" stroke="var(--c)" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`;const ms=$('#ms'),hn=$('#hn'),dn=$('#dn'),ik=$('#ik');const label=()=>ms.textContent=`Черта ${k+1} из ${N}`;label();
+  const sHint=()=>{hn.setAttribute('d',d[0][k]);hint=true};e.hint=()=>{bad++;sHint();const m=d[1][k];ms.textContent='Веди вот так'};
+  const pt=v=>{const r=cv.getBoundingClientRect();return[(v.clientX-r.left)*1024/r.width,900-(v.clientY-r.top)*1024/r.height]};
+  cv.onpointerdown=v=>{if(k>=N)return;v.preventDefault();pts=[pt(v)];try{cv.setPointerCapture(v.pointerId)}catch(z){}};cv.onpointermove=v=>{if(!pts)return;pts.push(pt(v));ik.setAttribute('d','M'+pts.map(p=>p[0].toFixed(0)+' '+p[1].toFixed(0)).join('L'))};
+  cv.onpointerup=cv.onpointercancel=()=>{if(!pts)return;const r=chk(d[1],k,pts);pts=null;ik.removeAttribute('d');if(!r){hap('light');dn.insertAdjacentHTML('beforeend',`<path d="${d[0][k]}" style="animation:fade .2s backwards"/>`);k++;miss=0;hint=false;hn.removeAttribute('d');if(k<N)label();else{ms.textContent='';cv.style.animation='none';cv.offsetWidth;cv.style.animation='pop .5s var(--sp)';say(c===w.w?w.w:c,c===w.w?w.p:'');setTimeout(()=>{if(!X||X.q[X.i]!==e)return;n++;if(n<cs.length)go();else if(free)quit();else verdict(bad<4,line(w),bad<4?e:{...e})},620)}}else{miss++;bad+=lvl?1:.5;hap('no');ms.textContent={rev:'Веди в другую сторону',ord:'Рано, сначала другая черта',short:'Веди до конца',shape:'Не туда, еще раз'}[r];if(miss>1)sHint()}}};go()}
+/* нажатия */
+function act(a){const[k,x,y,z,v]=a.split(':');const w=S.w.find(q=>q.i===x);const T={
+ tab(){hap('sel');if(view===x){const s=$('.scr');s&&s.scrollTo({top:0,behavior:'smooth'});return}view=x;q='';render()},add(){hap();openAdd()},sets(){openAdd()},addto(){openAdd(x)},close(){closeSheet()},
+ say(){w&&say(w.w,w.p)},slow(){w&&say(w.w,w.p,.62)},sayw(){say(x,y)},word(){hap('sel');openWord(x)},les(){hap('sel');openLesson(x)},
+ node(){hap();const o=$('.pop');if(o){o.remove();if(popup===a){popup=null;const l=$('.lab');if(l)l.style.visibility='';return}}popup=a;const l=lesson(x),s=STG(l)[+y],cur=curS(l),lk=+y>cur,la=$('.lab');if(la)la.style.visibility='hidden';const d=document.createElement('div');d.className='pop c'+col(l);d.style.top=(+v+72)+'px';d.style.setProperty('--ax',(+z-22)+'px');if(lk)d.style.setProperty('--c','#565D6B');d.innerHTML=`<h2 style="font-size:25px;margin-bottom:16px">${s.t}</h2><button class="btn w p" data-a="go:${x}:${y}">${lk?'Перейти сюда':+y<cur?'Еще раз':'Начать'}</button>`;$('#pt').append(d);const sc=$('.scr'),b=d.getBoundingClientRect(),m=app.getBoundingClientRect().bottom-110;if(b.bottom>m)sc.scrollBy({top:b.bottom-m,behavior:'smooth'})},
+ nopop(){const o=$('.pop');if(o){o.remove();popup=null;const l=$('.lab');if(l)l.style.visibility=''}},
+ go(){popup=null;const l=lesson(x),s=STG(l)[+y],ws=WS(x);start(plan(s.k,ws,s.g,s.of),{les:x,sid:sid(s),title:s.t,col:col(l),kind:s.k,ws:s.k==='new'?ws.slice(s.g*Math.ceil(ws.length/s.of),(s.g+1)*Math.ceil(ws.length/s.of)):ws})},
+ rep(){hap();const all=WS().filter(w=>w.c),d=due(),p=(d.length?d:shuf(all)).slice(0,x==='all'?20:12);let b=p.length?p:WS().slice(0,12);if(!b.length)return openAdd();if(x==='pairs')b=WS();if(x==='pen')b=shuf(b).slice(0,8);const e=x==='all'?plan('rep',b):plan(x,b);if(!e.length)return toast('Фраз с этими словами пока нет');start(e,{col:0,kind:x,ws:x==='say'?p:b})},
+ quit(){quit()},check(){check()},next(){next()},sayx(){const e=X&&X.q[X.i];e&&e.w&&say(e.w.w,e.w.p)},slowx(){const e=X&&X.q[X.i];e&&e.w&&say(e.w.w,e.w.p,.62)},hint(){const e=X.q[X.i];e.hint&&!X.fb&&e.hint()},
+ pick(){if(X.fb)return;hap('sel');X.sel=+x;document.querySelectorAll('.op').forEach((b,i)=>b.classList.toggle('on',i===X.sel));const e=X.q[X.i],o=e.o[+x];if(o.s)say(...o.s);foot(true,'Проверить')},
+ pair(){if(X.fb)return;const e=X.q[X.i],b=document.querySelector(`[data-a="${a}"]`);if(b.classList.contains('off'))return;if(x==='l')say(e.ws[+y].w,e.ws[+y].p);if(!X.left||X.left[0]===x){document.querySelectorAll('.op.on').forEach(q=>q.classList.remove('on'));if(X.left&&X.left[1]===y){X.left=null;return}X.left=[x,y];b.classList.add('on');hap('sel');return}const o=document.querySelector('.op.on');if(X.left[1]===y){[b,o].forEach(q=>{q.classList.remove('on');q.classList.add('ok');setTimeout(()=>{q.classList.remove('ok');q.classList.add('off')},380)});hap();ding(true);const w=e.ws[+y];if(w.i)X.seen.add(w.i);X.done++;if(X.done===e.ws.length)setTimeout(()=>X&&X.q[X.i]===e&&next(),620)}else{[b,o].forEach(q=>{q.classList.remove('on');q.classList.add('no');setTimeout(()=>q.classList.remove('no'),480)});hap('no');[e.ws[+y],e.ws[+X.left[1]]].forEach(w=>w.i&&X.miss.add(w.i))}X.left=null},
+ tile(){if(X.fb)return;const e=X.q[X.i],i=+x;if(X.put.includes(i))return;X.put.push(i);hap('sel');const t=e.b[i],d=WM.get(t);d?say(t,d[1]):AU.includes('|'+t+'|')&&say(t);slot(e)},untile(){if(X.fb)return;X.put.splice(+x,1);hap('sel');slot(X.q[X.i])},
+ wr(){const i=+y,o=S.w.find(q=>q.w===x)||(X&&X.q[X.i]&&X.q[X.i].w);if(!o||X)return;const c=col(lesson(o.l)||{d:0});start([{...E.write(o),free:1,at:i}],{col:c,kind:'free'})},
+ del(){if(confirm('Удалить '+w.w+'?')){w.x=1;save(w);closeSheet();render()}},dell(){const l=lesson(x);if(confirm('Удалить '+l.t+' вместе со словами?')){l.x=1;const a=WS(x);a.forEach(q=>q.x=1);save(l,...a);closeSheet();render()}},
+ sug(){const d=A.sug[+x],i=A.items.findIndex(q=>q.w===d[0]);hap();if(i>=0)A.items.splice(i,1);else{A.items.push({w:d[0],p:d[1],r:d[2],k:d[4],e:d[5],m:1});say(d[0],d[1]);A.sug=[];A.txt='';$('#ta').value=''}drawAdd()},
+ alt(){const i=A.items[+x],o=i.alts[+y];Object.assign(i,{p:o.p,r:o.r,k:o.k||'',pk:1});hap('sel');say(i.w.length===1?' ':i.w,o.p);drawAdd()},rm(){const i=A.items.splice(+x,1)[0];(A.rm=A.rm||[]).push(i.w);drawAdd()},to(){A.to=x;hap('sel');drawAdd()},
+ set(){const s=SETS[+x];A.name=s[0];A.rm=[];$('#ta').value=s[2];onType(s[2])},saveadd(){commit()}};T[k]&&T[k]()}
+function slot(e){$('#sl').innerHTML=X.put.map((i,n)=>`<button class="tl p" style="animation:none" data-a="untile:${n}">${esc(e.b[i])}</button>`).join('');document.querySelectorAll('#bk .tl').forEach((b,i)=>b.classList.toggle('gone',X.put.includes(i)));foot(X.put.length>0,'Проверить')}
+app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&b.dataset.a&&!b.disabled)act(b.dataset.a)});
+app.addEventListener('input',e=>{const t=e.target;if(t.id==='ta'){A.name=null;onType(t.value)}else if(t.id==='q'){q=t.value;$('#wl').innerHTML=wl()}else if(t.dataset.ed!=null){const i=A.items[+t.dataset.ed];i.r=t.value;i.ed=1}});
+let iw=innerWidth;addEventListener('resize',()=>{if(iw!==innerWidth){iw=innerWidth;if(!X&&!sh)render()}});
+if(window.visualViewport)visualViewport.addEventListener('resize',()=>{app.style.height=visualViewport.height+'px';scrollTo(0,0)});
+document.addEventListener('click',()=>{au.muted=true;au.src='a/s/ma1.mp3';const p=au.play(),f=()=>{if(au.src.endsWith('ma1.mp3')&&au.muted)au.pause();au.muted=false};p&&p.then(f,f);try{AC=AC||new (window.AudioContext||webkitAudioContext)();AC.resume()}catch(e){}},{once:true,capture:true});
+/* запуск */
+(async()=>{const j=u=>fetch(u).then(r=>r.json());const go=async()=>{const t=TG();if(!t)return;try{t.ready();t.expand();if(t.isVersionAtLeast('7.7'))t.disableVerticalSwipes();if(t.isVersionAtLeast('6.1')){t.setHeaderColor('#F4F5F7');t.setBackgroundColor('#F4F5F7')}if(t.isVersionAtLeast('8.0')&&/ios|android/.test(t.platform)&&t.requestFullscreen)t.requestFullscreen()}catch(e){}if(await cloudPull()&&!X&&!sh)render()};
+ const s=document.createElement('script');s.src='https://telegram.org/js/telegram-web-app.js';s.async=true;s.onload=go;if(/tgWebApp/.test(location.hash+location.search)||window.TelegramWebviewProxy)document.head.append(s);
+ try{[W,IC,SEN,AU]=await Promise.all([j('d/w.json'),j('d/i.json'),j('d/p.json'),j('d/a.json')])}catch(e){app.innerHTML='<div class="pg" style="justify-content:center;text-align:center"><h1>Нет сети</h1><button class="btn" onclick="location.reload()">Попробовать снова</button></div>';return}
+ W.forEach(d=>WM.set(d[0],d));render();if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})})();
+</script>
+</body>
+</html>
