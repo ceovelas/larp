@@ -1257,10 +1257,10 @@ main{padding-top:84px!important;padding-left:48px!important}
 .mseg-now:hover{background:#e7e8ec}
 .mseg-now:active{transform:scale(.96)}
 
-.calv{display:flex;flex-direction:column;height:calc(100vh - 128px);min-height:540px}
+.calv{animation:fadeUp .45s cubic-bezier(.2,.8,.2,1) both;display:flex;flex-direction:column;height:calc(100vh - 128px);min-height:540px}
 .cw-head{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;margin-bottom:18px}
 .cw-seg{display:flex;align-items:center;height:42px;box-sizing:border-box;padding:3px;border-radius:13px;background:#e9eaee;gap:2px}
-.cw-sb{height:36px;min-width:36px;border:0;border-radius:10px;background:transparent;color:#161616;display:grid;place-items:center;cursor:pointer;font:600 13.5px LarpRub,Manrope,sans-serif;padding:0;transition:background .2s ease,box-shadow .2s ease,transform .12s ease}
+.cw-sb{position:relative;height:36px;min-width:36px;border:0;border-radius:10px;background:transparent;color:#161616;display:grid;place-items:center;cursor:pointer;font:600 13.5px LarpRub,Manrope,sans-serif;padding:0;transition:background .2s ease,box-shadow .2s ease,transform .12s ease}
 .cw-sb:first-child svg{transform:rotate(180deg)}
 .cw-st{padding:0 16px}
 .cw-sb:hover{background:rgba(255,255,255,.7)}
@@ -1291,13 +1291,17 @@ main{padding-top:84px!important;padding-left:48px!important}
 .cw-cols{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
 .cw-hl{position:absolute;left:0;right:0;height:1px;background:#eeeef1;pointer-events:none}
 .cw-col{position:relative;border-left:1px solid #eeeef1;cursor:default;user-select:none;-webkit-user-select:none;touch-action:none}
-.cw-col.now{background:#fafafb}
-.cw-ev{position:absolute;box-sizing:border-box;border-radius:9px;padding:6px 8px;display:flex;flex-direction:column;overflow:hidden;cursor:pointer;font-family:LarpRub,Manrope,sans-serif;box-shadow:0 1px 2px rgba(17,17,26,.12),0 4px 10px -6px rgba(17,17,26,.25);z-index:1;animation:cwIn .32s cubic-bezier(.2,.8,.2,1) both;transition:box-shadow .22s ease,transform .22s cubic-bezier(.2,.8,.2,1),opacity .2s ease,filter .2s ease}
-.cw-ev:hover{filter:brightness(1.08);z-index:3}
-.cw-ev.past{opacity:.55}
-.cw-ev.drag{cursor:grabbing;transform:scale(1.025);box-shadow:0 16px 30px -12px rgba(17,17,26,.45);z-index:5;animation:none;transition:none}
-.cw-ev.live{z-index:6;box-shadow:0 0 0 2px #fff,0 0 0 3.5px #161616,0 10px 24px -12px rgba(17,17,26,.4);animation:none}
-.cw-ev.ghost{background:#161616;color:#fff;opacity:.85;animation:none;z-index:4;pointer-events:none;box-shadow:0 10px 24px -12px rgba(17,17,26,.4)}
+.cw-ev{position:absolute;box-sizing:border-box;border-radius:10px;padding:6px 9px;display:flex;flex-direction:column;overflow:hidden;cursor:pointer;font-family:LarpRub,Manrope,sans-serif;box-shadow:0 1px 2px rgba(17,17,26,.10),0 6px 14px -10px rgba(17,17,26,.35);z-index:1;animation:cwIn .5s cubic-bezier(.16,1,.3,1) backwards;transition:top .32s cubic-bezier(.16,1,.3,1),height .32s cubic-bezier(.16,1,.3,1),left .32s cubic-bezier(.16,1,.3,1),width .32s cubic-bezier(.16,1,.3,1),box-shadow .25s ease,transform .25s cubic-bezier(.16,1,.3,1),opacity .25s ease,background-color .3s ease,color .3s ease;will-change:transform}
+.cw-ev:hover{transform:translateY(-1px);box-shadow:0 2px 4px rgba(17,17,26,.10),0 12px 22px -12px rgba(17,17,26,.45);z-index:3}
+.cw-ev:active:not(.drag){transform:scale(.985)}
+.cw-ev.fresh{animation:cwFresh .6s cubic-bezier(.16,1,.3,1) backwards}
+.cw-ev.gone{animation:cwOut .26s cubic-bezier(.4,0,1,1) both;pointer-events:none}
+.cw-ev.past{opacity:.62}
+.cw-ev.past:hover{opacity:.9}
+.cw-ev.drag{cursor:grabbing;transform:scale(1.03) rotate(-.4deg);box-shadow:0 22px 40px -14px rgba(17,17,26,.5);z-index:5;animation:cwLift .2s cubic-bezier(.16,1,.3,1) backwards;transition:top .12s cubic-bezier(.2,.8,.2,1),height .12s cubic-bezier(.2,.8,.2,1),box-shadow .2s ease;opacity:.97}
+.cw-ev.live{z-index:6;transform:scale(1.015);box-shadow:0 0 0 2px #fff,0 0 0 3.5px #161616,0 14px 28px -14px rgba(17,17,26,.45)}
+.cw-ev.live.pend{animation:cwIn .4s cubic-bezier(.16,1,.3,1) backwards}
+.cw-ev.ghost{background:#161616;color:#fff;opacity:.9;animation:cwIn .22s cubic-bezier(.16,1,.3,1) backwards;transition:height .12s cubic-bezier(.2,.8,.2,1),top .12s cubic-bezier(.2,.8,.2,1);z-index:4;pointer-events:none;box-shadow:0 14px 28px -14px rgba(17,17,26,.45)}
 .cw-tm{font:600 11px LarpRub,Manrope,sans-serif;opacity:.72;line-height:1.3;white-space:nowrap;font-variant-numeric:tabular-nums}
 .cw-tt{font:700 13px LarpRub,Manrope,sans-serif;line-height:1.28;margin-top:2px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;word-break:break-word}
 .cw-end{margin-top:auto}
@@ -1307,18 +1311,31 @@ main{padding-top:84px!important;padding-left:48px!important}
 .cw-rs{position:absolute;left:0;right:0;bottom:0;height:9px;cursor:ns-resize}
 .cw-now{position:absolute;left:-1px;right:0;height:0;border-top:2px solid #161616;z-index:7;pointer-events:none}
 .cw-now i{position:absolute;left:-5px;top:-6px;width:10px;height:10px;border-radius:50%;background:#161616}
-@keyframes cwIn{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+@keyframes cwIn{from{opacity:0;transform:translateY(6px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes cwFresh{0%{box-shadow:0 0 0 2px #fff,0 0 0 3.5px #161616,0 14px 28px -14px rgba(17,17,26,.45)}100%{box-shadow:0 1px 2px rgba(17,17,26,.10),0 6px 14px -10px rgba(17,17,26,.35)}}
+@keyframes cwOut{to{opacity:0;transform:scale(.92)}}
+@keyframes cwLift{from{transform:none}to{transform:scale(1.03) rotate(-.4deg)}}
+@keyframes cwSlide{from{opacity:0;transform:translateX(calc(var(--dir,0) * 28px))}to{opacity:1;transform:none}}
+@keyframes nowPulse{0%{transform:scale(1);opacity:.5}100%{transform:scale(2.6);opacity:0}}
+@keyframes evpOut{to{opacity:0;transform:scale(.96) translateY(-4px)}}
+.cw-hd,.cw-cols{animation:cwSlide .42s cubic-bezier(.16,1,.3,1) both}
+.cw-hint{position:absolute;left:0;top:0;height:29px;border-radius:9px;background:rgba(22,22,22,.045);box-shadow:inset 0 0 0 1px rgba(22,22,22,.06);pointer-events:none;opacity:0;z-index:0;transition:transform .16s cubic-bezier(.2,.8,.2,1),opacity .2s ease;display:flex;align-items:center;padding-left:9px;box-sizing:border-box}
+.cw-hint span{font:600 11px LarpRub,Manrope,sans-serif;color:#8a8a90;font-variant-numeric:tabular-nums}
+.cw-hint.on{opacity:1}
+.cw-now i::after{content:'';position:absolute;inset:0;border-radius:50%;background:#161616;animation:nowPulse 2.2s cubic-bezier(.2,.8,.2,1) infinite}
+.evp-wrap.closing .evp{animation:evpOut .17s cubic-bezier(.4,0,1,1) both}
 .evp-wrap{position:fixed;inset:0;z-index:80}
-.evp{position:fixed;box-sizing:border-box;background:#fff;border-radius:18px;padding:16px 16px 14px;box-shadow:0 0 0 1px rgba(17,17,26,.06),0 24px 60px -18px rgba(17,17,26,.35),0 6px 16px -8px rgba(17,17,26,.18);animation:evpIn .26s cubic-bezier(.2,.9,.25,1) both;font-family:LarpRub,Manrope,sans-serif}
-@keyframes evpIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+.evp{transition:left .3s cubic-bezier(.16,1,.3,1),top .3s cubic-bezier(.16,1,.3,1);position:fixed;box-sizing:border-box;background:#fff;border-radius:18px;padding:16px 16px 14px;box-shadow:0 0 0 1px rgba(17,17,26,.06),0 24px 60px -18px rgba(17,17,26,.35),0 6px 16px -8px rgba(17,17,26,.18);animation:evpIn .34s cubic-bezier(.16,1,.3,1) both;font-family:LarpRub,Manrope,sans-serif}
+@keyframes evpIn{0%{opacity:0;transform:scale(.92) translateY(4px)}100%{opacity:1;transform:none}}
 .evp-title{width:100%;box-sizing:border-box;border:0;outline:0;background:transparent;font:700 19px LarpRub,Manrope,sans-serif;color:#161616;padding:2px 2px 10px}
 .evp-title:focus,.evp-title:focus-visible{outline:none!important;box-shadow:none!important;border:0!important}
 .evp-title::placeholder{color:#b9b9be}
-.evp-kinds{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:3px;border-radius:12px;background:#f1f2f4;margin-bottom:10px}
-.evp-k{height:32px;border:0;border-radius:9px;background:transparent;color:#55555b;font:600 12.5px LarpRub,Manrope,sans-serif;cursor:pointer;transition:background .22s ease,color .22s ease,transform .12s ease}
-.evp-k:hover:not(.on){color:#161616;background:rgba(255,255,255,.75)}
+.evp-kinds{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:3px;border-radius:12px;background:#f1f2f4;margin-bottom:10px}
+.evp-k{position:relative;z-index:1;height:32px;border:0;border-radius:9px;background:transparent;color:#55555b;font:600 12.5px LarpRub,Manrope,sans-serif;cursor:pointer;transition:background .22s ease,color .22s ease,transform .12s ease}
+.evp-k:hover:not(.on){color:#161616}
 .evp-k:active{transform:scale(.95)}
-.evp-k.on{box-shadow:0 1px 3px rgba(17,17,26,.16)}
+.evp-pill{position:absolute;top:3px;bottom:3px;left:3px;border-radius:9px;pointer-events:none;z-index:0;transition:transform .42s cubic-bezier(.16,1,.3,1),background-color .35s ease,opacity .25s ease,width .3s ease}
+.evp-kinds .evp-pill{width:calc((100% - 18px) / 4);background:var(--pc);transform:translateX(calc(var(--i) * (100% + 4px)));box-shadow:0 1px 3px rgba(17,17,26,.18)}
 .evp-row{display:flex;align-items:center;gap:10px;min-height:42px;color:#8a8a90;border-top:1px solid #f0f0f2}
 .evp-row>svg{flex:none}
 .evp-day{position:relative;font:600 14px LarpRub,Manrope,sans-serif;color:#161616;cursor:pointer;padding:6px 8px;margin-left:-8px;border-radius:8px;transition:background .18s ease}
@@ -1329,16 +1346,18 @@ main{padding-top:84px!important;padding-left:48px!important}
 .evp-t:focus{background:#fff;box-shadow:inset 0 0 0 1.5px #161616}
 .evp-to{display:flex;color:#b0b0b5}
 .evp-len{margin-left:auto;font:600 12.5px LarpRub,Manrope,sans-serif;color:#9a9aa0}
-.evp-durs{display:grid;grid-template-columns:repeat(6,auto);justify-content:space-between;gap:2px;padding:0 0 10px 26px}
-.evp-d{height:28px;padding:0 8px;white-space:nowrap;border:0;border-radius:8px;background:transparent;color:#77777d;font:600 12px LarpRub,Manrope,sans-serif;cursor:pointer;transition:background .18s ease,color .18s ease,transform .12s ease}
-.evp-d:hover:not(.on){background:#f3f3f5;color:#161616}
-.evp-d.on{background:#161616;color:#fff}
+.evp-durs{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:2px;margin:0 0 10px 26px}
+.evp-durs .evp-pill{top:0;bottom:0;left:0;width:calc((100% - 10px) / 6);background:#161616;border-radius:8px;opacity:var(--o);transform:translateX(calc(var(--i) * (100% + 2px)))}
+.evp-d{position:relative;z-index:1;height:28px;padding:0;white-space:nowrap;border:0;border-radius:8px;background:transparent;color:#77777d;font:600 12px LarpRub,Manrope,sans-serif;cursor:pointer;transition:background .18s ease,color .18s ease,transform .12s ease}
+.evp-d:hover:not(.on){color:#161616}
+.evp-d.on{color:#fff}
 .evp-d:active{transform:scale(.94)}
 .evp-lbl{font:600 14px LarpRub,Manrope,sans-serif;color:#161616}
-.evp-rm{margin-left:auto;display:flex;gap:2px;padding:2px;border-radius:9px;background:#f1f2f4}
-.evp-rm button{height:26px;padding:0 8px;border:0;border-radius:7px;background:transparent;color:#66666c;font:600 11.5px LarpRub,Manrope,sans-serif;cursor:pointer;transition:background .18s ease,color .18s ease}
+.evp-rm{position:relative;margin-left:auto;display:grid;grid-template-columns:repeat(4,46px);gap:2px;padding:2px;border-radius:9px;background:#f1f2f4}
+.evp-rm button{position:relative;z-index:1;height:26px;padding:0;font-size:11px!important;border:0;border-radius:7px;background:transparent;color:#66666c;font:600 11.5px LarpRub,Manrope,sans-serif;cursor:pointer;transition:background .18s ease,color .18s ease}
 .evp-rm button:hover:not(.on){color:#161616}
-.evp-rm button.on{background:#fff;color:#161616;box-shadow:0 1px 2px rgba(17,17,26,.12)}
+.evp-rm button.on{color:#161616}
+.evp-rm .evp-pill{top:2px;bottom:2px;left:2px;width:46px;border-radius:7px;background:#fff;box-shadow:0 1px 2px rgba(17,17,26,.12);transform:translateX(calc(var(--i) * 48px))}
 .evp-notes{display:block;width:100%;box-sizing:border-box;border:0;border-top:1px solid #f0f0f2;outline:0;resize:none;background:transparent;font:500 13.5px/1.45 LarpRub,Manrope,sans-serif;color:#161616;padding:11px 2px 4px;min-height:44px}
 .evp-notes::placeholder{color:#a5a6ab}
 .evp-f{display:flex;align-items:center;gap:8px;padding-top:10px}
@@ -1350,6 +1369,11 @@ main{padding-top:84px!important;padding-left:48px!important}
 .evp-save:hover{background:#2c2c2f}
 .evp-save:active{transform:scale(.96)}
 @media (max-width:1180px){.cw-q{width:230px}}
+
+.evp button,.cw-seg button,.cw-add,.mseg button,.mseg-now{-webkit-tap-highlight-color:transparent}
+.evp button:focus,.cw-seg button:focus,.cw-add:focus,.mseg button:focus,.mseg-now:focus{outline:none}
+.evp button:focus-visible,.cw-seg button:focus-visible,.cw-add:focus-visible{outline:2px solid rgba(22,22,22,.35);outline-offset:2px}
+.evp-lbl{white-space:nowrap}
 @font-face{font-family:LarpRub;src:url(data:font/woff2;base64,d09GMgABAAAAAAQ4ABIAAAAACOAAAAPSAASBSAAAAAAAAAAAAAAAAAAAAAAAAAAAG3gcMD9IVkFSOwZgP1NUQVSBAgA8L2oRCAqBBIETMIEGATYCJAMMCwgABCAFhngHIAwHG7AHKK4HbEPES61HqVHUEWOXx+6EXJHBjxt8FCn+xzQaz9Pv969rn3sfYBBAmLBCdrHoWEWnZV1FoP5EVYMuK5KdZ/D7q9kD6Pe1RD0wMsLtHJk2nRTiNcddHniO5b9qvwY7kIpNowT3ZtHEpVEg0VY8jnp+S6pAyJ4AdMSUvt3f+V8omJzw/z782XS7SfZsExrhxI6bduMNlI46ThppYFkBh18rO+3CxAqI0k11x/YV8pQgQYKIzx5Q0LVeEbPDR+va4HNRKxPA56qM8OFza1ghgg8zGC2A3LwsE8EKRVA0NRVt0VZMVwbmCsFTAEQUBfm6dK2WwLSddQsCesUAB+clYDLYDICgL5iKJ+xXBAXBTlARdX2TXoTG5PoAr6/15UsbywwoBcWDHhuvr8al6vyvrI7/v0f7eJkHgXp7Yw3zmYloCyazxGwm968yCh4MzRQhQ4kGPXhgAj0CqbIaVChKXlG+FIpW/iULnf5+eiKpQTUfUFBhMlPBZGaWg6ZalCWtEdde/2+X4wGC8UzEZJa68zvQY4yG/yQSjJGSiqyG1GmQV6SZFvmXtNOhnIZ006N8SfoZUM2HDEVG5EAFmqiwHOwEUAOo5tdmZ5N7er7s9ZXXy0vH3lm3n8HT0yXPuGtsPrXtnHTvJefeiu3S08K2I5efqVVPr7UT2UlGWxyn/3bRdu5+tHXVeXnLkXjt8I/12ZvHUw5j2+7UYP5mGuZvgCBgNlMwG8CWBzxdZzexHx6Wvr+//i+2Y9cHP/7/vv/1+4avVH7Tvp1BdsvM3tdoq4M1bwJ/fRTb8/GmnQ+tv5+ebmvt6jTc7B81Lpoxbc7suynHGNXLxbfXcfTrtbkBb6YF9cPxlvHC1UHH+n/xUOsH+Onswyfwy+P+fMPCyCTxcxxoKiD80rB7XKEkenUYp64aY24C01hpQVC5xN4ZFgIAKsG0+DCVuoMPIYjFdlAMvUVlp7fFWkTDzLigaXHipAnc0iQL/VzqJ2lelBSpdHMPtZnRoWHoLZrmZhEt/XyCttk5R8f4fKBrfj7R0y5d9E0vLhiYWGIOMbSw5CklJqElw6IxFIKkSJIsW5A2DCJIvWEisoJOgyZCc8FojVAxJQWGmIxckCgMBQUJuRyJEtFY2rcqjUgwSkwoEU1MjCZAUMREFOQSCVtXR4/YVk5DQWZY3fhf1IKgKQkMk0mTIF2SdLlaValXLdemHk936FsCdlQexDe1Y3xSdCLEOSOdE+aj9r2zHjGGpSTUh4VPtiKEWCXEBMbOSGki2XmcfRN5x2mxKWiN2Gjw08Dog/o5AAAA) format('woff2');font-weight:200 800;unicode-range:U+20BD}</style>
 </head>
 <body>
@@ -1652,7 +1676,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         if (this.state.paySheet) { this.setState({ paySheet: null }); return; }
         if (this.state.stratSheet) { this.setState({ stratSheet: null }); return; }
         if (this.state.stratView) { this.setState({ stratView: null }); return; }
-        if (this.state.evSheet) { this.setState({ evSheet: null }); return; }
+        if (this.state.evSheet) { this.calClose(); return; }
         if (this.state.dealSheet) { this.setState({ dealSheet: null }); return; }
         if (this.state.quickOpen) { this.setState({ quickOpen: false }); return; }
         if (this.state.prodOpen) { this.setState({ prodOpen: false }); return; }
@@ -3284,25 +3308,33 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     calDur(n) { var h = Math.floor(n / 60), m = n % 60; return (h ? h + ' ч' : '') + (h && m ? ' ' : '') + (m ? m + ' мин' : ''); }
     calIso(dk, min) { var d = new Date(dk + 'T00:00'); d.setMinutes(min); return d.toISOString(); }
     calGuess(title) { var t = (title || '').toLowerCase(); return /созвон|звонок|звонк|колл|call|зум|zoom/.test(t) ? 'call' : /планерк|команд|итог/.test(t) ? 'plan' : /трениров|зал|китайск|урок|врач|личн/.test(t) ? 'personal' : null; }
-    calBlank(dk, s, e, anchor) { return { id: null, title: '', kind: 'call', day: dk, s: s, e: e, remind_min: 10, notes: '', anchor: anchor || null }; }
+    calBlank(dk, s, e, anchor) { return { _k: 'n' + Date.now(), id: null, title: '', kind: 'call', day: dk, s: s, e: e, remind_min: 10, notes: '', anchor: anchor || null }; }
     calOpen(ev, anchor) {
       var s = new Date(ev.start_at), sm = s.getHours() * 60 + s.getMinutes(), dur = Math.max(15, Math.round((Date.parse(ev.end_at) - Date.parse(ev.start_at)) / 60000));
-      this.setState({ evSheet: { id: ev.id, title: ev.title, kind: this.calKind(ev.kind), kindSet: true, day: dayKey(s), s: sm, e: Math.min(24 * 60, sm + dur), remind_min: ev.remind_min, notes: ev.notes || '', anchor: anchor || null } });
+      this.setState({ evSheet: { _k: ev._k || ev.id, id: ev.id, title: ev.title, kind: this.calKind(ev.kind), kindSet: true, day: dayKey(s), s: sm, e: Math.min(24 * 60, sm + dur), remind_min: ev.remind_min, notes: ev.notes || '', anchor: anchor || null } });
     }
-    calSave(d) {
+    calClose(then) {
+      var self = this;
+      if (!this.state.evSheet) { if (then) then(); return; }
+      if (this.state.evClosing) return;
+      this.setState({ evClosing: true });
+      clearTimeout(this._evT); this._evT = setTimeout(function () { self.setState({ evSheet: null, evClosing: false }); if (then) then(); }, 170);
+    }
+    calSave(d, now) {
+      if (!now && this.state.evSheet) { var me = this; this.calClose(function () { me.calSave(d, true); }); return; }
       var self = this, K = this.calKinds();
       var kind = d.kindSet ? d.kind : (this.calGuess(d.title) || d.kind);
       var row = { title: (d.title || '').trim() || K[kind][0], kind: kind, shade: 0, all_day: false, start_at: this.calIso(d.day, d.s), end_at: this.calIso(d.day, Math.max(d.s + 15, d.e)), remind_min: d.remind_min, notes: (d.notes || '').trim() };
-      this.setState({ evSheet: null });
+      this.setState({ evSheet: null, evClosing: false });
       if (d.id) {
         this.setState({ evs: (this.state.evs || []).map(function (x) { return x.id === d.id ? Object.assign({}, x, row) : x; }) });
         sb.from('larp_events').update(row).eq('id', d.id).then(function (r) { if (r.error) { self.toast('Не сохранилось: ' + r.error.message, null); self.loadEvents(); } });
       } else {
         var tmp = -Date.now();
-        this.setState({ evs: (this.state.evs || []).concat([Object.assign({ id: tmp }, row)]) });
+        this.setState({ evs: (this.state.evs || []).concat([Object.assign({ id: tmp, _k: d._k, fresh: true }, row)]) });
         sb.from('larp_events').insert(row).select().then(function (r) {
           if (r.error) { self.toast('Не сохранилось: ' + r.error.message, null); self.setState({ evs: (self.state.evs || []).filter(function (x) { return x.id !== tmp; }) }); return; }
-          self.setState({ evs: (self.state.evs || []).map(function (x) { return x.id === tmp ? r.data[0] : x; }) });
+          self.setState({ evs: (self.state.evs || []).map(function (x) { return x.id === tmp ? Object.assign({}, r.data[0], { _k: d._k, fresh: true }) : x; }) });
         });
       }
     }
@@ -3312,9 +3344,11 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       if (ev.id < 0) return;
       sb.from('larp_events').update(patch).eq('id', ev.id).then(function (r) { if (r.error) { self.toast('Не сохранилось: ' + r.error.message, null); self.loadEvents(); } });
     }
-    calDel(d) {
+    calDel(d, now) {
       var self = this;
-      this.setState({ evSheet: null, evs: (this.state.evs || []).filter(function (x) { return x.id !== d.id; }) });
+      if (!now && this.state.evSheet) { this.calClose(function () { self.calDel(d, true); }); return; }
+      this.setState({ evSheet: null, evClosing: false, evs: (this.state.evs || []).map(function (x) { return x.id === d.id ? Object.assign({}, x, { gone: true }) : x; }) });
+      setTimeout(function () { self.setState({ evs: (self.state.evs || []).filter(function (x) { return x.id !== d.id; }) }); }, 260);
       sb.from('larp_events').delete().eq('id', d.id).then(function (r) { if (r.error) { self.toast(r.error.message, null); self.loadEvents(); } });
     }
     // «созвон с Викой завтра в 15 на час»
@@ -3368,7 +3402,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       if (mode === 'new') { var a = Math.max(0, Math.min(23 * 60 + 45, Math.floor(rel(e.clientY) / 15) * 15)); drag = { mode: 'new', col: info.col, a: a, s: a, e: a + 60 }; }
       else drag = { mode: mode, id: info.o.ev.id, col: info.col, col0: info.col, s: info.o.s, e: info.o.e, s0: info.o.s, e0: info.o.e, grab: rel(e.clientY) - info.o.s, el: mode === 'resize' ? e.currentTarget.parentNode : e.currentTarget };
       e.preventDefault();
-      if (this.state.evSheet) this.setState({ evSheet: null });
+      if (this.state.evSheet) this.calClose();
       var move = function (ev) {
         if (!moved && Math.abs(ev.clientY - y0) < 4 && Math.abs(ev.clientX - x0) < 4) return;
         moved = true;
@@ -3407,8 +3441,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         var dev = evs.find(function (x) { return x.id === drag.id; });
         if (dev) timed[drag.col].push({ ev: dev, dk: dayKey(days[drag.col]), s: drag.s, e: drag.e, drag: true });
       }
-      if (sheet && sheet.id) days.forEach(function (d, i) { timed[i] = timed[i].filter(function (o) { return o.ev.id !== sheet.id; }); if (dayKey(d) === sheet.day) timed[i].push({ ev: { id: sheet.id, title: sheet.title || K[sheet.kind][0], kind: sheet.kind }, dk: sheet.day, s: sheet.s, e: sheet.e, live: true }); });
-      if (sheet && !sheet.id) days.forEach(function (d, i) { if (dayKey(d) === sheet.day) timed[i].push({ ev: { id: 'new', title: sheet.title || 'Новое событие', kind: sheet.kindSet ? sheet.kind : (self.calGuess(sheet.title) || sheet.kind) }, dk: sheet.day, s: sheet.s, e: sheet.e, live: true, pending: true }); });
+      if (sheet && sheet.id) days.forEach(function (d, i) { timed[i] = timed[i].filter(function (o) { return o.ev.id !== sheet.id; }); if (dayKey(d) === sheet.day) timed[i].push({ ev: { id: sheet.id, _k: sheet._k, title: sheet.title || K[sheet.kind][0], kind: sheet.kind }, dk: sheet.day, s: sheet.s, e: sheet.e, live: true }); });
+      if (sheet && !sheet.id) days.forEach(function (d, i) { if (dayKey(d) === sheet.day) timed[i].push({ ev: { id: 'new', _k: sheet._k, title: sheet.title || 'Новое событие', kind: sheet.kindSet ? sheet.kind : (self.calGuess(sheet.title) || sheet.kind) }, dk: sheet.day, s: sheet.s, e: sheet.e, live: true, pending: true }); });
       timed = timed.map(function (l) { return self.calLayout(l); });
       var m0 = days[0], m6 = days[6], y = new Date().getFullYear();
       var title = m0.getMonth() === m6.getMonth() ? MN[m6.getMonth()] + (m6.getFullYear() !== y ? ' ' + m6.getFullYear() : '') : MN[m0.getMonth()] + (m0.getFullYear() !== m6.getFullYear() ? ' ' + m0.getFullYear() : '') + ' и ' + MN[m6.getMonth()].toLowerCase() + (m6.getFullYear() !== y || m0.getFullYear() !== m6.getFullYear() ? ' ' + m6.getFullYear() : '');
@@ -3417,8 +3451,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       var block = function (o, i) {
         var ev = o.ev, k = K[self.calKind(ev.kind)], hgt = Math.max(20, (o.e - o.s) / 60 * H - 3), small = hgt < 46, w = 100 / (o.ncol || 1);
         var past = !o.live && (o.dk < today || (o.dk === today && o.e <= nowMin));
-        return html`<div key=${ev.id + (o.drag ? 'd' : '')} class=${'cw-ev' + (o.drag ? ' drag' : '') + (o.live ? ' live' : '') + (o.pending ? ' pend' : '') + (small ? ' sm' : '') + (past ? ' past' : '')}
-          style=${{ top: (o.s / 60 * H + 1.5) + 'px', height: hgt + 'px', left: 'calc(' + (o.col || 0) * w + '% + 3px)', width: 'calc(' + w + '% - 6px)', background: k[1], color: k[2] }}
+        return html`<div key=${ev._k || ev.id} class=${'cw-ev' + (o.drag ? ' drag' : '') + (o.live ? ' live' : '') + (o.pending ? ' pend' : '') + (ev.fresh ? ' fresh' : '') + (ev.gone ? ' gone' : '') + (small ? ' sm' : '') + (past ? ' past' : '')}
+          style=${{ top: (o.s / 60 * H + 1.5) + 'px', height: hgt + 'px', left: 'calc(' + (o.col || 0) * w + '% + 3px)', width: 'calc(' + w + '% - 6px)', background: k[1], color: k[2], animationDelay: o.live || o.drag || ev.fresh ? '0ms' : Math.round(i * 35 + o.s / 60 * 12) + 'ms' }}
           onPointerDown=${o.pending ? null : function (e) { self.calPointer(e, 'move', { o: o, col: i }); }}>
           ${small ? html`<span class="cw-one"><span class="cw-tm">${self.calFmt(o.s)}</span><b>${ev.title}</b></span>` : html`<span class="cw-tm">${self.calFmt(o.s)}</span><b class="cw-tt">${ev.title}</b>${hgt >= 62 ? html`<span class="cw-tm cw-end">${self.calFmt(o.e)}</span>` : null}`}
           ${o.pending ? null : html`<i class="cw-rs" onPointerDown=${function (e) { e.stopPropagation(); self.calPointer(e, 'resize', { o: o, col: i }); }}></i>`}
@@ -3428,18 +3462,19 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       return html`<div class="calv" key="calendar">
         <header class="cw-head">
           <div><h1 class="h1">Календарь</h1><div class="h-date">${title}</div></div>
-          <div class="cw-seg"><button class="cw-sb" aria-label="Прошлая неделя" onClick=${function () { self.setState({ calWeek: (st.calWeek || 0) - 1, evSheet: null }); }}><${Icon} n="chev" s=${15} w=${2.3} /></button><button class=${'cw-sb cw-st' + (st.calWeek ? '' : ' on')} onClick=${function () { self.setState({ calWeek: 0, evSheet: null }); }}>Сегодня</button><button class="cw-sb nx" aria-label="Следующая неделя" onClick=${function () { self.setState({ calWeek: (st.calWeek || 0) + 1, evSheet: null }); }}><${Icon} n="chev" s=${15} w=${2.3} /></button></div>
+          <div class="cw-seg"><button class="cw-sb" aria-label="Прошлая неделя" onClick=${function () { self.setState({ calWeek: (st.calWeek || 0) - 1, calDir: -1, evSheet: null }); }}><${Icon} n="chev" s=${15} w=${2.3} /></button><button class=${'cw-sb cw-st' + (st.calWeek ? '' : ' on')} onClick=${function () { self.setState({ calWeek: 0, calDir: (st.calWeek || 0) > 0 ? -1 : 1, evSheet: null }); }}>Сегодня</button><button class="cw-sb nx" aria-label="Следующая неделя" onClick=${function () { self.setState({ calWeek: (st.calWeek || 0) + 1, calDir: 1, evSheet: null }); }}><${Icon} n="chev" s=${15} w=${2.3} /></button></div>
           <div class="cw-right">
             <label class="cw-q"><${Icon} n="bolt" s=${15} w=${2} /><input type="text" placeholder="Созвон с Викой завтра в 15 на час" value=${st.calQ || ''} onInput=${function (e) { self.setState({ calQ: e.target.value }); }} onKeyDown=${function (e) { if (e.key === 'Enter') { var r = e.currentTarget.parentNode.getBoundingClientRect(); self.calQuick(e.target.value, { x: r.left, y: r.bottom + 4, w: r.width, h: 0, below: true }); } }} /></label>
             <button class="cw-add" onClick=${function (e) { newAt(e.currentTarget); }}><${Icon} n="plus" s=${16} w=${2.4} />Событие</button>
           </div>
         </header>
         <section class="cwk">
-          <div class="cw-hd"><span></span>${days.map(function (d, i) { var k = dayKey(d); return html`<div key=${k} class=${'cw-day' + (k === today ? ' now' : '') + (k < today ? ' was' : '')}><span class="cw-wd">${WD[i]}</span><span class="cw-dn">${d.getDate()}</span></div>`; })}</div>
+          <div class="cw-hd" key=${'h' + (st.calWeek || 0)} style=${{ '--dir': st.calDir || 0 }}><span></span>${days.map(function (d, i) { var k = dayKey(d); return html`<div key=${k} class=${'cw-day' + (k === today ? ' now' : '') + (k < today ? ' was' : '')}><span class="cw-wd">${WD[i]}</span><span class="cw-dn">${d.getDate()}</span></div>`; })}</div>
           <div class="cw-scroll" ref=${function (el) { if (el && !el._init) { el._init = 1; el.scrollTop = Math.max(0, Math.min(7 * H, (nowMin / 60 - 2) * H)) - 8; } }}>
             <div class="cw-body" style=${{ height: 24 * H + 'px' }}>
               <div class="cw-times">${hours.map(function (h) { return h ? html`<span key=${h} style=${{ top: h * H + 'px' }}>${(h < 10 ? '0' : '') + h}:00</span>` : null; })}</div>
-              <div class="cw-cols">
+              <div class="cw-cols" key=${'c' + (st.calWeek || 0)} style=${{ '--dir': st.calDir || 0 }} onPointerMove=${function (e) { self.calHint(e); }} onPointerLeave=${function (e) { self.calHint(e, true); }}>
+                <div class="cw-hint"><span></span></div>
                 ${hours.map(function (h) { return h ? html`<i key=${'l' + h} class="cw-hl" style=${{ top: h * H + 'px' }}></i>` : null; })}
                 ${days.map(function (d, i) {
                   var k = dayKey(d);
@@ -3455,22 +3490,34 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         </section>
       </div>`;
     }
+    calHint(e, off) {
+      var cols = e.currentTarget, hint = cols.querySelector('.cw-hint');
+      if (!hint) return;
+      var t = e.target;
+      if (off || this.state.calDrag || this.state.evSheet || !t.classList || !t.classList.contains('cw-col')) { hint.classList.remove('on'); return; }
+      var r = cols.getBoundingClientRect(), cw = r.width / 7, c = Math.max(0, Math.min(6, Math.floor((e.clientX - r.left) / cw)));
+      var m = Math.max(0, Math.min(23 * 60, Math.floor((e.clientY - r.top) / 64 * 2) * 30));
+      hint.style.transform = 'translate(' + (c * cw + 3) + 'px,' + (m / 60 * 64 + 1.5) + 'px)';
+      hint.style.width = (cw - 6) + 'px';
+      hint.firstChild.textContent = this.calFmt(m);
+      hint.classList.add('on');
+    }
     renderEvSheet() {
       var st = this.state, self = this, d = st.evSheet;
       if (!d) return null;
       var K = this.calKinds(), kind = d.kindSet ? d.kind : (this.calGuess(d.title) || d.kind);
       var set = function (p) { self.setState({ evSheet: Object.assign({}, self.state.evSheet, p) }); };
-      var close = function () { self.setState({ evSheet: null }); };
+      var close = function () { self.calClose(); };
       var parseT = function (v) { var m = String(v || '').trim().match(/^(\d{1,2})(?:[:.\s]?(\d{2}))?$/); if (!m || +m[1] > 24 || +(m[2] || 0) > 59) return null; return Math.min(24 * 60, +m[1] * 60 + +(m[2] || 0)); };
       var dd = new Date(d.day + 'T12:00'), WDF = ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота'];
       var len = d.e - d.s, W = 348, vw = window.innerWidth, vh = window.innerHeight, a = d.anchor, pos;
       if (a && a.below) pos = { left: Math.max(16, Math.min(vw - W - 16, a.x + a.w - W)), top: Math.min(vh - 470, a.y + 6), origin: 'top right' };
       else if (a) { var right = a.x + a.w + 12 + W < vw - 12; pos = { left: right ? a.x + a.w + 12 : Math.max(12, a.x - W - 12), top: Math.max(76, Math.min(vh - 480, a.y - 14)), origin: right ? 'left top' : 'right top' }; }
       else pos = { left: (vw - W) / 2, top: Math.max(80, vh / 2 - 230), origin: 'center' };
-      return html`<div class="evp-wrap" onPointerDown=${function (e) { if (e.target === e.currentTarget) close(); }}>
+      return html`<div class=${'evp-wrap' + (st.evClosing ? ' closing' : '')} onPointerDown=${function (e) { if (e.target === e.currentTarget) close(); }}>
         <div class="evp" role="dialog" aria-label="Событие" style=${{ left: pos.left + 'px', top: pos.top + 'px', width: W + 'px', transformOrigin: pos.origin }} onKeyDown=${function (e) { if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA') { e.preventDefault(); if (e.target.classList.contains('evp-t')) e.target.blur(); setTimeout(function () { if (self.state.evSheet) self.calSave(self.state.evSheet); }, 0); } }}>
           <input class="evp-title" type="text" autoFocus placeholder="Новое событие" value=${d.title} onInput=${function (e) { set({ title: e.target.value }); }} />
-          <div class="evp-kinds">${Object.keys(K).map(function (k) { var on = kind === k; return html`<button key=${k} class=${'evp-k' + (on ? ' on' : '')} style=${on ? { background: K[k][1], color: K[k][2] } : null} onClick=${function () { set({ kind: k, kindSet: true }); }}>${K[k][0]}</button>`; })}</div>
+          <div class="evp-kinds" style=${{ '--i': Object.keys(K).indexOf(kind), '--pc': K[kind][1] }}><span class="evp-pill"></span>${Object.keys(K).map(function (k) { var on = kind === k; return html`<button key=${k} class=${'evp-k' + (on ? ' on' : '')} style=${on ? { color: K[k][2] } : null} onClick=${function () { set({ kind: k, kindSet: true }); }}>${K[k][0]}</button>`; })}</div>
           <div class="evp-row"><${Icon} n="calendar" s=${16} w=${1.9} />
             <label class="evp-day">${WDF[dd.getDay()]}, ${dd.getDate()} ${MON[dd.getMonth()]}<input type="date" value=${d.day} onClick=${function (e) { try { e.target.showPicker(); } catch (x) {} }} onInput=${function (e) { if (e.target.value) set({ day: e.target.value }); }} /></label></div>
           <div class="evp-row"><${Icon} n="clock" s=${16} w=${1.9} />
@@ -3478,9 +3525,9 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
             <span class="evp-to"><${Icon} n="arrowr" s=${13} w=${2} /></span>
             <input class="evp-t" type="text" inputmode="numeric" maxlength="5" value=${self.calFmt(d.e)} onFocus=${function (e) { e.target.select(); }} onChange=${function (e) { var v = parseT(e.target.value); if (v == null || v <= d.s) { e.target.value = self.calFmt(d.e); return; } set({ e: v }); }} />
             <span class="evp-len">${self.calDur(len)}</span></div>
-          <div class="evp-durs">${[[15, '15 мин'], [30, '30 мин'], [45, '45 мин'], [60, '1 ч'], [90, '1,5 ч'], [120, '2 ч']].map(function (x) { return html`<button key=${x[0]} class=${'evp-d' + (len === x[0] ? ' on' : '')} onClick=${function () { set({ e: Math.min(24 * 60, d.s + x[0]) }); }}>${x[1]}</button>`; })}</div>
+          <div class="evp-durs" style=${{ '--i': Math.max(0, [15, 30, 45, 60, 90, 120].indexOf(len)), '--o': [15, 30, 45, 60, 90, 120].indexOf(len) === -1 ? 0 : 1 }}><span class="evp-pill"></span>${[[15, '15 мин'], [30, '30 мин'], [45, '45 мин'], [60, '1 ч'], [90, '1,5 ч'], [120, '2 ч']].map(function (x) { return html`<button key=${x[0]} class=${'evp-d' + (len === x[0] ? ' on' : '')} onClick=${function () { set({ e: Math.min(24 * 60, d.s + x[0]) }); }}>${x[1]}</button>`; })}</div>
           <div class="evp-row"><${Icon} n="bell" s=${16} w=${1.9} /><span class="evp-lbl">Напомнить</span>
-            <span class="evp-rm">${[[null, 'Нет'], [5, '5 мин'], [10, '10 мин'], [30, '30 мин']].map(function (x) { return html`<button key=${String(x[0])} class=${d.remind_min === x[0] ? 'on' : ''} onClick=${function () { set({ remind_min: x[0] }); }}>${x[1]}</button>`; })}</span></div>
+            <span class="evp-rm" style=${{ '--i': [null, 5, 10, 30].indexOf(d.remind_min) < 0 ? 0 : [null, 5, 10, 30].indexOf(d.remind_min) }}><span class="evp-pill"></span>${[[null, 'Нет'], [5, '5 мин'], [10, '10 мин'], [30, '30 мин']].map(function (x) { return html`<button key=${String(x[0])} class=${d.remind_min === x[0] ? 'on' : ''} onClick=${function () { set({ remind_min: x[0] }); }}>${x[1]}</button>`; })}</span></div>
           <textarea class="evp-notes" rows="2" placeholder="Заметка" value=${d.notes} onInput=${function (e) { set({ notes: e.target.value }); e.target.style.height = 'auto'; e.target.style.height = Math.min(160, e.target.scrollHeight) + 'px'; }}></textarea>
           <div class="evp-f">
             ${d.id ? html`<button class="evp-del" aria-label="Удалить" onClick=${function () { self.calDel(d); }}><${Icon} n="trash" s=${16} w=${1.9} /></button>` : null}
